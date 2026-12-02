@@ -44,12 +44,15 @@ docs/archive/
 # orphaned now that v1/v2 aren't published. Kept locally, not published.
 archive/
 
-# Supervisor's signature — sensitive, local reference only
+# Administrative files: submission forms with personal contact details, the
+# supervisor's signature, department templates, other teams' documents.
+# Local only, never published.
+admin/
 Fawad Sign.pdf
-
-# Documentation (Local Only — uncomment to exclude)
-# docs/
 
 # Internal working notes: paraphrased course material (copyrighted lectures)
 # and team-only planning; kept locally, not published
 docs/internal/
+
+# Paper manuscript: unpublished until submission (shared via Overleaf instead)
+docs/paper/

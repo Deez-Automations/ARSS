@@ -52,7 +52,7 @@ M9 Paper + final report + defence
 
 | WP | Title | Milestone | Suggested owner | Assigned to | Status | Deliverable |
 |---|---|---|---|---|---|---|
-| 1.1 | Novelty lock: full-text reads of closest prior work | M1 | Daniyal | | Not started | `docs/research/WP1.1_Novelty_Lock.md` |
+| 1.1 | Novelty lock: full-text reads of closest prior work | M1 | Daniyal | | In progress (2/7: Tariq, RADAMS) | `docs/research/WP1.1_Novelty_Lock.md` |
 | 1.2 | SOC simulation grounding: dig everything on building the simulated SOC | M1 | Daud | | Not started | `docs/research/WP1.2_SOC_Simulation_Grounding.md` |
 | 1.3 | Reward and outcome design | M1 | Daniyal | | Not started | `docs/research/WP1.3_Reward_Design.md` |
 | 1.4 | Alert stream, severity and risk specification | M1 | Haider | | Not started | `docs/research/WP1.4_Alert_Stream_Spec.md` |
@@ -160,6 +160,8 @@ M9 Paper + final report + defence
 3. **Sequential RL:** online DQN or PPO in our simulator, vs. offline CQL/BCQ (d3rlpy). Because we have a simulator, online training is feasible; does offline RL still earn its place (e.g. for a "learn from historical SIEM logs" story)?
 4. **Workload-aware static threshold:** include it as an extra baseline? (It isolates "workload information" from "learning".)
 5. **Adversarial hardening (IDoS):** in scope, or future work?
+6. **Supervised classifier with a defer threshold:** add a confidence threshold that sends low-confidence alerts to a human as a separate, simpler baseline variant, or leave it out? (Carried over from the Oct 10 Next Phase Plan.)
+7. **One method or a hybrid:** record the hypothesis that the final system may combine offline RL (head start from history) with a bandit (live refinement), and the evidence that would decide it. Deliberately **not** decided until M4–M6 produce working baselines. (Carried over from the Oct 10 Next Phase Plan.)
 
 **Deliverable:** a decision memo with one paragraph per choice (option, choice, reason, what would make us change it).
 

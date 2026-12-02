@@ -6,9 +6,9 @@
 
 ## 1. The core problem (Section 1)
 
-1.1. **51%** of SOC teams report feeling overwhelmed by alert volume.
-1.2. Analysts resolve only **49%** of alerts assigned to them within a workday.
-— Tariq et al., *ACM Computing Surveys*, 2025. DOI 10.1145/3723158. [Verified against primary text.]
+1.1. **51%** of SOC teams feel overwhelmed by alert volume. **Source: Trend Micro (2021), "A global study: Security operations on the backfoot"**, as cited by Tariq et al. (ref [83]). Verbatim in Tariq: *"A recent Trend Micro survey [83] found that 51% of SOC teams feel overwhelmed by alert volume, with analysts spending over 25% of their time handling false positives."*
+1.2. Teams resolve only **49%** of alerts assigned to them in a workday. **Source: IBM / Morning Consult (2023), "Global Security Operations Center Study Results"**, as cited by Tariq et al. (ref [86]). Verbatim in Tariq: *"IBM reported that teams were only able to resolve 49% of alerts assigned to them in a workday."*
+— Both figures are **industry surveys cited by Tariq et al., not Tariq's own findings**. Cite the original reports, with Tariq as the review that brings them together. **Correct title (verified 2026-12-02 against the PDF in `archive/`):** S. Tariq, M. Baruwal Chhetri, S. Nepal, C. Paris, "Alert Fatigue in Security Operations Centres: Research Challenges and Opportunities," *ACM Computing Surveys* 57(9), Article 224, April 2025, 38 pp., DOI 10.1145/3723158. The scope document's "Alert Fatigue in SOCs" title is wrong.
 
 1.3. **13+** major commercial SOC platforms checked directly against their own technical documentation — none let current team workload change what happens to an alert. (Splunk, Microsoft Sentinel, CrowdStrike, IBM QRadar, Elastic, Google SecOps, and others, from the project's earlier product-teardown research.)
 
@@ -71,8 +71,30 @@
 
 4.1.1. *Computers & Security*, 2022. DOI 10.1016/j.cose.2022.102844.
 4.1.2. Stress level formula: `y_SL^t = f_SL(n^t)`, where `n^t` = alert arrivals during the *current inspection window* — a rate, not a static count.
-4.1.3. Experiments used synthetic 24-hour SOC shifts, **400 alerts/hour** Poisson arrival rate assumption.
-4.1.4. **Validation status: simulation-only.** No user study, no physiological data, no real SOC log.
+4.1.3. **Corrected 2026-12-02 (verified against the arXiv v2 PDF):** RADAMS does **not** state a "400 alerts/hour" rate. Its arrivals are exponential with mean inter-arrival times that depend on the attack-type pair (Table V: feint→real 6 s, real→feint 10 s, feint→feint 15 s, real→real 8 s), *"based on the literature (e.g., [34], [56] and the references within)"*. Separately, and without a citation, it states that *"the SOC can receive over 10 thousand of alerts in each work shift"* of 24 hours (≈ 417/hour), which is the likely origin of the "≈400/hour" paraphrase.
+4.1.4. **Validation status: simulation-only.** No user study, no physiological data, no real SOC log. Setting: an industrial-control-system (ICS) SOC with physical (PLC) and cyber (data-center) targets.
+4.1.5. **The policy does NOT observe workload (verified verbatim, decisive for ARSS's novelty).** The learned strategy is *"the stationary strategy σ: S → A that is adaptive to the category label of the h-th alert"*. In the Q-learning update (Eq. 4), *"s_Ih and s_Ih+1 are the observed category labels of the alerts"*. Operator stress (`y_SL = f_SL(n^t)`), the efficiency curve and the queue all belong to the simulated operator/environment: they shape the costs the policy experiences, but they are not policy inputs.
+4.1.6. **The action is salience, not disposition.** Actions `a_m` (M = 3 in the case study, i.e. a0–a3) mean RADAMS *"will make the next m alerts less noticeable"*, e.g. *"without sounds or in a light color"*. The dismiss (`w_FE`) / escalate (`w_RE`) decision stays with the human operator; an alert can also end incompletely inspected (`w_UN`) or uninspected (`w_NI`).
+4.1.7. **RADAMS does have a persistent backlog** (in the environment): *"The alerts labeled as w_NI and w_UN are ranked and queued up for delayed inspections at later stages."* **Consequence for ARSS:** "persistent backlog" alone is not a differentiator. The defensible claim is a backlog (and live capacity) that the **policy itself observes**, plus an executed disposition.
+4.1.8. **Learning method:** Q-learning (Eq. 4) with an ε-greedy policy (Algorithm 1). The paper does not use the word "tabular". The case study's optimal strategy *"is to take a3 for all category labels."* **Per-label results** (risk under the optimal strategy vs. the default strategy σ0, i.e. no attention management). Pairing verified from the text: the optimal values are given *"for the above category labels in blue, red, green, and black, respectively"*, and the defaults *"for the category label (P,L), (P,H), (C,L), and (C,H), respectively"*, with blue = (P,L), red = (P,H), green = (C,L), black = (C,H).
+   - (P,L): $1153 vs $1377 → 16.27%
+   - (P,H): $1221 vs $1527 → 20.04%
+   - (C,L): $1154 vs $1378 → 16.26%
+   - (C,H): $1358 vs $1620 → 16.17%
+
+   "As much as 20%" is the best of the four.
+
+   **Feint sensitivity (verbatim, Fig. 7a):** *"when the feints are of low cost, i.e., ĉ_FE = ĉ_RE/10 … When the probability of feints is higher than 80%, the resilience margin is zero; i.e., the optimal and the default AM strategies both induce high risks."* Here ĉ is the attacker's cost of generating an attack.
+
+   **Stage costs (Table VII), verified by page position of each row:**
+   - "Reward of dismissing feints w_FE": $80
+   - "Reward of identifying real attacks w_RE in physical layer": $500
+   - "Reward of identifying real attacks w_RE in cyber layer": **$100**
+   - "Cost of incomplete alert response w_UN or w_NI": **$300**
+
+   Rewards are negative costs in the paper's convention. The values are *"based on the salary of the SOC analysts and the estimated loss of the associated attacks"*, with no citation. **This corrects §7.1.2**, which had the cyber and incomplete values swapped.
+4.1.9. Correct title: *"RADAMS: Resilient and Adaptive Alert and Attention Management Strategy against Informational Denial-of-Service (IDoS) Attacks"*, Linan Huang and Quanyan Zhu, New York University; arXiv:2111.03463v2 (21 Jul 2022); DOI 10.1016/j.cose.2022.102844. The paper states that a preliminary version *"was presented at the 12-th Conference on Decision and Game Theory for Security."* Journal volume and article number are not printed on the arXiv PDF.
+4.1.10. **How this was verified:** every value above was read from the arXiv v2 PDF using text fragments with their page coordinates (pypdf), not from a column-aligned text dump. A layout dump misplaced Table VII's "$100", and an automated summary mis-paired values. Neither is trusted for numbers.
 
 ### 4.2 Microsoft Security Research — "Adaptive Incident Prioritization for Security Operations at Scale," CCS 2026 [verified in full, arxiv.org/html/2607.16963v1]
 
@@ -86,7 +108,7 @@
 
 4.3.1. Analyst capacity modeled as a **fixed, static time budget**: ~80% of an hour reviewing alerts (**~48 min/hour**).
 4.3.2. Per-severity handling times: critical = **4.5 min**, high = **3.5 min** (and further severity tiers below that).
-4.3.3. Evaluated on synthetic benchmark datasets: **UNSW-NB15, CICIDS2017**, approximately **2 million alerts each**, simulated **400 alerts/hour** Poisson arrivals (same figure as RADAMS — likely a borrowed assumption, not independently measured), with simulated (not real) analyst decisions.
+4.3.3. Evaluated on synthetic benchmark datasets: **UNSW-NB15, CICIDS2017**, approximately **2 million alerts each**, simulated **400 alerts/hour** Poisson arrivals, with simulated (not real) analyst decisions. **Correction 2026-12-02:** the earlier note "same figure as RADAMS" is wrong. RADAMS states no hourly rate (see §4.1.3). Where Jalalvand et al.'s 400/hour comes from is still to be checked against their full text.
 
 ### 4.4 Rosbach, Ganz, Ammeling, Riener, Aubreville — automation bias under time pressure, 2024 [verified in full, arxiv.org/abs/2411.00998]
 
@@ -147,7 +169,7 @@
 
 7.1.1. **"Informational Denial-of-Service (IDoS)" attacks** — an attacker deliberately generates a large volume of low-cost "feint" alerts to deplete a SOC's finite attention/workload capacity and hide real attacks among the noise. Formally defined and modeled in: Huang & Zhu, *Computers & Security*, 2022 (RADAMS / arXiv:2111.03463). [Verified: full text read end-to-end.]
 
-7.1.2. **Correction to the "20% risk reduction" figure — the original framing overstated this.** "Risk" = Expected Cumulative Cost (ECuC), a discounted, dollar-denominated cost built from an author-chosen cost table (Table VII: correctly dismissing a feint = −$80, correctly escalating a real physical-layer attack = −$500, correctly escalating a real cyber-layer attack = −$300, incomplete/no response = +$100) — **this cost table has no cited empirical source**, unlike the paper's arrival-time and inspection-time parameters, which do cite references. The reduction is measured against the paper's own "default" strategy (de-emphasis filtering switched off, not a no-detection baseline). **~20% is the single best result among four tested alert categories under one fixed benchmark setup** — the other three categories reached only ~16%. The paper's own sensitivity analysis (Fig. 7a) shows this advantage **can fall to zero** when fake alerts are cheap and frequent (feint probability >80%, low feint cost) — the exact attack condition most relevant to this project's threat model. **Correct citation form: "in their case study, a learned policy reduced an internally-defined cost metric by up to ~20% in the best case, with the improvement vanishing under some adversarial conditions" — not a flat "20% risk reduction."**
+7.1.2. **Correction to the "20% risk reduction" figure — the original framing overstated this.** "Risk" = Expected Cumulative Cost (ECuC), a discounted, dollar-denominated cost built from an author-chosen cost table (Table VII, **corrected 2026-12-02 by page-position check, see §4.1.8**: reward for dismissing a feint $80; reward for identifying a real physical-layer attack $500; reward for identifying a real cyber-layer attack **$100**; cost of an incomplete or no response **$300**. The earlier version of this entry had $300 and $100 swapped.) — **this cost table has no cited empirical source**, unlike the paper's arrival-time and inspection-time parameters, which do cite references. The reduction is measured against the paper's own "default" strategy (de-emphasis filtering switched off, not a no-detection baseline). **~20% is the single best result among four tested alert categories under one fixed benchmark setup** — the other three categories reached only ~16%. The paper's own sensitivity analysis (Fig. 7a) shows this advantage **can fall to zero** when fake alerts are cheap and frequent (feint probability >80%, low feint cost) — the exact attack condition most relevant to this project's threat model. **Correct citation form: "in their case study, a learned policy reduced an internally-defined cost metric by up to ~20% in the best case, with the improvement vanishing under some adversarial conditions" — not a flat "20% risk reduction."**
 
 ### 7.2 Real, named techniques for training a policy against this
 

@@ -1463,3 +1463,56 @@ Created `docs/paper/ARSS_Paper_Draft.tex` and `docs/paper/references.bib`: IEEEt
 - [ ] Reward-coefficient design session (gates all learned methods)
 - [ ] Decide: online vs. offline RL; the workload-aware threshold variant; adversarial hardening in scope or future work
 - [ ] Team redraws Figs. 1–2 by hand; plan the simulator and experiment-design figures (>4 self-made figures)
+
+---
+
+## 📁 SESSION: December 2, 2026 (continued) — WP1.1 started: Tariq and RADAMS verified, three standing errors corrected
+
+---
+
+### Team standard, stated explicitly
+Extraction and validation must be factual, with zero tolerance for mistakes; a wrong extracted value is a false claim. Method adopted:
+- Numbers from two-column PDFs and tables are read by **page coordinates** (`tools/pdf_lines.py`, `tools/pdf_band.py`, built on pypdf), not from column-aligned text dumps.
+- Automated summaries are treated as leads only, never as facts.
+
+### Tariq et al. 2025 (full PDF, already in `archive/`)
+- **Title confirmed:** "Alert Fatigue in Security Operations Centres: Research Challenges and Opportunities", ACM CSUR 57(9), Article 224, April 2025. The scope document's title was wrong.
+- **The 51% figure comes from a Trend Micro 2021 survey; the 49% figure from IBM / Morning Consult 2023.** Tariq cites both; neither is Tariq's own finding. The paper draft now cites the originals.
+
+### RADAMS (arXiv v2 PDF, read in full)
+- **The policy observes only the alert's category label.** Operator stress, efficiency and the queue exist only in the simulated environment, so RADAMS's policy does not respond to current load.
+- **The action is salience, not disposition:** it makes the next m alerts less noticeable, and the human still dismisses or escalates.
+- **RADAMS *does* queue uninspected alerts.** "Persistent backlog" alone is therefore not a differentiator; ARSS's claim is now a backlog **observed by the policy**.
+
+### Errors corrected
+- **Facts doc §7.1.2 (stage costs):** the cyber-layer and incomplete-response values had been swapped since Sept 2026. The correct values are $100 (cyber) and $300 (incomplete), confirmed by the page position of each table row.
+- **Facts doc §4.1.3 and §4.3.3:** RADAMS states no "400 alerts/hour". It gives inter-arrival means of 6–15 s and an uncited "over 10 thousand of alerts in each work shift".
+- **Paper draft:** gap sentence, RADAMS paragraph, positioning-table row, simulator parameter table and Tariq citations all updated. 41 citations, static check clean.
+
+### Deliverable
+`docs/research/WP1.1_Novelty_Lock.md`: 2 of 7 sources done.
+
+### What's Next
+- [ ] Remaining WP1.1 sources: Shah TPDS 2020 and TIFS 2019, Ghadermazi 2024 and Lázaro 2026 (all paywalled; need downloads), Jalalvand 2025 (free), plus the Tong 2020 re-check
+- [ ] Retrieve the Trend Micro 2021 and IBM 2023 originals to confirm wording at the source
+
+---
+
+## 📁 SESSION: December 2, 2026 (continued) — Repository restructured, README rewritten
+
+---
+
+### Documentation consolidated
+- **`docs/` on GitHub now holds four working documents:** Milestones (start here), this Journal, Facts and Figures, and the System Design Walkthrough. Alongside them sit the title-defence deck, `docs/figures/` and `docs/research/`.
+- **Archived locally to `docs/archive/`; nothing deleted:**
+  - `ARSS_Next_Phase_Plan.md`: fully absorbed into the Milestones file. Its two uncovered items (a supervised defer-threshold variant, and the offline-RL + bandit hybrid question) were added to WP1.5.
+  - `ARSS_Scope_Document_v3.md`: outdated.
+  - `ARSS_RL_Concepts_Primer.md`: describes the pre-September architecture.
+  - `system model diagram.png`: an older duplicate of `figures/system model.png`.
+- **New local-only `admin/` folder (git-ignored):** the 2027 title submission form, the supervisor's signature, department templates (SRS, title sample, scope sample), and an example SRS from another team (`Scope Documents.pdf`, previously at the repo root).
+- **Moved to `archive/`:** `rough notes.md` (already reflected in the Walkthrough) and the other team's VYREX comparison note.
+- **Deleted:** `Thumbs.db` and a stale Office lock file.
+- **`.gitignore`:** now also excludes `admin/` and `docs/paper/` (unpublished manuscript; share via Overleaf).
+
+### README rewritten
+Professional, complete, and limited to verified claims. Sections: overview, motivation (51%/49% attributed to the original Trend Micro and IBM surveys), research questions and H1, system design, the four methods, planned evaluation, related work, scope, status, repository structure, team, references. The MIT licence badge was removed because the repository has no LICENSE file.
