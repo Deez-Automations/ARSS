@@ -1516,3 +1516,30 @@ Extraction and validation must be factual, with zero tolerance for mistakes; a w
 
 ### README rewritten
 Professional, complete, and limited to verified claims. Sections: overview, motivation (51%/49% attributed to the original Trend Micro and IBM surveys), research questions and H1, system design, the four methods, planned evaluation, related work, scope, status, repository structure, team, references. The MIT licence badge was removed because the repository has no LICENSE file.
+
+---
+
+## 📁 SESSION: December 2, 2026 (continued) — Paywalled papers retrieved and identified
+
+---
+
+### Papers now in `archive/papers/` (git-ignored; publisher files are not redistributed)
+Each one was identified from its own title page or ACM reference block, not from its filename. Final publication details were cross-checked with Crossref where the file didn't carry them.
+
+- **WP1.1:**
+  - Shah, Ganesan, Jajodia, Cam, "A Two-Step Approach to Optimal Selection of Alerts for Investigation in a CSOC," IEEE TIFS 14(7):1857–1870, July 2019. Accepted manuscript; final details from Crossref.
+  - Ghadermazi, Shah, Jajodia, "Machine Learning and Optimization Framework for Efficient Alert Management in a Cybersecurity Operations Center," ACM DTRAP 5(2), Art. 19, June 2024. **This title had been missing from our records since September.**
+- **WP1.2** (George Mason / ARL CSOC group: analyst scheduling and operational effectiveness):
+  - "Dynamic Scheduling of Cybersecurity Analysts for Minimizing Risk Using Reinforcement Learning," ACM TIST 8(1), 2016.
+  - "Optimal Scheduling of Cybersecurity Analysts for Minimizing Risk," ACM TIST 8(4), 2017.
+  - "Dynamic Optimization of the Level of Operational Effectiveness of a CSOC Under Adverse Conditions," ACM TIST 9(5), 2018.
+  - "An Outsourcing Model for Alert Analysis in a Cybersecurity Operations Center," ACM TWEB 14(1), Art. 2, 2020. Saved by hand as full-text HTML, because ACM's Cloudflare check blocks automated downloads. Checked: about 12,200 words, all sections present, authors and DOI match Crossref.
+
+### Notes
+- The 2016 TIST paper applies RL to analyst scheduling. It belongs in the WP1.1 comparison as well as WP1.2.
+- The paper bibliography (local) now has verified metadata for Shah TIFS 2019 and Ghadermazi 2024. Full-text reads are still pending.
+- **Still awaiting access:** Shah et al. TPDS 2020 (highest remaining novelty risk) and Lázaro et al. 2026.
+
+### What's Next
+- [ ] WP1.1: read Shah TIFS 2019 and Ghadermazi 2024 (position-verified method); add the 2016 TIST RL-scheduling paper to the comparison
+- [ ] WP1.2: extract SOC parameters (alert rates, shifts, analyst expertise, absenteeism, service times) from the four group papers into the parameter table

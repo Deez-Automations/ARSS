@@ -9,10 +9,16 @@
 |---|---|---|
 | Tariq et al. 2025 (ACM CSUR) | Done [FULL] | `archive/Tariq et al. 2025 (Alert Fatigue Survey).pdf` |
 | RADAMS, Huang & Zhu 2022 | Done [FULL] | arXiv:2111.03463v2 PDF |
-| Shah et al. TPDS 2020 | Not started; paywalled (IEEE Xplore) | — |
-| Shah et al. TIFS 2019 | Not started; paywalled (IEEE Xplore) | — |
-| Ghadermazi et al. 2024 (DTRAP) | Not started; paywalled (ACM DL) | — |
-| Lázaro et al. 2026 (AIAI) | Not started; paywalled (SpringerLink) | — |
+| Shah et al. TPDS 2020 | Not started; access requested (IEEE Xplore) | — |
+| Shah et al. TIFS 2019 | PDF in hand (accepted manuscript); read pending | `archive/papers/A_Two_Step_Approach_to_Optimal_Selection.pdf` |
+| Ghadermazi et al. 2024 (DTRAP) | PDF in hand; read pending | `archive/papers/3644393.pdf` |
+| Lázaro et al. 2026 (AIAI) | Not started; access requested (SpringerLink) | — |
+
+**Also in hand for WP1.2 (same research group; titles and venues verified from each PDF's own ACM reference block):**
+- Ganesan, Jajodia, Shah, Cam, "Dynamic Scheduling of Cybersecurity Analysts for Minimizing Risk Using Reinforcement Learning," *ACM TIST* 8(1), Art. 4, July 2016. `archive/papers/2882969.pdf`
+- Ganesan, Jajodia, Cam, "Optimal Scheduling of Cybersecurity Analysts for Minimizing Risk," *ACM TIST* 8(4), Art. 52, Feb 2017. `archive/papers/2914795.pdf`
+- Shah, Ganesan, Jajodia, Cam, "Dynamic Optimization of the Level of Operational Effectiveness of a CSOC Under Adverse Conditions," *ACM TIST* 9(5), Art. 51, April 2018. `archive/papers/3173457.pdf`
+- Shah, Ganesan, Jajodia, Cam, "An Outsourcing Model for Alert Analysis in a Cybersecurity Operations Center," *ACM Transactions on the Web* 14(1), Art. 2, 2020, DOI 10.1145/3372498. Venue, volume and article number are confirmed in the saved page ("ACM Trans. Web, Vol. 14, No. 1, Article 2"); year from Crossref. Full-text HTML (about 12,200 words, all sections): `archive/papers/An Outsourcing Model for Alert Analysis in a Cybersecurity Operations Center.html`
 | Jalalvand et al. 2025 | Not started; free (arXiv:2506.18462) | — |
 | Tong et al. 2020 | Re-check pending; free (AAAI) | — |
 

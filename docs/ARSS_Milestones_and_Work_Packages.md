@@ -225,10 +225,10 @@ Save PDFs to `archive/papers/`, which is git-ignored: never redistribute publish
 | # | Paper | Where | Needed for |
 |---|---|---|---|
 | 1 | Shah, Ganesan, Jajodia, Samarati, Cam, "Adaptive Alert Management for Balancing Optimal Performance among Distributed CSOCs Using Reinforcement Learning," IEEE TPDS, 2020 | IEEE Xplore | WP1.1 (novelty risk #2); WP1.2 (their simulation setup) |
-| 2 | Shah, Ganesan, Jajodia, Cam, "A Two-Step Approach to Optimal Selection of Alerts for Investigation in a CSOC," IEEE TIFS, 2019 | IEEE Xplore | WP1.1, WP1.2 |
-| 3 | Ghadermazi et al., ACM Digital Threats: Research and Practice, 2024, DOI 10.1145/3644393 | ACM DL | WP1.1 (title still unrecorded) |
+| 2 | Shah, Ganesan, Jajodia, Cam, "A Two-Step Approach to Optimal Selection of Alerts for Investigation in a CSOC," IEEE TIFS 14(7), 2019 | IEEE Xplore | WP1.1, WP1.2. **✅ Downloaded 2026-12-02** |
+| 3 | Ghadermazi, Shah, Jajodia, "Machine Learning and Optimization Framework for Efficient Alert Management in a Cybersecurity Operations Center," ACM DTRAP 5(2), 2024 | ACM DL | WP1.1. **✅ Downloaded 2026-12-02** |
 | 4 | Lázaro et al., "AI-Driven Alert Triage in Security Operations Centers…," AIAI 2026, Springer, DOI 10.1007/978-3-032-30805-4_11 | SpringerLink | WP1.1 (closest real-data work) |
-| 5 | Other CSOC papers by the same group (Ganesan, Jajodia, Shah, Cam): **search** IEEE Xplore / ACM DL for their analyst-scheduling and CSOC-simulation work, 2016–2020 | IEEE Xplore / ACM DL | WP1.2 (they model CSOC analyst queues; possibly the best simulator precedent). *Titles not yet confirmed: search by author.* |
+| 5 | Other CSOC papers by the same group (Ganesan, Jajodia, Shah, Cam): **search** IEEE Xplore / ACM DL for their analyst-scheduling and CSOC-simulation work, 2016–2020 | IEEE Xplore / ACM DL | WP1.2. **✅ 3 downloaded** (ACM TIST 2016, 2017, 2018: analyst scheduling and CSOC operational effectiveness). **✅ 4th saved (HTML):** "An Outsourcing Model for Alert Analysis in a Cybersecurity Operations Center," ACM TWEB 14(1), Art. 2, 2020, DOI 10.1145/3372498 |
 | 6 | Chavali et al., SAC-AP, IEEE CEC 2022, DOI 10.1109/CEC55065.2022.9870423 | IEEE Xplore | Title check only (low priority) |
 | 7 | Published versions of RADAMS (Computers & Security 2022) and Jalalvand (Information Sciences 2026) | ScienceDirect | Final citation check only; arXiv versions are enough for reading |
 
