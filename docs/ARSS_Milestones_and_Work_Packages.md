@@ -1,0 +1,248 @@
+# ARSS — Milestones and Work Packages
+
+**Created:** 2026-12-02. **Living tracker:** update the status column whenever a WP moves, and record decisions in §6. Nothing here is locked; milestones can be re-cut as the work changes.
+
+**How to use this file:** a **milestone** is a gate. Its exit criteria must be met before the next milestone's work starts in earnest. A **work package (WP)** is one person's job: a clear question, where to dig, a deliverable file, and a "done when" test. Assign WPs by name in the table in §2. Suggested owners follow the current role split (Daniyal: system design, literature, policy; Haider: detector, SOC-state tracking, testing; Daud: simulation, dataset, dashboard). Reassign freely.
+
+**Rules for every WP** (from `docs/internal/ARSS_RnD_Methods_Playbook.md`):
+- **Deliverable:** a markdown file in `docs/research/`, named `WPx.y_<topic>.md`.
+- **Sources:** every number has a source next to it, plus its evidence level: [FULL] (full text read), [ABSTRACT] (abstract only) or [ASSUMPTION] (no source).
+- **Never invent a value.** "Not found" is a valid, useful result.
+- **Separate facts from your own reasoning,** and label the reasoning.
+- **Track your sources as you work:** keep a short "sources checked" list, including what you searched and found nothing for.
+- **Finish with:** "What this means for ARSS" (3–5 bullets) and "Open questions".
+
+---
+
+## 1. Milestone map
+
+```
+M1 Research & design resolution  ◄── CURRENT
+   │  (feeds SRS content and paper §III–§VI)
+   ├──► M2 SRS report + presentation (week 13/14; on hold until the team says go)
+   ▼
+M3 Simulator v1 (built, tested, profiles frozen)
+   ▼
+M4 Baselines (static threshold + supervised)  ──►  M7 Splunk demo adapter (parallel)
+   ▼
+M5 Contextual bandit
+   ▼
+M6 Sequential RL (time-boxed)
+   ▼
+M8 Experiments, statistics, leakage audit
+   ▼
+M9 Paper + final report + defence
+```
+
+| # | Milestone | Exit criteria (all must hold) | Status |
+|---|---|---|---|
+| **M1** | Research & design resolution | Novelty wording final; simulator parameters sourced; reward designed; alert-stream spec written; RL/bandit/label choices decided; evaluation plan written | **CURRENT** |
+| M2 | SRS report + presentation | SRS doc complete per template (justified N/A sections); slides with project background; presented | On hold (team decision 2026-12-01) |
+| M3 | Simulator v1 | Gymnasium env runs end to end on the CIC-IIoT alert stream; invariant tests pass; sanity check vs. queueing theory passes; workload profiles **frozen** | Not started |
+| M4 | Baselines | Static threshold (+ workload-aware variant, if chosen) and supervised classifier run on all profiles, with outcomes logged | Not started |
+| M5 | Contextual bandit | Chosen bandit runs on all profiles; online vs. offline protocol as decided in M1 | Not started |
+| M6 | Sequential RL | Chosen algorithm trained within a fixed time box; if it fails to converge, that is documented as a result | Not started |
+| M7 | Splunk demo adapter | Alerts go into Splunk → ARSS decides → decision written back; a demo script exists | Not started |
+| M8 | Experiments | All methods × all profiles × N seeds; statistical tests run; leakage audit signed off | Not started |
+| M9 | Write-up | Paper sections filled from results; Abstract and Conclusion written last; final report; defence deck | Draft skeleton exists (`docs/paper/`) |
+
+---
+
+## 2. Assignment board (fill in names)
+
+| WP | Title | Milestone | Suggested owner | Assigned to | Status | Deliverable |
+|---|---|---|---|---|---|---|
+| 1.1 | Novelty lock: full-text reads of closest prior work | M1 | Daniyal | | Not started | `docs/research/WP1.1_Novelty_Lock.md` |
+| 1.2 | SOC simulation grounding: dig everything on building the simulated SOC | M1 | Daud | | Not started | `docs/research/WP1.2_SOC_Simulation_Grounding.md` |
+| 1.3 | Reward and outcome design | M1 | Daniyal | | Not started | `docs/research/WP1.3_Reward_Design.md` |
+| 1.4 | Alert stream, severity and risk specification | M1 | Haider | | Not started | `docs/research/WP1.4_Alert_Stream_Spec.md` |
+| 1.5 | Decision-method choices (label, bandit, RL algorithm) | M1 | Daniyal | | Not started | `docs/research/WP1.5_Method_Choices.md` |
+| 1.6 | Evaluation and statistics plan | M1 | Haider | | Not started | `docs/research/WP1.6_Evaluation_Plan.md` |
+| 1.7 | Splunk feasibility check | M1 | Daud | | Not started | `docs/research/WP1.7_Splunk_Feasibility.md` |
+| 1.8 | Paywalled paper retrieval (list in §5) | M1 | Whoever has campus access | | Not started | PDFs in `archive/papers/` (git-ignored) |
+
+---
+
+## 3. Current milestone M1: work package cards
+
+### WP1.1 — Novelty lock: full-text reads of the closest prior work
+**Why:** the whole paper rests on a narrow gap: a per-alert disposition that is executed, with live observed capacity in the state, a backlog that persists, and closed-loop evaluation. RADAMS and Shah TPDS 2020 could each shrink it. Until they are read in full, the Introduction and Related Work stay at `[VERIFY]`.
+
+**Read in full:** RADAMS (free on arXiv), Shah TIFS 2019, Shah TPDS 2020, Ghadermazi 2024, Lázaro 2026, Jalalvand 2025 (free on arXiv), Tong 2020 (re-check only).
+
+**For each paper, answer:**
+1. What exactly is the decision (per alert? per period? routing?), and is it executed or only advised?
+2. What is in the policy's state? Is capacity or load **observed** by the policy, or only a constraint?
+3. Does the backlog carry over between decisions or periods?
+4. How is the policy evaluated: simulation (with which parameters?), backtest, or live?
+5. What do the authors list as limitations and future work? (Quote them.)
+
+**Also fix:** the citation conflicts logged in the journal on 2026-12-02 (Tong's first author, the two Tariq titles, the SA-MDP author list, slide 4's misattributed 20% figure).
+
+**Deliverable:** one card per paper (Dr. Salman's note template: Purpose / Method / Findings / Limitations / Relevance) and a completed version of paper Table I, with no "n.v." cells. End with a recommended final gap sentence.
+
+**Done when:** every row of the positioning table is filled from full text, and the team agrees on the gap sentence.
+
+**Effort:** about 3–4 days.
+
+---
+
+### WP1.2 — SOC simulation grounding: "find everything on how to build our simulated SOC"
+**Why:** no public dataset records SOC workload, so the simulator's credibility *is* the project's credibility. Every parameter needs a source or an honest "assumption" label.
+
+**Questions to answer (with numbers and sources wherever possible):**
+1. **Alert arrivals:** typical alerts per hour or day for small, medium and large SOCs; how arrivals vary by time of day and weekday; whether arrivals come in bursts. Note: the 400 alerts/hour used by RADAMS and Jalalvand looks borrowed between papers. Find where it originally came from.
+2. **Handling times:** minutes per alert by severity or type, and their distribution (mean, spread, long tail?).
+3. **Staffing:** analysts per shift; shift patterns (8h/12h, follow-the-sun); night, weekend and holiday reductions (we already have 50–90% cuts from the Semperis survey; find more).
+4. **Real data with timestamps:** check Microsoft's public **GUIDE** dataset. What fields does it have (incident timestamps per organization?), and what does its licence allow? Find any other public incident or alert dataset with timestamps. Also check whether CIC-IIoT 2025's own timestamps give a usable arrival pattern.
+5. **How others built their simulators:** extract the simulation setup (arrival model, analyst model, parameters, and where those came from) from RADAMS, Jalalvand 2025, Tong 2020, the Shah/Ganesan/Jajodia CSOC papers, and Etcibasi 2026.
+6. **Modelling choices:** M/M/c vs. a non-homogeneous Poisson process; how to model shifts; how to represent an analyst's speed and expertise.
+7. **Tools:** SimPy vs. a hand-written event loop inside a Gymnasium environment; how others combine the two.
+8. **Validation without real data:** how simulation studies justify credibility when no data exists (face validity, comparison with queueing formulas, sensitivity analysis, freezing scenarios before experiments).
+9. **Neighbouring fields:** call-centre staffing (Erlang C), emergency-department and dispatcher queueing. Which parameter shapes can we borrow, and with what caveat?
+
+**Where to dig:** IEEE Xplore, ACM DL, ScienceDirect, arXiv, Google Scholar (forward snowballing from RADAMS, Jalalvand and Shah), USENIX and ACM CCS SOC field studies, vendor SOC reports (label as grey literature).
+
+**Deliverable:**
+- a **parameter table** with columns: parameter | value or range | source | evidence level | notes;
+- a proposed **set of profiles** (e.g. calm, nominal, understaffed holiday, IDoS flood), each built from the table;
+- a recommended simulator design (½ page).
+
+**Done when:** every simulator parameter has a source or an explicit `[ASSUMPTION]` label, and the profile set is ready to be frozen in M3.
+
+**Effort:** about 5–7 days. This is the largest WP; it can be split (questions 1–4 to one person, 5–9 to another).
+
+---
+
+### WP1.3 — Reward and outcome design
+**Why:** the cost weights (C_an, R_ok, λ_miss, w(σ)) gate the training of all three learned methods. This is the item the Next Phase Plan put first.
+
+**Questions:**
+1. How do Tong 2020, RADAMS, Jalalvand 2025 and the SAC-AP/TD3-AP line define reward or cost? Where did their numbers come from? (Known: RADAMS's cost table has no empirical source.)
+2. Defensible real-world anchors: the cost of a missed or late-detected incident vs. the cost of an analyst-hour (industry breach-cost and salary reports; label them as grey literature).
+3. How is a **Defer** scored: when does its outcome count, and does waiting cost something even if the alert was benign?
+4. Can we avoid choosing one set of weights by reporting a **trade-off curve** across several weight settings instead? (Recommended: it removes "you picked the weights so your method wins".)
+5. Failure modes: reward hacking, e.g. a policy that closes everything when the miss penalty is too low.
+
+**Deliverable:** the proposed cost function, 2–3 alternatives, and the experiment that sweeps the weights.
+
+**Done when:** the team signs off the cost function and the sweep plan.
+
+**Effort:** about 3 days, then one team session.
+
+---
+
+### WP1.4 — Alert stream, severity and risk specification
+**Why:** the paper still has open decisions on how flows become alerts, how σ (severity) and r (risk) are assigned, and whether κ (confidence) can be trusted.
+
+**Tasks:**
+1. Document what `label3` and `label4` in CIC-IIoT 2025 contain (value counts, meaning) and whether they support severity tiers.
+2. Look at the timestamps: the time span, and the arrival pattern of attack vs. benign records.
+3. Write the **flow → alert conversion rules:** which records become alerts, de-duplication, timing, and the temporal train/test split.
+4. Propose a severity mapping per attack category, with a reason for each tier (ATT&CK tactic as context is allowed).
+5. Define the risk score r. Candidate: category impact × detector probability, mirroring Splunk risk-based alerting.
+6. **Run** the detector ablation (XGBoost alone vs. DNN alone vs. ensemble) and a calibration check (reliability diagram, Brier score) on a held-out set.
+
+**Deliverable:** the spec document plus the ablation and calibration results.
+
+**Done when:** someone else could regenerate the exact alert stream from the spec.
+
+**Effort:** about 4–5 days.
+
+---
+
+### WP1.5 — Decision-method choices
+**Why:** these choices fix what gets built in M4–M6.
+
+**Decide, with reasons:**
+1. **Supervised target label:** an outcome-derived "correct" action, or a simulated analyst's action? Which one avoids learning analyst bias?
+2. **Bandit:** LinUCB, Thompson sampling, or both; online updating, logged data, or both.
+3. **Sequential RL:** online DQN or PPO in our simulator, vs. offline CQL/BCQ (d3rlpy). Because we have a simulator, online training is feasible; does offline RL still earn its place (e.g. for a "learn from historical SIEM logs" story)?
+4. **Workload-aware static threshold:** include it as an extra baseline? (It isolates "workload information" from "learning".)
+5. **Adversarial hardening (IDoS):** in scope, or future work?
+
+**Deliverable:** a decision memo with one paragraph per choice (option, choice, reason, what would make us change it).
+
+**Done when:** the team signs off and §6 is updated.
+
+**Effort:** about 2 days, then one team session.
+
+---
+
+### WP1.6 — Evaluation and statistics plan
+**Why:** H1 says "no statistically significant increase in missed high-severity alerts". We need the exact test before running experiments, not after.
+
+**Tasks:**
+1. Choose the comparison design: paired across seeds within each profile.
+2. Choose the test and the correction for multiple comparisons, and how a non-inferiority-style claim ("not worse") is tested properly.
+3. Estimate how many seeds are needed (power).
+4. Finalise the metric set (paper Table V) and how "workload reduction at matched security" is computed.
+5. Write the leakage-audit checklist (what each method may see at decision time).
+
+**Deliverable:** an evaluation protocol of about 1–2 pages, plus the leakage checklist.
+
+**Done when:** the protocol could be handed to an outside reviewer.
+
+**Effort:** about 2–3 days.
+
+---
+
+### WP1.7 — Splunk feasibility check
+**Why:** Part 4 must stay small. Before promising anything in the SRS, we need to know what is actually possible.
+
+**Questions:**
+1. Which Splunk licence can we use (Free, developer, trial)? What are its limits (data per day, expiry, features)?
+2. HEC setup for pushing alerts in.
+3. How ARSS reads alerts out (REST search API or saved searches).
+4. How a decision gets written back.
+5. Does risk-based alerting need Splunk Enterprise Security (paid)? If so, what is our fallback?
+
+**Deliverable:** a 1-page feasibility note and a minimal round-trip plan.
+
+**Done when:** the team knows exactly which Splunk setup the demo will use.
+
+**Effort:** about 1 day.
+
+---
+
+## 4. Later milestones (cards will be written when M1 closes)
+- **M3 Simulator v1:** implement from WP1.2 + WP1.4. Gymnasium interface, invariant tests, queueing sanity check, profiles frozen and versioned.
+- **M4 Baselines:** static threshold (+ variant), then the supervised classifier.
+- **M5 Bandit:** implement as decided in WP1.5.
+- **M6 Sequential RL:** time-boxed. Write down the stopping rule before starting.
+- **M7 Splunk adapter:** from WP1.7; can run in parallel from M4 on.
+- **M8 Experiments:** follow the WP1.6 protocol; leakage audit before any result is reported.
+- **M9 Write-up:** fill paper §VIII–§XI; Abstract and Conclusion last; team rewrite of the draft prose in their own words.
+
+---
+
+## 5. Papers to retrieve (paywalled; needs campus or library access)
+
+Save PDFs to `archive/papers/`, which is git-ignored: never redistribute publisher PDFs in the repo.
+
+| # | Paper | Where | Needed for |
+|---|---|---|---|
+| 1 | Shah, Ganesan, Jajodia, Samarati, Cam, "Adaptive Alert Management for Balancing Optimal Performance among Distributed CSOCs Using Reinforcement Learning," IEEE TPDS, 2020 | IEEE Xplore | WP1.1 (novelty risk #2); WP1.2 (their simulation setup) |
+| 2 | Shah, Ganesan, Jajodia, Cam, "A Two-Step Approach to Optimal Selection of Alerts for Investigation in a CSOC," IEEE TIFS, 2019 | IEEE Xplore | WP1.1, WP1.2 |
+| 3 | Ghadermazi et al., ACM Digital Threats: Research and Practice, 2024, DOI 10.1145/3644393 | ACM DL | WP1.1 (title still unrecorded) |
+| 4 | Lázaro et al., "AI-Driven Alert Triage in Security Operations Centers…," AIAI 2026, Springer, DOI 10.1007/978-3-032-30805-4_11 | SpringerLink | WP1.1 (closest real-data work) |
+| 5 | Other CSOC papers by the same group (Ganesan, Jajodia, Shah, Cam): **search** IEEE Xplore / ACM DL for their analyst-scheduling and CSOC-simulation work, 2016–2020 | IEEE Xplore / ACM DL | WP1.2 (they model CSOC analyst queues; possibly the best simulator precedent). *Titles not yet confirmed: search by author.* |
+| 6 | Chavali et al., SAC-AP, IEEE CEC 2022, DOI 10.1109/CEC55065.2022.9870423 | IEEE Xplore | Title check only (low priority) |
+| 7 | Published versions of RADAMS (Computers & Security 2022) and Jalalvand (Information Sciences 2026) | ScienceDirect | Final citation check only; arXiv versions are enough for reading |
+
+**Already on disk, no download needed:**
+- `archive/Tariq et al. 2025 (Alert Fatigue Survey).pdf`: use it to verify the 51%/49% wording and the title conflict.
+- `archive/Jalalvand et al. 2024 (Alert Prioritization Survey).pdf`.
+
+**Free, no paywall:** Tong 2020 (AAAI open access), RADAMS (arXiv 2111.03463), Jalalvand 2025 (arXiv 2506.18462), Etcibasi 2026 (arXiv 2604.10250), Microsoft CCS 2026 (arXiv 2607.16963), the 2026 survey (arXiv 2605.08316).
+
+**Worth searching for WP1.2 (likely free; titles to confirm before citing):** SOC field studies at USENIX Security and ACM CCS that report real SOC operations data, such as alert volumes, false-positive rates and analyst time. Search "SOC analysts qualitative study", "security operations center field study", "SOC issues qualitative".
+
+---
+
+## 6. Decision log
+| Date | Decision | Made by | Notes |
+|---|---|---|---|
+| 2026-10-07 | Four methods: static threshold, supervised, contextual bandit, sequential RL | Team | Learning-to-defer dropped as a separate arm |
+| 2026-12-01 | No SRS drafting until the team says go | Team | SRS presentation week 13/14 |
+| | | | |

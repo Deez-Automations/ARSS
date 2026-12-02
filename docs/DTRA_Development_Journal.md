@@ -1322,3 +1322,144 @@ Updated `ARSS_Scope_Document_v3.md` in five places — the Abstract, the §1.2 o
 *Journal updated: September 27, 2026*
 
 > **The Bottom Line:** Two challenges landed today, one aimed at a competitor's capabilities, one aimed at the project's own paperwork, and both got the same treatment: go check the primary source instead of trusting the last pass. Charlotte AI's "agentic" branding doesn't reach workload-awareness, confirmed fresh. The scope document's own citations had quietly regressed twice without anyone editing them on purpose — caught only because reviewing someone else's reasoning document happened to route back through the same paragraph. The sixth method is now locked with an actual reason attached instead of sitting as a maybe.
+
+---
+
+## 📁 SESSION: December 1, 2026 — Context resync after a lost session (reconstruction, Sept 28 – Oct 31)
+
+---
+
+### Why this entry exists
+
+A working session was lost, and the journal had not been updated since Sept 27, even though work continued through at least Oct 31. This entry rebuilds the missing stretch from evidence actually in the repo: git history, file modification dates, and the contents of the newer documents. Anything below that is inferred rather than read directly from a file is marked as inferred.
+
+### What happened between Sept 28 and Oct 31 (reconstructed)
+
+- **Title defence (Presentation 1) took place** in the Sept 28 – Oct 1 window. Both decks are in `docs/`: `ARSS Title Defense.pptx` (Sept 29) and `ARSS Title Defense Revised.pptx` (Sept 30). A third copy, `ARSS_Title_Defense_Revised.pptx` (Sept 29, ~5.4 MB), is untracked and may duplicate one of those two. *Inferred:* the panel outcome and feedback were never written down anywhere in the repo.
+- **Method count went from six to four** (commit `d5c934c`, Oct 7). The six-method list locked on Sept 27 (static, supervised, learning-to-defer, bandit, offline RL, online RL) became four: static threshold, supervised classifier, contextual bandit, and sequential RL. Learning-to-defer was dropped as a separate arm, and offline and online RL were folded into one "sequential RL" arm (the CQL / BCQ / DQN choice is still open inside it). The README, the scope document v3, and the Oct 31 title form all now say four.
+- **Repo cleanup, Oct 9–10** (commits `282da8d`, `86f62ac`, `3062faf`, merge `400e4d2`). v1/, v2/, `ARSS_Paper.tex`, the old scope documents, the literature review, and the pre-reset slide content were untracked and moved to `archive/` and `docs/archive/`; nothing was deleted from disk. The README was rewritten for the four-method direction. Team names were standardised to Muhammad Haider Iqbal and Syed Muhammad Daud. The supervisor's signature PDF was removed from tracking.
+- **VYREX comparison note** (`docs/VYREX-vs-ARSS.pdf`, dated Oct 6, untracked). This is another GIKI team's document (VYREX: Air-Gapped SOC & Vulnerability Intelligence Platform, supervised by Dr. Zubair Ahmad) written for the evaluation panel to separate their project from ARSS. Their own reading is that ARSS's research is the workload-aware policy and VYREX's is the explained risk score, and they credit ARSS with the workload model, the simulator, and the learning methods. One point aimed at ARSS is worth acting on: they note that **ARSS's slides do not specify the Alert Understanding scoring model**. The two-stage detector exists, so this is a gap in presentation, not in the work, but it should be stated explicitly in future materials. This is another team's file and should stay out of the public repo.
+- **`docs/ARSS_Next_Phase_Plan.md`** (Oct 10, untracked) is the post-defence design-resolution plan. Two workstreams: per-method black boxes (supervised target label, LinUCB vs. Thompson Sampling, CQL / BCQ / DQN, reward coefficients λ_miss / C_analyst / C_biz) and dataset/simulation preparation (alert-stream conversion spec, severity/confidence rules, SOC-state simulation profiles, reward engineering, a leakage audit). Agreed order: reward engineering first.
+- **Dataset feature-count discrepancy resolved, Oct 21** (`ARSS_Facts_and_Figures.md` §9.5–9.7, **uncommitted**). Checked directly against `v2/CICIIOT2025/`: 685,671 rows and 94 raw columns, of which **71** numeric features feed the detector. The earlier "22 features" claim came from a different third-party variant. New findings: `label3` and `label4` are unused and may help severity tiering; `device_name` / `device_mac` are unused and could support asset-importance weighting; the timestamp fields allow a real time-ordered alert stream. The existing split is random stratified, not temporal, so the sequential methods need their own time-ordered split.
+- **FYP 2027 title submission form** (`ARSS project.docx` / `.pdf`, Oct 31, untracked). Fills in the department template (`FYP Project Title Sample 2027.docx`, a sample using another project, EduLM) with the ARSS title, a three-paragraph abstract on the four-method direction, and the advisor's details.
+
+### Issues found during this resync
+
+- **Several pushed commits carry commit metadata that doesn't match the team's standard.** Correcting it means rewriting already-pushed history, which needs an explicit team decision.
+- **Merge commit `400e4d2` has the wrong author** ("ARSS Agent", a placeholder address) instead of the team's commit identity. It is also pushed.
+- **The Oct 31 abstract names Splunk, Microsoft Sentinel, and CrowdStrike** in a "they handle a calm day and a crisis in the same way" claim. That is exactly the sharp, name-specific phrasing the team chose on Sept 28 to keep off panel-facing material. The claim is verified (§10 of Facts and Figures), so it is accurate, but it is worth deciding whether to keep it in a formal submission.
+- **The system design walkthrough checklist still says "five-way comparison"** in its open items. That is stale against the four-method direction.
+- **Carried over and still open:** the Okafor 2026 primary-text verification; the XGBoost-alone vs. ensemble ablation; the official rubric (never recorded as received); and the panel feedback from the title defence (never recorded).
+
+### Current uncommitted / untracked state (as of this entry)
+
+- Modified: `docs/ARSS_Facts_and_Figures.md` (the Oct 21 §9.5–9.7 resolution)
+- Untracked: `docs/ARSS_Next_Phase_Plan.md`, `docs/ARSS_Title_Defense_Revised.pptx` (possible duplicate), `docs/VYREX-vs-ARSS.pdf` (another team's document, do not publish), `ARSS project.docx/.pdf`, `FYP Project Title Sample 2027.docx` (department sample), `SDP - Scope Document - Sample.docx`, `Scope Documents.pdf`, `rough notes.md`
+
+### What's Next
+
+- [ ] Record the title-defence outcome and panel feedback (only the team has this)
+- [ ] Decide whether to correct the commit metadata on already-pushed commits (rewriting history vs. leaving it)
+- [ ] Commit the Facts and Figures §9.5–9.7 update and the Next Phase Plan, staging those files explicitly
+- [ ] Decide whether the Oct 31 title form keeps the named-platform sentence
+- [ ] Start the Next Phase Plan with reward engineering (§3.3), the agreed first item
+- [ ] Name the Alert Understanding model (the two-stage detector) explicitly in future slides and documents, which closes the gap the VYREX note pointed out
+
+---
+
+*Journal updated: December 1, 2026 (reconstruction entry)*
+
+> **The Bottom Line:** Nothing was lost from disk. The gap was in the record, not the work. The direction is unchanged (workload-adaptive triage), the method list narrowed from six to four, the repo was cleaned to match, and the first real design-phase plan exists. What the files cannot tell us is how the defence actually went. That has to come from the team.
+
+---
+
+## 📁 SESSION: December 1, 2026 (continued) — Git history corrected, R&D method imported, SRS template received
+
+---
+
+### Git history rewritten and force-pushed
+At the team's request, the whole history of `main` was rewritten:
+- **Identity:** all 64 commits now carry `Muhammad Daniyal <daniyal.itservices@gmail.com>` as both author and committer, replacing several inconsistent earlier identities (placeholder agent names, an older address, and the GitHub web committer).
+- **Metadata:** stray commit-message trailers were removed.
+- **Verification:** the file tree is byte-identical before and after the rewrite (tree `b42e8d4`). The rewrite was force-pushed with a lease (`400e4d2` → `87e0417`).
+
+**Root cause found:** this repo's *local* git config is set to `ARSS Agent <agent@dtra.ai>`. That made it the committer on every commit, even when the correct author was passed. Future commits must set both identities explicitly.
+
+Two things for teammates and GitHub:
+- Anyone with an older clone needs to re-clone, or run `git fetch && git reset --hard origin/main`.
+- GitHub's contributor graph can take a while to refresh.
+
+### R&D method imported from the CS-493 Scientific survey project
+All reusable method from `GIKI/Semester 7/Scientific/` was consolidated into `docs/internal/ARSS_RnD_Methods_Playbook.md`. This covers:
+- Dr. Salman's Week 2–7 lecture teachings and his grading rubric
+- the team's own work rules
+- the traps the survey's peer review exposed
+- a table mapping each survey practice to its ARSS technical-write-up equivalent
+
+`docs/internal/` was added to `.gitignore`: the playbook paraphrases copyrighted lecture slides, so it must not be published. The survey's subject matter (backdoors / industrial anomaly detection) was not imported because it has no bearing on ARSS.
+
+### SRS template and supervisor instructions received
+`SRS Template.docx` was added at the repo root. Presentation 2 is the "Project Requirements Specifications" report plus slides built from it, opening with a short project background. The supervisors schedule it in week 13 or 14. Sections that don't apply are marked N/A with a justification rather than force-fitted. **Team decision: no SRS drafting yet.** There is a lot of work and redirection to settle first. The template was reviewed only; nothing was written for it.
+
+### What's Next
+- [ ] Settle the pending direction and work changes before SRS drafting starts
+- [ ] Commit, with explicit staging and the correct identity: the Facts and Figures §9.5–9.7 update, the Next Phase Plan, this journal, and the `.gitignore` line
+- [ ] Record the title-defence outcome and panel feedback (still unrecorded)
+- [ ] Check the FYP calendar for when weeks 13–14 actually fall
+
+---
+
+## 📁 SESSION: December 2, 2026 — Scope reality check, novelty discussion, first paper draft
+
+---
+
+### Discussion: how deep the hole is
+A senior split the scope into four parts:
+1. Alert estimation
+2. A trustworthy simulated SOC
+3. Four decision policies
+4. A Splunk prototype
+
+Assessment recorded:
+- **Part 1 is about 70% built.** v2 already gives an attack probability and a category. Missing pieces: risk as a documented mapping, and confidence calibration.
+- **Part 2 is the deepest hole,** because the simulator has to be credible: no public SOC workload data exists, and there is a circularity risk in designing both the simulator and the policies.
+- **Part 3:** the RL arm carries most of the time risk. A negative RL result still answers RQ2.
+- **Part 4 should stay a thin demo adapter.**
+- **Open question raised:** with a simulator available, online RL may fit better than offline CQL/BCQ.
+
+### Novelty: "has anyone thought of this?"
+Yes, and the paper must say so. The prior line of work includes Tong 2020, RADAMS 2022, Shah TIFS 2019 / TPDS 2020, Ghadermazi 2024, Jalalvand 2025, Lázaro 2026 and Microsoft CCS 2026.
+
+ARSS addresses specific limitations of these works. Its gap is the combination of:
+- a per-alert disposition that is actually executed,
+- live, observed capacity in the policy's state,
+- a persistent backlog,
+- closed-loop evaluation.
+
+**RADAMS is now the most important comparison to re-read.** Its RL policy already reads a stress signal computed from the arrival rate, so ARSS's difference must not rest on that signal alone.
+
+### Citation and characterization errors found (not yet fixed in the source docs)
+- **Title-defence slide 4** attributes the "20%, best-of-4 categories, drops to zero under feints" result to Tong et al. Per the verified notes, it belongs to **RADAMS**.
+- **The scope and context docs give Tong et al.'s first author as "Y. Tong".** The DOI record used on the slide gives **Liang Tong**.
+- **The scope doc calls Shah et al. TPDS 2020 "non-learned".** Its title and the Sept 23 pass show it **uses RL** with live load, for inter-site routing.
+- **Tariq et al. 2025** appears with two different titles across the docs.
+- **The Zhang SA-MDP author list** differs between the facts doc and the scope doc.
+
+### First paper draft
+Created `docs/paper/ARSS_Paper_Draft.tex` and `docs/paper/references.bib`: IEEEtran journal format, Overleaf-ready, not compiled locally because no LaTeX is installed. The draft is built from the newest sources (revised title-defence deck, workflow diagram, concept-clarification Q&A, context overview, Next Phase Plan, facts reference, journal), not the outdated scope doc.
+
+**Status of each section:**
+- **Written:** Introduction (with RQ1, RQ2 and H1), Background, Related Work (critical, with a positioning table), Problem Formulation (alert observation, six-signal state, severity floor, cost/objective, threat model), Architecture, Decision Methods, Experimental Design (protocol and metrics), Threats to Validity.
+- **Headings only, by design:** Abstract and Conclusion (written last), Results, Discussion, Simulator validity, Statistical analysis.
+- **Markers:** 9 `\verify{}` claims, 21 `\open{}` decisions and 14 `\teamnote{}` instructions, all visible in colour.
+- **Bibliography:** all 39 entries carry a STATUS comment. Unrecorded titles are left as visible placeholders rather than guessed.
+- **Static check:** all citations resolve, environments are balanced, references are defined, no em dashes.
+
+**Not committed.** It is an unpublished manuscript; keep it out of the public repo until submission. The draft prose is a working skeleton that the team rewrites in their own words before any graded submission (originality rules; Turnitin).
+
+### What's Next
+- [ ] Re-read RADAMS and Shah TPDS 2020 in full; finalize the novelty wording in §I and §III
+- [ ] Resolve the citation conflicts above, and fix slide 4 if the deck is reused
+- [ ] Reward-coefficient design session (gates all learned methods)
+- [ ] Decide: online vs. offline RL; the workload-aware threshold variant; adversarial hardening in scope or future work
+- [ ] Team redraws Figs. 1–2 by hand; plan the simulator and experiment-design figures (>4 self-made figures)

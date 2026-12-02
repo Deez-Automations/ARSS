@@ -49,3 +49,7 @@ Fawad Sign.pdf
 
 # Documentation (Local Only — uncomment to exclude)
 # docs/
+
+# Internal working notes: paraphrased course material (copyrighted lectures)
+# and team-only planning; kept locally, not published
+docs/internal/
