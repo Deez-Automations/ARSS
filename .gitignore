@@ -31,7 +31,7 @@ Thumbs.db
 ~$*.ppt
 ~$*.pptx
 
-# Local Claude Code tooling (skills, plugins) — not project source
+# Local editor/tooling configuration — not project source
 .claude/
 
 # Old-version docs — describe the pre-reset architecture, kept locally for

@@ -1,6 +1,6 @@
 # ARSS — System Design Walkthrough
 
-*A section-by-section understanding pass on the WHY, WHAT, and HOW of the project, done as a live back-and-forth between the team and Claude — questions asked, pushed on, and answered in the order it actually happened. Nothing here has been cleaned up or rewritten after the fact. This is the raw working session, formatted for readability, not smoothed into a summary. Where the team corrected something Claude said, the correction stands in the record, not edited away.*
+*A section-by-section understanding pass on the WHY, WHAT, and HOW of the project, done as a live question-and-answer working session — questions asked, pushed on, and answered in the order it actually happened. Nothing here has been cleaned up or rewritten after the fact. This is the raw working session, formatted for readability, not smoothed into a summary. Where the team corrected an earlier answer, the correction stands in the record, not edited away.*
 
 *Purpose: so the whole team can read exactly how each design point was reached — the objection, the honest answer, and what's still open — instead of only seeing conclusions.*
 

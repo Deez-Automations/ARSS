@@ -686,7 +686,7 @@ ARSS fills the trust gap — explainable, MITRE-grounded, plain-English triage. 
 
 ### Context: Session Recovery
 
-Previous Claude Code session for this project was lost. Rebuilt full context from scratch by reading every doc, the git log, and the actual v2 code — not just the docs' claims about the code. That distinction mattered: the docs describe a category-conditioned, MITRE-grounded DQN agent. The actual code (`v2/server/decider.py`, `api.py`) still runs the pre-February-pivot flat Q-learning, no trained Q-table exists, and `api.py` silently falls back to `Block if danger > 0.8 else Log`. Three months of research/planning docs, zero lines of the redesigned RL agent. This gap between "what's written" and "what's built" is now tracked explicitly rather than assumed away.
+Previous working session's context was lost. Rebuilt full context from scratch by reading every doc, the git log, and the actual v2 code — not just the docs' claims about the code. That distinction mattered: the docs describe a category-conditioned, MITRE-grounded DQN agent. The actual code (`v2/server/decider.py`, `api.py`) still runs the pre-February-pivot flat Q-learning, no trained Q-table exists, and `api.py` silently falls back to `Block if danger > 0.8 else Log`. Three months of research/planning docs, zero lines of the redesigned RL agent. This gap between "what's written" and "what's built" is now tracked explicitly rather than assumed away.
 
 ### The Adopted Process: Four Phases, Ported from the CY315 Project
 
@@ -766,7 +766,7 @@ Title defense presentation scheduled for **~September 28, 2026** (one week out f
 
 ### Full Context Re-Grounding
 
-Prior Claude Code session was lost again. Rebuilt context by reading every doc in the repo end to end this time, not just `docs/` — root-level files too: `README.md`, `DTRA_Masterclass_Slides.md`, `DTRA_NotebookLLM_Prompt.md`, `DTRA_Research_Papers.md`, `DTRA Story.pdf`, `Scope Documents.pdf`, `SDP - Scope Document - Sample.pdf`, and the root export of the scope document. Confirms: last real research session was July 19-20, 2026 (literature verification). Nothing in the codebase or docs indicates any work happened between July 20 and this session.
+Prior working session's context was lost again. Rebuilt context by reading every doc in the repo end to end this time, not just `docs/` — root-level files too: `README.md`, `DTRA_Masterclass_Slides.md`, `DTRA_NotebookLLM_Prompt.md`, `DTRA_Research_Papers.md`, `DTRA Story.pdf`, `Scope Documents.pdf`, `SDP - Scope Document - Sample.pdf`, and the root export of the scope document. Confirms: last real research session was July 19-20, 2026 (literature verification). Nothing in the codebase or docs indicates any work happened between July 20 and this session.
 
 ### Finding: The Signed Scope Document Still Contains the Fabricated Citations
 
@@ -839,7 +839,7 @@ Ran two parallel background searches for 2024-2026 papers, quality-filtered agai
 
 ### `brag` Skill Installed
 
-Installed the `brag` Claude Code skill (github.com/latent-spaces/brag) into `.claude/skills/brag/` — generates short launch-style promo videos via Hyperframes, not slide decks (flagged this distinction before installing; team confirmed they wanted it anyway). Note: this machine has no Node.js, npx, or FFmpeg on PATH — the skill files are in place, but the actual render pipeline needs that toolchain set up before `/brag` can run.
+Installed `brag` (github.com/latent-spaces/brag), a local tool that generates short launch-style promo videos via Hyperframes, not slide decks (flagged this distinction before installing; team confirmed they wanted it anyway). Note: this machine has no Node.js, npx, or FFmpeg on PATH — the tool's files are in place, but the actual render pipeline needs that toolchain set up before it can run.
 
 ### GitHub Sync
 
