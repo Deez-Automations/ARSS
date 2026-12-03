@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARSS review console</title>
+<link rel="icon" href="{{CREST}}">
+<meta name="color-scheme" content="light dark">
+<script>(function(){var p="auto";try{p=localStorage.getItem("arss-theme")||"auto";}catch(e){}var d=p==="dark"||(p==="auto"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light");})();</script>
+<style>/*CSS*/</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="app">
+  <aside class="side" id="side" aria-label="Navigation">
+    <a class="brand" href="#/start">
+      <img src="{{CREST}}" alt="" width="36" height="36">
+      <span><span class="brand-name">ARSS</span><span class="brand-sub">Review console</span></span>
+    </a>
+    <div class="searchwrap">
+      <label class="search side-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search the dashboard"><kbd>/</kbd></label>
+      <div class="results" id="results" role="listbox" aria-label="Search results" hidden></div>
+    </div>
+    <nav id="nav" aria-label="Sections"></nav>
+    <div class="theme"><span>Theme</span><div class="seg" role="group" aria-label="Colour theme"><button type="button" data-theme-pick="auto">Auto</button><button type="button" data-theme-pick="light">Light</button><button type="button" data-theme-pick="dark">Dark</button></div></div>
+    <p class="side-foot" id="built"></p>
+  </aside>
+  <header class="topbar">
+    <button class="btn menu" id="menu" aria-expanded="false" aria-controls="side">Menu</button>
+    <span class="topbar-title" id="topbar-title">ARSS</span>
+  </header>
+  <main id="main" tabindex="-1"></main>
+</div>
+<div class="mscrim" id="mscrim" hidden></div>
+<div class="scrim" id="scrim" hidden></div>
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-title" hidden>
+  <div class="pop-card" id="pop-card">
+    <div class="pop-head">
+      <div class="pop-titles"><div class="pop-kicker" id="pop-kicker"></div><h2 id="pop-title"></h2></div>
+      <button class="btn ghost close" id="pop-close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="pop-body" id="pop-body"></div>
+  </div>
+</div>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>/*JS*/</script>
+</body>
+</html>

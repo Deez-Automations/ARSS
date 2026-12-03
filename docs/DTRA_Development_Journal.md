@@ -1581,3 +1581,31 @@ Seventeen slides in the format of the revised title-defence deck. It is written 
 ### What's Next
 - [ ] WP1.1: read Shah TIFS 2019 and Ghadermazi 2024 in full; TPDS 2020 and Lázaro 2026 are still awaited
 - [ ] WP1.4: decide the input contract (task 7) together with the dataset choice (task 0)
+
+---
+
+## 📁 SESSION: December 3, 2026 (continued) — Review dashboard published, four alert classes decided
+
+---
+
+### Four alert classes (team decision, recorded in the Milestones decision log)
+- **False positive** and **low-severity** alerts are closed by a fixed rule; low-severity attacks are logged.
+- **High-severity** alerts go straight to an analyst (the severity floor).
+- The learned triage decides only for **medium-severity** attacks. Whether it may also close them, or only escalate or defer, is settled in WP1.5.
+- Reason: detection tools and the SIEM already filter most false positives, so ARSS's job is deciding which real attacks need a person now.
+- Still to update: README, paper draft and both decks describe the earlier three-way decision.
+
+### Review dashboard (`dashboard/`)
+- One-page site for the team and supervisors: abstract, progress dashboard, how ARSS works, four methods, evaluation plan, literature, facts, references, roadmap with a work-package table, risks, decisions and discussions, documents (team use only), glossary.
+- Built by `dashboard/build.py` from the docs; the build checks the dashboard's wording against the docs and stops if a quoted passage disappears.
+- Citations point only to original sources. Each opens the full paper page with the cited sentence highlighted (`dashboard/cite/`, rendered by `dashboard/tools/render_citations.py` from the local copies in `archive/papers/`), with the DOI underneath.
+- Work-package status: the dashboard's Update button opens a pre-filled GitHub issue; `.github/workflows/wp-status.yml` updates the board for team members and `.github/workflows/pages.yml` republishes the site.
+
+### Source check findings
+- Facts and Figures §6.5 ("more than half of all ransomware attacks … holiday or weekend") and §6.7 ("52% of their attacks during weekends") do not appear in the Semperis or Cybersecurity Dive pages they cite.
+- Semperis' 2025 Ransomware Holiday Risk Report (press release, 24 Nov 2025) says 52% of surveyed organisations were targeted on holidays or weekends and 78% of companies cut SOC staffing by 50% or more. The title-defence slide's wording matches.
+
+### What's Next
+- [ ] Enable GitHub Pages (Settings → Pages → Source: GitHub Actions)
+- [ ] Correct Facts and Figures §6.5 and §6.7
+- [ ] Update README, paper and decks for the four alert classes once WP1.5 settles the medium-alert actions
