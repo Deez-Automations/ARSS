@@ -2,11 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{CSP}}">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ARSS review console</title>
 <link rel="icon" href="{{CREST}}">
 <meta name="color-scheme" content="light dark">
-<script>(function(){var p="auto";try{p=localStorage.getItem("arss-theme")||"auto";}catch(e){}var d=p==="dark"||(p==="auto"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light");})();</script>
+<script>(function(){if(window.top!==window.self){document.documentElement.style.display="none";return;}var p="auto";try{p=localStorage.getItem("arss-theme")||"auto";}catch(e){}var d=p==="dark"||(p==="auto"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light");})();</script>
 <style>/*CSS*/</style>
 </head>
 <body>

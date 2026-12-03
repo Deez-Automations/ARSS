@@ -1,52 +1,56 @@
-# Updates the work-package board when a team member submits the pre-filled issue from the dashboard.
-# Issue title format: "WP1.3: In progress: Haider"
+# Updates the work-package board when a team member presses Update on the dashboard.
+# The dashboard calls GitHub's API to start this workflow (workflow_dispatch). GitHub only lets people
+# with write access to this repository start it, so the board can't be changed by outsiders.
 name: Update work-package board
 on:
-  issues:
-    types: [opened]
+  workflow_dispatch:
+    inputs:
+      wp:
+        description: "Work package, e.g. 1.3"
+        required: true
+        type: string
+      status:
+        description: "New status"
+        required: true
+        type: choice
+        options: ["Open", "In progress", "Done"]
+      person:
+        description: "Who has taken it"
+        required: true
+        type: choice
+        options: ["Nobody", "Daniyal", "Daud", "Haider"]
 permissions:
   contents: write
-  issues: write
   actions: write
+concurrency:
+  group: wp-board
+  cancel-in-progress: false
 jobs:
   update:
-    if: startsWith(github.event.issue.title, 'WP')
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
-      NUMBER: ${{ github.event.issue.number }}
-      TITLE: ${{ github.event.issue.title }}
-      LOGIN: ${{ github.event.issue.user.login }}
-      USER_ID: ${{ github.event.issue.user.id }}
-      ASSOC: ${{ github.event.issue.author_association }}
+      WP: ${{ inputs.wp }}
+      STATUS: ${{ inputs.status }}
+      PERSON: ${{ inputs.person }}
+      ACTOR: ${{ github.actor }}
+      ACTOR_ID: ${{ github.actor_id }}
     steps:
-      - name: Only team members may update the board
-        run: |
-          case "$ASSOC" in OWNER|MEMBER|COLLABORATOR) ;; *)
-            gh issue close "$NUMBER" --repo "$REPO" --comment "Only team members can update the work-package board."
-            exit 1;;
-          esac
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 50
       - name: Apply the change to the board
-        run: |
-          if ! out=$(python3 dashboard/tools/apply_status.py "$TITLE" 2>&1); then
-            gh issue close "$NUMBER" --repo "$REPO" --comment "Could not apply this update: $out"
-            exit 1
-          fi
-          echo "$out"
+        run: python3 dashboard/tools/apply_status.py "WP${WP}: ${STATUS}: ${PERSON}"
       - name: Rebuild the dashboard
         run: python3 dashboard/build.py
       - name: Save the change
         run: |
-          git config user.name "$LOGIN"
-          git config user.email "${USER_ID}+${LOGIN}@users.noreply.github.com"
+          git config user.name "$ACTOR"
+          git config user.email "${ACTOR_ID}+${ACTOR}@users.noreply.github.com"
           git add docs/ARSS_Milestones_and_Work_Packages.md dashboard/index.html
-          git commit -m "wp: $TITLE"
-          git push
-      - name: Publish and close the request
-        run: |
-          gh workflow run pages.yml --repo "$REPO" || true
-          gh issue close "$NUMBER" --repo "$REPO" --comment "Done. The board now shows: $TITLE. The dashboard refreshes in about a minute."
+          git commit -m "wp: WP${WP}: ${STATUS}: ${PERSON}"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Publish the dashboard
+        run: gh workflow run pages.yml --repo "$REPO" --ref main

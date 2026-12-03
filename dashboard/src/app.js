@@ -671,15 +671,15 @@
     h += '<section class="card"><div class="track9">' + D.milestones.map(function (m) {
       return '<button type="button" class="gate' + (/^current/i.test(m.status) ? " cur" : /^on hold/i.test(m.status) ? " hold" : "") + '" data-m="' + m.code + '" aria-pressed="' + (m.code === sel) + '"><span class="sq">' + m.code + '</span><span class="nm">' + esc(m.name) + "</span></button>";
     }).join("") + '</div><p class="note center">M7, the Splunk connection, can be built alongside M4 to M6.</p><div id="mdetail" class="mdwrap"></div></section>';
-    h += '<section class="block">' + blockHead("Work packages in M1") + '<div class="card"><p class="sub-lead" style="margin-top:0">To take a work package, set its status and your name, then press <b>Update</b>. GitHub opens a short form that is already filled in; submit it and this table updates itself in about a minute. You need to be signed in to GitHub with access to the repository.</p>' +
+    h += '<section class="block">' + blockHead("Work packages in M1") + '<div class="card"><p class="sub-lead" style="margin-top:0">To take a work package, set its status and your name, then press <b>Update</b>. The change is saved straight to the project board, and the table shows it for everyone in about a minute.</p><div class="ghbar" id="ghbar"></div>' +
       '<div class="tblwrap"><table class="table wptable"><thead><tr><th>WP</th><th>Work package</th><th>Status</th><th>Taken by</th><th><span class="sr">Update</span></th></tr></thead><tbody>' +
       D.board.map(function (b) {
-        var st = boardState(b), who = b.taken || "", explore = /exploratory/i.test(b.milestone);
+        var pend = pendingFor(b), st = pend ? pend.status : boardState(b), who = pend ? (pend.person === "Nobody" ? "" : pend.person) : (b.taken || ""), explore = /exploratory/i.test(b.milestone);
         return '<tr data-wprow="' + b.wp + '"><td class="mono nowrap">WP' + b.wp + '</td><td><button type="button" class="linkbtn" data-pop="wp-' + b.wp + '">' + esc(b.title) + "</button>" +
-          (explore ? ' <span class="lv">Exploration</span>' : "") + (statusNote(b.status) ? '<div class="small muted">' + esc(statusNote(b.status)) + "</div>" : "") + "</td>" +
+          (explore ? ' <span class="lv">Exploration</span>' : "") + (statusNote(b.status) ? '<div class="small muted">' + esc(statusNote(b.status)) + "</div>" : "") + (pend ? '<div class="pending">Saving… the board updates in about a minute</div>' : "") + "</td>" +
           '<td><select class="stsel ' + slug(st) + '" data-field="status" aria-label="Status of WP' + b.wp + '">' + ["Open", "In progress", "Done"].map(function (o) { return '<option' + (o === st ? " selected" : "") + ">" + o + "</option>"; }).join("") + "</select></td>" +
           '<td><select data-field="person" aria-label="Who has taken WP' + b.wp + '"><option value="">Nobody</option>' + D.team.map(function (p) { return '<option' + (p === who ? " selected" : "") + ">" + p + "</option>"; }).join("") + "</select></td>" +
-          '<td><button type="button" class="btn small upd" data-upd="' + b.wp + '" disabled title="Change the status or name first">Update ' + ext() + "</button></td></tr>";
+          '<td><button type="button" class="btn small upd" data-upd="' + b.wp + '" disabled title="Change the status or name first">Update</button></td></tr>';
       }).join("") + "</tbody></table></div></div></section>";
     return h;
   }
@@ -699,16 +699,115 @@
     var btn = tr.querySelector("[data-upd]");
     var changed = st !== boardState(b) || who !== (b.taken || "");
     btn.disabled = !changed;
-    btn.title = changed ? "Open GitHub to save this change" : "Change the status or name first";
+    btn.title = changed ? "Save this change to the board" : "Change the status or name first";
     tr.querySelector('[data-field="status"]').className = "stsel " + slug(st);
   }
-  function sendUpdate(code) {
+
+  /* ---- saving board changes: the dashboard starts the wp-status workflow through GitHub's API.
+     GitHub only accepts this from people with write access to the repository. Each person connects once
+     with a fine-grained token limited to this repository and to "Actions: read and write". The token is
+     kept in this browser only (this tab, or this device if they choose) and is sent only to api.github.com. */
+  var TOKEN_KEY = "arss-gh-token", PEND_KEY = "arss-pending", API = "https://api.github.com";
+  function getToken() { try { return sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; } }
+  function setToken(tok, remember) {
+    try { sessionStorage.removeItem(TOKEN_KEY); localStorage.removeItem(TOKEN_KEY); (remember ? localStorage : sessionStorage).setItem(TOKEN_KEY, tok); } catch (e) { /* storage blocked */ }
+  }
+  function clearToken() { try { sessionStorage.removeItem(TOKEN_KEY); localStorage.removeItem(TOKEN_KEY); localStorage.removeItem("arss-gh-login"); sessionStorage.removeItem("arss-gh-login"); } catch (e) { /* ignore */ } }
+  function ghLogin() { try { return sessionStorage.getItem("arss-gh-login") || localStorage.getItem("arss-gh-login") || ""; } catch (e) { return ""; } }
+  function gh(path, opts, tok) {
+    opts = opts || {};
+    return fetch(API + path, {
+      method: opts.method || "GET",
+      headers: { "Accept": "application/vnd.github+json", "Authorization": "Bearer " + (tok || getToken()), "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json" },
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+      cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer"
+    });
+  }
+  function pendingAll() { try { return JSON.parse(localStorage.getItem(PEND_KEY) || "{}"); } catch (e) { return {}; } }
+  function pendingFor(b) {
+    var all = pendingAll(), p = all[b.wp];
+    if (!p) return null;
+    var done = p.status === boardState(b) && (p.person === "Nobody" ? "" : p.person) === (b.taken || "");
+    if (done || Date.now() - p.at > 15 * 60 * 1000) { delete all[b.wp]; try { localStorage.setItem(PEND_KEY, JSON.stringify(all)); } catch (e) { /* ignore */ } return null; }
+    return p;
+  }
+  function drawGhBar() {
+    var el = document.getElementById("ghbar");
+    if (!el) return;
+    el.innerHTML = getToken()
+      ? '<span class="dot done"></span><span>Connected' + (ghLogin() ? " as <b>" + esc(ghLogin()) + "</b>" : "") + '</span><button type="button" class="linkbtn small" data-gh="disconnect">Disconnect</button>'
+      : '<span class="dot todo"></span><span>To save changes, connect your GitHub account once.</span><button type="button" class="btn small" data-gh="connect">Connect GitHub</button>';
+  }
+  function connectPop(origin, then) {
+    PENDING_SAVE = then || null;
+    openPop({ kicker: "Team members only", title: "Connect your GitHub account", html:
+      '<p>Saving changes needs your permission to start the board-update job on the ARSS repository. You do this once per browser.</p>' +
+      '<ol class="plain steps"><li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a fine-grained token ' + ext() + "</a> on GitHub.</li>" +
+      "<li>Under <b>Repository access</b>, choose <b>Only select repositories</b> and pick <b>" + esc(D.repo) + "</b>.</li>" +
+      "<li>Under <b>Repository permissions</b>, set <b>Actions</b> to <b>Read and write</b>. Leave everything else as it is.</li>" +
+      "<li>Choose an expiry date, create the token, copy it, and paste it below.</li></ol>" +
+      '<label class="field"><span>Your token</span><input id="ghtok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>' +
+      '<label class="check"><input id="ghrem" type="checkbox"> Remember on this device (otherwise it is forgotten when you close the tab)</label>' +
+      '<div class="actions-row"><button type="button" class="btn primary" data-gh="save">Connect</button><span class="muted small" id="ghmsg"></span></div>' +
+      '<p class="note">The token stays in this browser and is only ever sent to GitHub. It can do nothing except start the board-update job on this one repository, and GitHub only accepts that from people with write access. You can delete it on GitHub at any time.</p>' }, origin);
+    setTimeout(function () { var i = document.getElementById("ghtok"); if (i) i.focus(); }, 60);
+  }
+  var PENDING_SAVE = null;
+  function connect() {
+    var tok = (document.getElementById("ghtok").value || "").trim(), msg = document.getElementById("ghmsg");
+    if (!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(tok)) { msg.textContent = "That doesn't look like a GitHub token."; return; }
+    msg.textContent = "Checking…";
+    gh("/repos/" + D.repo, null, tok).then(function (r) {
+      if (r.status === 401) throw new Error("GitHub didn't accept this token. Check you copied all of it.");
+      if (r.status === 404) throw new Error("This token can't see " + D.repo + ". Pick the repository under Repository access.");
+      if (!r.ok) throw new Error("GitHub answered " + r.status + ". Try again in a minute.");
+      return r.json();
+    }).then(function (repo) {
+      if (repo.permissions && !repo.permissions.push) throw new Error("Your account doesn't have write access to " + D.repo + ". Ask Daniyal to add you as a collaborator.");
+      setToken(tok, document.getElementById("ghrem").checked);
+      return gh("/user", null, tok).then(function (u) { return u.ok ? u.json() : {}; }).then(function (u) {
+        try { (document.getElementById("ghrem").checked ? localStorage : sessionStorage).setItem("arss-gh-login", u.login || ""); } catch (e) { /* ignore */ }
+      });
+    }).then(function () {
+      closePop(); drawGhBar();
+      if (PENDING_SAVE) { var f = PENDING_SAVE; PENDING_SAVE = null; f(); }
+    }).catch(function (err) { msg.textContent = err.message; });
+  }
+  function saveUpdate(code) {
     var tr = document.querySelector('[data-wprow="' + code + '"]');
+    if (!tr) return;
+    if (!getToken()) { connectPop(tr.querySelector("[data-upd]"), function () { saveUpdate(code); }); return; }
     var st = tr.querySelector('[data-field="status"]').value, who = tr.querySelector('[data-field="person"]').value || "Nobody";
-    var title = "WP" + code + ": " + st + ": " + who;
-    var body = "This request updates the work-package board on the ARSS dashboard.\n\nPress **Submit new issue**. A GitHub Action updates the board in about a minute and closes this issue.\n\n" +
-      "- Work package: WP" + code + " (" + BOARD[code].title + ")\n- Status: " + st + "\n- Taken by: " + who + "\n";
-    window.open("https://github.com/" + D.repo + "/issues/new?labels=wp-status&title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body), "_blank", "noopener");
+    var btn = tr.querySelector("[data-upd]");
+    btn.disabled = true; btn.textContent = "Saving…";
+    gh("/repos/" + D.repo + "/actions/workflows/wp-status.yml/dispatches", { method: "POST", body: { ref: "main", inputs: { wp: code, status: st, person: who } } }).then(function (r) {
+      if (r.status === 204) {
+        var all = pendingAll(); all[code] = { status: st, person: who, at: Date.now() };
+        try { localStorage.setItem(PEND_KEY, JSON.stringify(all)); } catch (e) { /* ignore */ }
+        btn.textContent = "Saved";
+        var note = tr.querySelector(".pending") || tr.children[1].appendChild(document.createElement("div"));
+        note.className = "pending"; note.textContent = "Saving… the board updates in about a minute";
+        toast("Saved WP" + code + " as " + st + (who !== "Nobody" ? " (" + who + ")" : "") + ". Everyone will see it in about a minute.");
+        return;
+      }
+      if (r.status === 401) { clearToken(); drawGhBar(); throw new Error("Your GitHub token has expired or was removed. Connect again."); }
+      if (r.status === 403) throw new Error("Your token can't start the update. Give it Actions: Read and write.");
+      if (r.status === 404) throw new Error("GitHub can't find the update job. Check the token's repository access.");
+      throw new Error("GitHub answered " + r.status + ". Nothing was changed.");
+    }).catch(function (err) {
+      btn.textContent = "Update"; btn.disabled = false;
+      toast(err.message === "Failed to fetch" ? "Couldn't reach GitHub. Check your connection; nothing was changed." : err.message, true);
+    });
+  }
+  var toastTimer = null;
+  function toast(text, bad) {
+    var el = document.getElementById("toast");
+    if (!el) { el = document.createElement("div"); el.id = "toast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
+    el.className = "toast" + (bad ? " bad" : "");
+    el.textContent = text;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.hidden = true; }, bad ? 7000 : 4500);
   }
 
   /* ================================================================ risks */
@@ -865,7 +964,7 @@
     if (page === "literature") drawPapers();
     if (page === "facts") drawFacts();
     if (page === "glossary") drawGloss();
-    if (page === "roadmap") drawMilestone(/^m\d$/.test(sub) ? sub.toUpperCase() : "M1");
+    if (page === "roadmap") { drawMilestone(/^m\d$/.test(sub) ? sub.toUpperCase() : "M1"); drawGhBar(); }
     if (page !== "references") document.getElementById("refs-tail").innerHTML = refsBlock();
     if (page !== "glossary" && page !== "references" && page !== "facts") glossify(main);
     return tail;
@@ -911,6 +1010,9 @@
     if (t.classList.contains("term")) { showTip(t); return; }
     if (t.dataset.hit != null) { goHit(+t.dataset.hit); return; }
     if (t.dataset.zoom) { zoom(parseFloat(t.dataset.zoom)); return; }
+    if (t.dataset.gh === "connect") { connectPop(t); return; }
+    if (t.dataset.gh === "save") { connect(); return; }
+    if (t.dataset.gh === "disconnect") { clearToken(); drawGhBar(); toast("Disconnected. Your token was removed from this browser."); return; }
     if (t.dataset.ck) {
       var cc = citeContent(t.dataset.ck);
       if (!cc) return;
@@ -933,9 +1035,10 @@
     if (t.dataset.sc) { scenario(t.dataset.sc); return; }
     if (t.dataset.g) { [].forEach.call(document.querySelectorAll("[data-g]"), function (x) { x.setAttribute("aria-pressed", x === t); }); drawBars(parseFloat(t.dataset.g)); return; }
     if (t.dataset.lit) { LIT_FILTER = t.dataset.lit; [].forEach.call(document.querySelectorAll("[data-lit]"), function (x) { x.setAttribute("aria-pressed", x === t); }); drawPapers(); return; }
-    if (t.dataset.upd) { sendUpdate(t.dataset.upd); return; }
+    if (t.dataset.upd) { saveUpdate(t.dataset.upd); return; }
     if (t.dataset.m) { history.replaceState(null, "", "#/roadmap/" + t.dataset.m.toLowerCase()); drawMilestone(t.dataset.m, true); }
   });
+  document.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.id === "ghtok") { e.preventDefault(); connect(); } });
   main.addEventListener("input", function (e) {
     if (e.target.id === "fq") { FACT_Q = e.target.value; drawFacts(); }
     if (e.target.id === "gq") { GQ = e.target.value; drawGloss(); }
