@@ -59,7 +59,7 @@ M9 Paper + final report + defence
 | 1.5 | Decision-method choices (label, bandit, RL algorithm) | M1 | Daniyal | | Not started | `docs/research/WP1.5_Method_Choices.md` |
 | 1.6 | Evaluation and statistics plan | M1 | Haider | | Not started | `docs/research/WP1.6_Evaluation_Plan.md` |
 | 1.7 | Splunk feasibility check | M1 | Daud | | Not started | `docs/research/WP1.7_Splunk_Feasibility.md` |
-| 1.8 | Paywalled paper retrieval (list in §5) | M1 | Whoever has campus access | | In progress (6 in hand; TPDS 2020 and Lázaro 2026 requested) | PDFs in `archive/papers/` (git-ignored) |
+| 1.8 | Paywalled paper retrieval (list in §5) | M1 | Whoever has campus access | Daniyal | In progress (6 in hand; TPDS 2020 and Lázaro 2026 requested) | PDFs in `archive/papers/` (git-ignored) |
 | 1.9 | *Exploration:* per-analyst alert routing (the "conductor" idea) | M1 (exploratory, not core scope) | Unassigned | | Not started | `docs/research/WP1.9_Analyst_Routing_Exploration.md` |
 
 ---
