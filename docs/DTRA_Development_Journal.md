@@ -1543,3 +1543,41 @@ Each one was identified from its own title page or ACM reference block, not from
 ### What's Next
 - [ ] WP1.1: read Shah TIFS 2019 and Ghadermazi 2024 (position-verified method); add the 2016 TIST RL-scheduling paper to the comparison
 - [ ] WP1.2: extract SOC parameters (alert rates, shifts, analyst expertise, absenteeism, service times) from the four group papers into the parameter table
+
+---
+
+## 📁 SESSION: December 3, 2026 — Design questions clarified, progress-update deck built
+
+---
+
+### Questions raised by the team, and where they were recorded
+- **The Alert Understanding input gap.** Our detector is trained on raw flow features, which are what goes *into* a SIEM. A real SIEM sends out only alerts, so recomputing a missing or doubtful severity needs the evidence behind each alert. Recorded as **WP1.4 task 7**, with two options:
+  - Option A: an alert-only model.
+  - Option B: the alert plus its raw events. Whether Splunk lets us fetch those is checked in WP1.7.
+
+  The simulator is not affected, because it generates alerts from labelled records.
+- **Bandit vs. sequential RL.** Both methods get the same reward. The only difference is whether later costs count (γ = 0 vs. γ > 0). Sequential RL does not need a bigger reward. Over-cautious behaviour and credit assignment are handled by four things: the reward-weight sweep, γ, separate reporting of missed threats and analyst load, and the severity floor.
+- **Dataset.** CIC-IIoT 2025 is not locked. **WP1.4 task 0** sets the selection criteria: labels, closeness to SIEM alerts, timestamps, size, licence, and whether our detector can use it.
+- **Per-analyst routing (the "conductor" idea).** Recorded as **WP1.9**, an exploration item outside the core scope. Prior work exists (commercial least-busy routing; GMU and Ghadermazi assignment research). The risks noted are profile gaming, bias, privacy, and adversary steering.
+- **WP1.8 status:** in progress. Six papers are in hand; TPDS 2020 and Lázaro 2026 have been requested.
+
+### Progress-update deck: `docs/ARSS Progress Update.pptx`
+Seventeen slides in the format of the revised title-defence deck. It is written so that someone outside the project can follow it without a presenter.
+
+**Structure:**
+- Recap of the defence: the problem, and how ARSS works.
+- Reasoning: the single research question, why a correct label is not enough, the four-method ladder, prior work, the narrowed claim, and the design points clarified since the defence.
+- Phases: the nine milestones, the Phase 1 work packages, and which papers feed which work package.
+- Progress so far and next steps.
+
+**References:** each slide carries full references as footnotes, in the defence deck's style, and slide 16 lists them all. Every entry was checked against Crossref, arXiv, the publisher's page or the PDF. Papers read only at abstract or preview level are marked as such on the slide. Work assignments are not shown.
+
+### Reference corrections
+- **Jalalvand et al.:** the published version is "Adaptive Alert Prioritisation in Security Operations Centres via Learning to Defer with Human Feedback," *Information Sciences* 760, Article 124128, issue dated **2027**.
+  - Facts and Figures §4.3, the Milestones retrieval list and the local paper bibliography have been corrected.
+  - Earlier journal entries that say "2025" refer to the arXiv preprint.
+- **CIC-IIoT 2025 dataset:** the official citation is Firouzi, Dadkhah, Maret & Ghorbani (2025), *Electronics* 14(20), 4095.
+
+### What's Next
+- [ ] WP1.1: read Shah TIFS 2019 and Ghadermazi 2024 in full; TPDS 2020 and Lázaro 2026 are still awaited
+- [ ] WP1.4: decide the input contract (task 7) together with the dataset choice (task 0)

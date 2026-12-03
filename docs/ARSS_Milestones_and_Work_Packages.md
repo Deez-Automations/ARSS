@@ -59,7 +59,8 @@ M9 Paper + final report + defence
 | 1.5 | Decision-method choices (label, bandit, RL algorithm) | M1 | Daniyal | | Not started | `docs/research/WP1.5_Method_Choices.md` |
 | 1.6 | Evaluation and statistics plan | M1 | Haider | | Not started | `docs/research/WP1.6_Evaluation_Plan.md` |
 | 1.7 | Splunk feasibility check | M1 | Daud | | Not started | `docs/research/WP1.7_Splunk_Feasibility.md` |
-| 1.8 | Paywalled paper retrieval (list in §5) | M1 | Whoever has campus access | | Not started | PDFs in `archive/papers/` (git-ignored) |
+| 1.8 | Paywalled paper retrieval (list in §5) | M1 | Whoever has campus access | | In progress (6 in hand; TPDS 2020 and Lázaro 2026 requested) | PDFs in `archive/papers/` (git-ignored) |
+| 1.9 | *Exploration:* per-analyst alert routing (the "conductor" idea) | M1 (exploratory, not core scope) | Unassigned | | Not started | `docs/research/WP1.9_Analyst_Routing_Exploration.md` |
 
 ---
 
@@ -136,12 +137,29 @@ M9 Paper + final report + defence
 **Why:** the paper still has open decisions on how flows become alerts, how σ (severity) and r (risk) are assigned, and whether κ (confidence) can be trusted.
 
 **Tasks:**
+0. **Dataset selection, justified by criteria rather than by habit** (added 2026-12-03; CIC-IIoT 2025 is not locked).
+   - Separate the two jobs. The **traffic** (when alerts arrive and how many) comes from our simulator. The **content** (what each alert is, plus ground truth) comes from a labeled source.
+   - Score each candidate source (CIC-IIoT 2025; Microsoft's public GUIDE incident dataset, used in the Microsoft CCS 2026 paper, with fields and licence to verify; others found in WP1.2) against these criteria:
+     - ground-truth labels (benign vs. attack, category);
+     - closeness to real SOC/SIEM alerts rather than raw network flows;
+     - timestamps;
+     - size;
+     - licence;
+     - whether our detector can use it.
+   - Record the choice and its reasons in §6.
 1. Document what `label3` and `label4` in CIC-IIoT 2025 contain (value counts, meaning) and whether they support severity tiers.
 2. Look at the timestamps: the time span, and the arrival pattern of attack vs. benign records.
 3. Write the **flow → alert conversion rules:** which records become alerts, de-duplication, timing, and the temporal train/test split.
 4. Propose a severity mapping per attack category, with a reason for each tier (ATT&CK tactic as context is allowed).
 5. Define the risk score r. Candidate: category impact × detector probability, mirroring Splunk risk-based alerting.
 6. **Run** the detector ablation (XGBoost alone vs. DNN alone vs. ensemble) and a calibration check (reliability diagram, Brier score) on a held-out set.
+7. **Define the Alert Understanding input contract** (added 2026-12-03, raised by the team).
+   - **The problem:** our detector is trained on raw flow features, which are the SIEM's *input*. A real SIEM sends us only its *output*, the alert. So "recompute a missing or doubtful severity" works only if ARSS can see the evidence behind the alert.
+   - **Option A, alert-only:** estimate category, risk and confidence from the fields the alert itself carries. This needs an alert-level model, not the flow-level detector.
+   - **Option B, alert plus evidence:** also fetch the raw events behind each alert. Check in WP1.7 whether Splunk lets us retrieve them.
+   - **In the simulator the problem does not arise,** because we generate alerts from labeled records and hold the features. The question only matters for the prototype and for the claim in the paper.
+   - Tagging where each value came from (provenance) and the calibration check need no SIEM inputs. They stay under either option.
+   - Record the decision in §6. It also feeds the dataset choice in task 0: an alert-level source such as GUIDE fits Option A.
 
 **Deliverable:** the spec document plus the ablation and calibration results.
 
@@ -207,6 +225,39 @@ M9 Paper + final report + defence
 
 ---
 
+### WP1.9 — Exploration: per-analyst alert routing (the "conductor" idea)
+**Status:** an idea recorded on 2026-12-03 from the team. It is **exploratory, not part of the core scope or the research question.** It does not change H1.
+
+**The idea:** a SOC is several people, not one pooled "team capacity". After ARSS decides that an alert should reach a human (Escalate, or the severity floor), it could also choose **which analyst** gets it, using each analyst's current load and profile (expertise, shift, open cases). The analysts then don't have to divide the work among themselves. This turns ARSS from a decision-maker into a *conductor* of the alert flow.
+
+**Why it may be worth exploring:**
+- It is the practical step analysts would want next.
+- It uses signals ARSS already tracks (per-analyst load, analysts online).
+
+**What is already known (do not claim it as new):**
+- **Workload-aware routing already ships in commercial tools.** Cortex XSOAR's least-busy-user assignment decides *who* handles a case (verified Sept 2026, journal).
+- **Analyst-to-alert assignment has prior research.** From the abstracts of papers now in `archive/papers/`, not yet read in full:
+  - the GMU group studies analysts' "optimal assignment to sensors" (ACM TIST 2016) and scheduling with "varying analyst experiences" (ACM TIST 2017);
+  - Ghadermazi et al. (2024) list "analysts being assigned to alerts that do not match well with their expertise" as a cause of delay.
+- **So routing on its own is not our novelty.** Its value is as a practical feature, or as a variant of the workload state (per-analyst instead of pooled).
+
+**Risks to examine:**
+- **Gaming and sabotage:** an analyst or insider manipulates their own profile or load to receive fewer or easier alerts.
+- **Bias and feedback loops:** routing hard alerts to whoever looks "best" overloads them and starves others of experience.
+- **Fairness and privacy:** individual performance profiles of staff are sensitive.
+- **Adversary manipulation:** an attacker who can shape the load picture could steer alerts to a weaker or busier analyst (same family as the IDoS threat).
+
+**Questions to answer:**
+1. What do the GMU and Ghadermazi papers actually model for assignment? (Full read: objective, inputs, constraints.)
+2. Pooled vs. per-analyst state: does modeling individuals change the triage results, or only who receives the work?
+3. Could it be a small add-on after M6 rather than a change to the core experiment?
+
+**Deliverable:** an exploration note with a recommendation: (a) future work, (b) post-M6 add-on, or (c) an extra experiment.
+
+**Effort:** about 2 days of reading; no build before M6.
+
+---
+
 ## 4. Later milestones (cards will be written when M1 closes)
 - **M3 Simulator v1:** implement from WP1.2 + WP1.4. Gymnasium interface, invariant tests, queueing sanity check, profiles frozen and versioned.
 - **M4 Baselines:** static threshold (+ variant), then the supervised classifier.
@@ -230,7 +281,7 @@ Save PDFs to `archive/papers/`, which is git-ignored: never redistribute publish
 | 4 | Lázaro et al., "AI-Driven Alert Triage in Security Operations Centers…," AIAI 2026, Springer, DOI 10.1007/978-3-032-30805-4_11 | SpringerLink | WP1.1 (closest real-data work) |
 | 5 | Other CSOC papers by the same group (Ganesan, Jajodia, Shah, Cam): **search** IEEE Xplore / ACM DL for their analyst-scheduling and CSOC-simulation work, 2016–2020 | IEEE Xplore / ACM DL | WP1.2. **✅ 3 downloaded** (ACM TIST 2016, 2017, 2018: analyst scheduling and CSOC operational effectiveness). **✅ 4th saved (HTML):** "An Outsourcing Model for Alert Analysis in a Cybersecurity Operations Center," ACM TWEB 14(1), Art. 2, 2020, DOI 10.1145/3372498 |
 | 6 | Chavali et al., SAC-AP, IEEE CEC 2022, DOI 10.1109/CEC55065.2022.9870423 | IEEE Xplore | Title check only (low priority) |
-| 7 | Published versions of RADAMS (Computers & Security 2022) and Jalalvand (Information Sciences 2026) | ScienceDirect | Final citation check only; arXiv versions are enough for reading |
+| 7 | Published versions of RADAMS (Computers & Security 2022) and Jalalvand (Information Sciences 760, issue dated 2027; metadata checked against Crossref 2026-12-03) | ScienceDirect | Final citation check only; arXiv versions are enough for reading |
 
 **Already on disk, no download needed:**
 - `archive/Tariq et al. 2025 (Alert Fatigue Survey).pdf`: use it to verify the 51%/49% wording and the title conflict.
@@ -247,4 +298,5 @@ Save PDFs to `archive/papers/`, which is git-ignored: never redistribute publish
 |---|---|---|---|
 | 2026-10-07 | Four methods: static threshold, supervised, contextual bandit, sequential RL | Team | Learning-to-defer dropped as a separate arm |
 | 2026-12-01 | No SRS drafting until the team says go | Team | SRS presentation week 13/14 |
+| 2026-12-03 | Per-analyst alert routing ("conductor") recorded as an exploration item (WP1.9), outside core scope | Team | Prior work exists (commercial least-busy routing; GMU and Ghadermazi assignment research); risks include profile gaming and bias |
 | | | | |

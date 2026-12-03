@@ -106,6 +106,8 @@
 
 ### 4.3 Jalalvand, Baruwal Chhetri, Nepal, Paris (CSIRO Data61), 2025 [verified in full, arxiv.org/html/2506.18462]
 
+**Published version (checked against Crossref 2026-12-03):** "Adaptive Alert Prioritisation in Security Operations Centres via Learning to Defer with Human Feedback," *Information Sciences* 760, Article 124128, issue dated **2027**. Cite it as Jalalvand et al. (2027). "2025" refers to the arXiv preprint.
+
 4.3.1. Analyst capacity modeled as a **fixed, static time budget**: ~80% of an hour reviewing alerts (**~48 min/hour**).
 4.3.2. Per-severity handling times: critical = **4.5 min**, high = **3.5 min** (and further severity tiers below that).
 4.3.3. Evaluated on synthetic benchmark datasets: **UNSW-NB15, CICIDS2017**, approximately **2 million alerts each**, simulated **400 alerts/hour** Poisson arrivals, with simulated (not real) analyst decisions. **Correction 2026-12-02:** the earlier note "same figure as RADAMS" is wrong. RADAMS states no hourly rate (see §4.1.3). Where Jalalvand et al.'s 400/hour comes from is still to be checked against their full text.
