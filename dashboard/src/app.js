@@ -793,7 +793,9 @@
       if (r.status === 401) { clearToken(); drawGhBar(); throw new Error("Your GitHub token has expired or was removed. Connect again."); }
       if (r.status === 403) throw new Error("Your token can't start the update. Give it Actions: Read and write.");
       if (r.status === 404) throw new Error("GitHub can't find the update job. Check the token's repository access.");
-      throw new Error("GitHub answered " + r.status + ". Nothing was changed.");
+      return r.json().catch(function () { return {}; }).then(function (body) {
+        throw new Error("GitHub refused the update (" + r.status + (body.message ? ": " + body.message : "") + "). Nothing was changed.");
+      });
     }).catch(function (err) {
       btn.textContent = "Update"; btn.disabled = false;
       toast(err.message === "Failed to fetch" ? "Couldn't reach GitHub. Check your connection; nothing was changed." : err.message, true);

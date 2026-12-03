@@ -41,9 +41,11 @@ jobs:
         with:
           fetch-depth: 50
       - name: Apply the change to the board
-        run: python3 dashboard/tools/apply_status.py "WP${WP}: ${STATUS}: ${PERSON}"
+        run: |
+          python3 dashboard/tools/apply_status.py "WP${WP}: ${STATUS}: ${PERSON}"
       - name: Rebuild the dashboard
-        run: python3 dashboard/build.py
+        run: |
+          python3 dashboard/build.py
       - name: Save the change
         run: |
           git config user.name "$ACTOR"
@@ -53,4 +55,5 @@ jobs:
           git pull --rebase origin main
           git push origin HEAD:main
       - name: Publish the dashboard
-        run: gh workflow run pages.yml --repo "$REPO" --ref main
+        run: |
+          gh workflow run pages.yml --repo "$REPO" --ref main
