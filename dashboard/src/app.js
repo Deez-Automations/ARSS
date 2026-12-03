@@ -671,18 +671,21 @@
     h += '<section class="card"><div class="track9">' + D.milestones.map(function (m) {
       return '<button type="button" class="gate' + (/^current/i.test(m.status) ? " cur" : /^on hold/i.test(m.status) ? " hold" : "") + '" data-m="' + m.code + '" aria-pressed="' + (m.code === sel) + '"><span class="sq">' + m.code + '</span><span class="nm">' + esc(m.name) + "</span></button>";
     }).join("") + '</div><p class="note center">M7, the Splunk connection, can be built alongside M4 to M6.</p><div id="mdetail" class="mdwrap"></div></section>';
-    h += '<section class="block">' + blockHead("Work packages in M1") + '<div class="card"><p class="sub-lead" style="margin-top:0">To take a work package, set its status and your name, then press <b>Update</b>. The change is saved straight to the project board, and the table shows it for everyone in about a minute.</p><div class="ghbar" id="ghbar"></div>' +
+    h += '<section class="block">' + blockHead("Work packages in M1") + '<div class="card"><p class="sub-lead" style="margin-top:0">To take a work package, set its status and your name, then press <b>Update</b>. The change is saved straight to the project board, and this table updates by itself as soon as it is live.</p><div class="ghbar" id="ghbar"></div>' +
       '<div class="tblwrap"><table class="table wptable"><thead><tr><th>WP</th><th>Work package</th><th>Status</th><th>Taken by</th><th><span class="sr">Update</span></th></tr></thead><tbody>' +
-      D.board.map(function (b) {
-        var pend = pendingFor(b), st = pend ? pend.status : boardState(b), who = pend ? (pend.person === "Nobody" ? "" : pend.person) : (b.taken || ""), explore = /exploratory/i.test(b.milestone);
-        return '<tr data-wprow="' + b.wp + '"><td class="mono nowrap">WP' + b.wp + '</td><td><button type="button" class="linkbtn" data-pop="wp-' + b.wp + '">' + esc(b.title) + "</button>" +
-          (explore ? ' <span class="lv">Exploration</span>' : "") + (statusNote(b.status) ? '<div class="small muted">' + esc(statusNote(b.status)) + "</div>" : "") + (pend ? '<div class="pending">Saving… the board updates in about a minute</div>' : "") + "</td>" +
-          '<td><select class="stsel ' + slug(st) + '" data-field="status" aria-label="Status of WP' + b.wp + '">' + ["Open", "In progress", "Done"].map(function (o) { return '<option' + (o === st ? " selected" : "") + ">" + o + "</option>"; }).join("") + "</select></td>" +
-          '<td><select data-field="person" aria-label="Who has taken WP' + b.wp + '"><option value="">Nobody</option>' + D.team.map(function (p) { return '<option' + (p === who ? " selected" : "") + ">" + p + "</option>"; }).join("") + "</select></td>" +
-          '<td><button type="button" class="btn small upd" data-upd="' + b.wp + '" disabled title="Change the status or name first">Update</button></td></tr>';
-      }).join("") + "</tbody></table></div></div></section>";
+      D.board.map(rowHTML).join("") + "</tbody></table></div></div></section>";
     return h;
   }
+  var PENDING_TEXT = "Saving… this row updates by itself when the change is live";
+  function rowInner(b) {
+    var pend = pendingFor(b), st = pend ? pend.status : boardState(b), who = pend ? (pend.person === "Nobody" ? "" : pend.person) : (b.taken || ""), explore = /exploratory/i.test(b.milestone);
+    return '<td class="mono nowrap">WP' + b.wp + '</td><td><button type="button" class="linkbtn" data-pop="wp-' + b.wp + '">' + esc(b.title) + "</button>" +
+      (explore ? ' <span class="lv">Exploration</span>' : "") + (statusNote(b.status) ? '<div class="small muted">' + esc(statusNote(b.status)) + "</div>" : "") + (pend ? '<div class="pending">' + PENDING_TEXT + "</div>" : "") + "</td>" +
+      '<td><select class="stsel ' + slug(st) + '" data-field="status" aria-label="Status of WP' + b.wp + '">' + ["Open", "In progress", "Done"].map(function (o) { return "<option" + (o === st ? " selected" : "") + ">" + o + "</option>"; }).join("") + "</select></td>" +
+      '<td><select data-field="person" aria-label="Who has taken WP' + b.wp + '"><option value="">Nobody</option>' + D.team.map(function (p) { return "<option" + (p === who ? " selected" : "") + ">" + p + "</option>"; }).join("") + "</select></td>" +
+      '<td><button type="button" class="btn small upd" data-upd="' + b.wp + '" disabled title="Change the status or name first">' + (pend ? "Saved" : "Update") + "</button></td>";
+  }
+  function rowHTML(b) { return '<tr data-wprow="' + b.wp + '">' + rowInner(b) + "</tr>"; }
   function drawMilestone(code, animate) {
     var m = msByCode(code), el = document.getElementById("mdetail");
     if (!el || !m) return;
@@ -728,7 +731,7 @@
     var all = pendingAll(), p = all[b.wp];
     if (!p) return null;
     var done = p.status === boardState(b) && (p.person === "Nobody" ? "" : p.person) === (b.taken || "");
-    if (done || Date.now() - p.at > 15 * 60 * 1000) { delete all[b.wp]; try { localStorage.setItem(PEND_KEY, JSON.stringify(all)); } catch (e) { /* ignore */ } return null; }
+    if (done || Date.now() - p.at > 30 * 60 * 1000) { delete all[b.wp]; try { localStorage.setItem(PEND_KEY, JSON.stringify(all)); } catch (e) { /* ignore */ } return null; }
     return p;
   }
   function drawGhBar() {
@@ -786,8 +789,9 @@
         try { localStorage.setItem(PEND_KEY, JSON.stringify(all)); } catch (e) { /* ignore */ }
         btn.textContent = "Saved";
         var note = tr.querySelector(".pending") || tr.children[1].appendChild(document.createElement("div"));
-        note.className = "pending"; note.textContent = "Saving… the board updates in about a minute";
-        toast("Saved WP" + code + " as " + st + (who !== "Nobody" ? " (" + who + ")" : "") + ". Everyone will see it in about a minute.");
+        note.className = "pending"; note.textContent = PENDING_TEXT;
+        toast("Saved WP" + code + " as " + st + (who !== "Nobody" ? " (" + who + ")" : "") + ". The table will update by itself when it's live.");
+        scheduleLive(6000);
         return;
       }
       if (r.status === 401) { clearToken(); drawGhBar(); throw new Error("Your GitHub token has expired or was removed. Connect again."); }
@@ -801,6 +805,55 @@
       toast(err.message === "Failed to fetch" ? "Couldn't reach GitHub. Check your connection; nothing was changed." : err.message, true);
     });
   }
+  /* ---- live board: every build publishes board.json (a few KB) next to the site. While a save is pending the
+     page checks it every few seconds; otherwise once a minute while the tab is visible. Changed rows are
+     redrawn in place; rows someone is editing right now are left alone. */
+  var liveTimer = null, liveFails = 0;
+  function hasPending() { return Object.keys(pendingAll()).length > 0; }
+  function scheduleLive(ms) {
+    clearTimeout(liveTimer);
+    liveTimer = setTimeout(checkLive, ms != null ? ms : (hasPending() ? 6000 : 60000));
+  }
+  function checkLive() {
+    if (location.protocol === "file:" || (document.visibilityState === "hidden" && !hasPending())) { scheduleLive(); return; }
+    fetch("board.json?t=" + Date.now(), { cache: "no-store", credentials: "omit" }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (live) { liveFails = 0; applyLive(live.board || []); scheduleLive(); })
+      .catch(function () { liveFails++; scheduleLive(Math.min(60000 * liveFails, 300000)); });
+  }
+  function applyLive(rows) {
+    var pendBefore = pendingAll(), changed = [];
+    rows.forEach(function (n) {
+      var b = BOARD[n.wp];
+      if (!b) return;
+      if (b.status !== n.status || (b.taken || "") !== (n.taken || "")) {
+        b.status = n.status; b.taken = n.taken; b.kind = n.kind;
+        changed.push(b);
+      }
+    });
+    var nowLive = [];
+    Object.keys(pendBefore).forEach(function (wp) { if (BOARD[wp] && !pendingFor(BOARD[wp])) nowLive.push(wp); });
+    if (!changed.length && !nowLive.length) return;
+    if (current === "roadmap") {
+      changed.concat(nowLive.map(function (wp) { return BOARD[wp]; })).forEach(function (b) {
+        var tr = document.querySelector('[data-wprow="' + b.wp + '"]');
+        if (!tr) return;
+        var editing = !tr.querySelector("[data-upd]").disabled && !tr.querySelector(".pending");
+        if (editing && document.activeElement && tr.contains(document.activeElement)) return;
+        tr.innerHTML = rowInner(b);
+        tr.classList.remove("flash"); void tr.offsetWidth; tr.classList.add("flash");
+      });
+    } else if (current === "overview" && !popOpen) {
+      var y = window.scrollY; render("overview", ""); window.scrollTo(0, y);
+    }
+    nowLive.forEach(function (wp) {
+      var b = BOARD[wp];
+      toast("Live: WP" + wp + " is now " + boardState(b) + (b.taken ? " (" + b.taken + ")" : "") + ".");
+    });
+  }
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") scheduleLive(1000); });
+
   var toastTimer = null;
   function toast(text, bad) {
     var el = document.getElementById("toast");
@@ -1089,4 +1142,5 @@
   document.getElementById("built").textContent = "Updated " + fmtDate(D.built) + " " + D.built.slice(0, 4) + (D.commit ? " · " + D.commit : "");
   window.addEventListener("hashchange", route);
   route();
+  scheduleLive(hasPending() ? 3000 : 60000);
 })();

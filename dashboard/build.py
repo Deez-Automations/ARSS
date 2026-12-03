@@ -444,7 +444,10 @@ hashes = []
 for m in re.finditer(r"<script(?![^>]*application/json)[^>]*>(.*?)</script>", page, flags=re.S):
     hashes.append("'sha256-" + base64.b64encode(hashlib.sha256(m.group(1).encode("utf-8")).digest()).decode() + "'")
 csp = ("default-src 'none'; script-src " + " ".join(hashes) + "; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; "
-       "connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'none'")
+       "connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'none'")
 page = page.replace("{{CSP}}", csp)
 (HERE / "index.html").write_text(page, encoding="utf-8")
+# board.json: the live copy of the work-package board that open pages check, so rows update without a reload
+(HERE / "board.json").write_text(json.dumps({"built": data["built"], "board": [{k: b[k] for k in ("wp", "status", "taken", "kind")} for b in board]},
+                                            ensure_ascii=False, indent=1), encoding="utf-8")
 print(f"OK  index.html  {len(page)//1024} KB  {n_checks} doc checks  {len(used)} citations  {n_facts} facts  {len(threads)} threads  {len(progress)} progress entries")

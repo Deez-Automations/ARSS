@@ -1,0 +1,59 @@
+{
+ "built": "2026-12-03",
+ "board": [
+  {
+   "wp": "1.1",
+   "status": "In progress (2/7: Tariq, RADAMS)",
+   "taken": "Daniyal",
+   "kind": "progress"
+  },
+  {
+   "wp": "1.2",
+   "status": "Not started",
+   "taken": "",
+   "kind": "todo"
+  },
+  {
+   "wp": "1.3",
+   "status": "Not started",
+   "taken": "",
+   "kind": "todo"
+  },
+  {
+   "wp": "1.4",
+   "status": "Not started",
+   "taken": "",
+   "kind": "todo"
+  },
+  {
+   "wp": "1.5",
+   "status": "Not started",
+   "taken": "",
+   "kind": "todo"
+  },
+  {
+   "wp": "1.6",
+   "status": "Not started",
+   "taken": "",
+   "kind": "todo"
+  },
+  {
+   "wp": "1.7",
+   "status": "Not started",
+   "taken": "",
+   "kind": "todo"
+  },
+  {
+   "wp": "1.8",
+   "status": "In progress (6 in hand; TPDS 2020 and Lázaro 2026 requested)",
+   "taken": "Daniyal",
+   "kind": "progress"
+  },
+  {
+   "wp": "1.9",
+   "status": "Not started",
+   "taken": "",
+   "kind": "todo"
+  }
+ ]
+}

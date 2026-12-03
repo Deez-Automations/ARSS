@@ -5,7 +5,7 @@ name: Publish dashboard
 on:
   push:
     branches: [main]
-    paths: ["dashboard/index.html", "dashboard/cite/**", ".github/workflows/pages.yml"]
+    paths: ["dashboard/index.html", "dashboard/board.json", "dashboard/cite/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,7 +25,7 @@ jobs:
       - name: Collect the site files
         run: |
           mkdir -p site
-          cp dashboard/index.html site/
+          cp dashboard/index.html dashboard/board.json site/
           cp -r dashboard/cite site/
       # One artifact name per attempt: re-running a failed run keeps the earlier attempt's
       # artifact, and two artifacts with the same name make deploy-pages fail.
