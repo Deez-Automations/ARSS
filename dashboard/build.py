@@ -399,10 +399,10 @@ def git(*args):
 
 
 commit = git("log", "-1", "--format=%h").strip()
-progress = []  # progress at a glance: the latest changes to the project's documents and work-package board
-for line in git("log", "-n", "14", "--date=short", "--format=%ad	%s", "--", "docs", "README.md").splitlines():
+progress = []  # progress at a glance: every change made to the project, latest first (all commits, not only docs)
+for line in git("log", "-n", "60", "--no-merges", "--date=short", "--format=%ad	%s").splitlines():
     d, _, subj = line.partition("	")
-    subj = re.sub(r"^(docs|merge|chore|wp)\s*:\s*", "", subj, flags=re.I).strip()
+    subj = re.sub(r"^(docs|merge|chore|wp|ci)\s*:\s*", "", subj, flags=re.I).strip()
     if subj:
         progress.append({"date": d, "text": subj[:1].upper() + subj[1:]})
 

@@ -373,7 +373,7 @@
     }).join("") + "</ol>" + (D.progress.length > 6 ? '<button type="button" class="linkbtn small" data-more="timeline">Show older progress</button>' : "") + "</div></section>";
 
     h += '<div class="grid g-11 block" id="todo"><section class="card"><h3>Needs attention <span class="count">' + O.attention.length + '</span></h3><div class="rows">' +
-      O.attention.map(function (a) { return rowBtn("att-" + a.id, '<span class="tag">' + esc(a.kind) + '</span><span class="rt">' + esc(a.title) + "</span>"); }).join("") +
+      (O.attention.length ? O.attention.map(function (a) { return rowBtn("att-" + a.id, '<span class="tag">' + esc(a.kind) + '</span><span class="rt">' + esc(a.title) + "</span>"); }).join("") : '<p class="muted">Nothing needs attention right now.</p>') +
       '</div></section><section class="card"><h3>Decisions waiting <span class="count">' + O.decisions.length + '</span></h3><div class="rows">' +
       O.decisions.map(function (d) { return rowBtn("dec-" + d.id, '<span class="wp static">' + (BOARD[d.wp] ? "WP" + d.wp : esc(d.wp)) + '</span><span class="rt">' + esc(d.t) + "</span>"); }).join("") +
       "</div></section></div>";
