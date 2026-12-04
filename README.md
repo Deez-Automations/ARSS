@@ -11,15 +11,16 @@
 
 A Security Operations Center (SOC) receives alerts from detection tools and must decide, for each one, what happens next. Existing automation (SIEM correlation rules, SOAR playbooks and machine-learning risk scores) bases that decision on the properties of the alert itself. The same alert is handled the same way whether the team is fully staffed with an empty queue or running a reduced shift with a large backlog.
 
-ARSS adds the missing input. For each alert, it combines the alert's estimated risk with a live picture of the SOC's workload and decides one of three dispositions:
+ARSS adds the missing input. Detection tools and the SIEM already filter out most false positives before an alert reaches ARSS, so its job is deciding which real attacks need a person now. Every alert falls into one of four classes:
 
-| Action | Meaning |
-|---|---|
-| **Auto-Close** | Resolve the alert without human review |
-| **Defer** | Keep it in the queue for later handling |
-| **Escalate** | Send it to an analyst now |
+| Alert class | What happens | Decided by |
+|---|---|---|
+| **False positive** | Closed automatically | Fixed rule |
+| **Low-severity attack** | Closed automatically and logged | Fixed rule |
+| **Medium-severity attack** | **Escalate** (send to an analyst now) or **Defer** (keep it in the queue for later), based on the alert's risk and the SOC's live workload | Learned triage policy |
+| **High-severity attack** | Sent straight to an analyst, whatever the workload | Fixed **severity floor** |
 
-A fixed **severity floor**, outside any learned component, sends every high-severity alert straight to an analyst, whatever the workload. ARSS does not perform enforcement actions such as blocking or isolation; those remain with existing tools and are invoked by an analyst.
+Whether the triage policy may also close a medium-severity alert automatically is decided in work package WP1.5. ARSS does not perform enforcement actions such as blocking or isolation; those remain with existing tools and are invoked by an analyst.
 
 ## Motivation
 
@@ -27,12 +28,16 @@ Alert volume routinely exceeds analyst capacity. Industry surveys collected in a
 
 Prior research has brought analyst capacity into alert handling in several ways, and ARSS builds on that work (see [Related Work](#related-work)). The question ARSS examines is narrower: whether a policy that **acts** on each alert, and that **observes** the team's live capacity and current backlog as part of its decision state, improves the workload/security trade-off.
 
-## Research Questions
+## Research Question
 
-- **RQ1.** Does conditioning the triage decision on the SOC's live workload state reduce analyst review burden during high-load periods without a statistically significant increase in missed high-severity alerts, relative to workload-blind triage?
-- **RQ2.** Which level of decision adaptivity (a fixed rule, a supervised classifier, a contextual bandit, or sequential reinforcement learning) gives the best workload/security trade-off, and under which workload conditions does added complexity pay off?
+**RQ.** To what extent can a triage policy that observes the SOC's live workload reduce analyst review burden during high-load periods, without a statistically significant increase in missed high-severity alerts, compared with workload-blind triage?
 
-**Hypothesis (H1).** A workload-adaptive triage policy reduces analyst review burden during high-load periods without a statistically significant increase in missed high-severity alerts, relative to workload-blind baselines. The hypothesis is stated so that it can be rejected. A result in which a simpler method performs as well as a more complex one is a valid answer to RQ2.
+- **SQ1. How much adaptivity is needed?** Compare a fixed rule, a supervised classifier, a contextual bandit and sequential reinforcement learning under the same conditions.
+- **SQ2. Does it hold across workload levels?** Repeat the comparison under calm, normal and understaffed (for example, holiday) workload profiles in the simulated SOC.
+
+The four methods are the experiment that answers the question, not a second research aim.
+
+**Hypothesis (H1).** A workload-adaptive triage policy reduces analyst review burden during high-load periods without a statistically significant increase in missed high-severity alerts, relative to workload-blind baselines. The hypothesis is stated so that it can be rejected. A result in which a simpler method performs as well as a more complex one is a valid answer to SQ1.
 
 ## System Design
 
@@ -42,8 +47,8 @@ Each alert passes through five stages:
 
 1. **Ingest.** Parse, de-duplicate and validate the alert, and normalize it into a common format (Splunk is the primary target platform).
 2. **Understand.** Estimate the alert's attack category, risk score and model confidence.
-3. **Severity floor.** If the alert is high-severity, escalate it immediately and skip stage 4.
-4. **Triage decision.** Read the alert together with the current SOC workload state and choose Auto-Close, Defer or Escalate.
+3. **Fixed rules.** A high-severity alert is escalated immediately (the severity floor); a false positive or low-severity alert is closed, and low-severity attacks are logged. These alerts skip stage 4.
+4. **Triage decision.** For a medium-severity alert, read the alert together with the current SOC workload state and choose Escalate or Defer (whether Auto-Close is also allowed is settled in WP1.5).
 5. **Update.** Update the queue and workload state and log the outcome. The next alert is judged against the updated state.
 
 The SOC workload state combines six signals:
@@ -71,7 +76,7 @@ No method is assumed best in advance. Four methods of increasing adaptivity are 
 ## Evaluation Approach (planned)
 
 - **Environment.** No public dataset records SOC workload alongside alerts, so ARSS will be evaluated in a purpose-built discrete-event simulation of a SOC (alert arrivals, analyst shifts, queue dynamics). Each simulator parameter will be traced to a published source or labeled as an assumption. Workload profiles will be fixed before any method is tuned.
-- **Alert stream.** Derived from the CIC-IIoT 2025 dataset (685,671 records, of which the detector uses 71 numeric features). The stream will preserve time order, so that no future information reaches an earlier decision.
+- **Alert stream.** Generated from a labelled public dataset, chosen in work package WP1.4 against stated criteria (labels, closeness to real SIEM alerts, timestamps, size, licence, and whether our detector can use it). CIC-IIoT 2025 (685,671 records, of which the detector uses 71 numeric features) is a candidate, not a final choice. The stream will preserve time order, so that no future information reaches an earlier decision.
 - **Metrics.** Security (high-severity alerts missed, attacks closed or deferred, review delay for deferred attacks) and workload (alerts escalated per analyst-hour, queue length and age, utilization) will be reported separately and jointly, so that no method can look successful by suppressing alerts.
 
 ## Related Work
@@ -82,8 +87,11 @@ No method is assumed best in advance. Four methods of increasing adaptivity are 
 | Huang & Zhu (RADAMS), Computers & Security 2022 [5] | RL adjusts how noticeable alerts are, to protect operator attention under alert flooding | The policy observes only the alert's category label; operator load and the queue exist only in the simulated environment, and the dismiss/escalate decision stays with the human |
 | Lázaro et al., AIAI 2026 [6] | Workload-derived features improve a supervised escalation classifier on real SOC data | Decision support for an analyst, evaluated retrospectively |
 | Microsoft, ACM CCS 2026 [7] | Adaptive incident prioritization evaluated on 1,000 customer organizations | The prioritization model contains no queue depth, analyst availability, arrival rate or handling time |
+| Shah et al., IEEE TIFS 2019 [8] | Every hour, an optimiser selects which waiting alerts analysts investigate, within their available time; unselected alerts carry over | Capacity and backlog enter a solved optimisation, not a learned policy, and every alert is eventually investigated |
+| Jalalvand et al., Information Sciences 2027 [9] | A learned policy decides, per alert, whether to defer it to an analyst or accept the AI's priority | Analyst time is a fixed budget the policy does not observe, and no queue carries between steps |
+| Ghadermazi et al., ACM DTRAP 2024 [10] | On real SOC data, a fixed rule discards alerts about already-handled hosts, and an optimiser assigns analysts to alert clusters by skill | The discard rule ignores workload and is not learned |
 
-The comparison is being completed against further capacity-aware work (operations-research alert selection, inter-site alert reallocation, and learning-to-defer). Progress is tracked in [`docs/research/WP1.1_Novelty_Lock.md`](docs/research/WP1.1_Novelty_Lock.md).
+Capacity-aware alert handling is established prior work; what ARSS examines is a *learned* per-alert decision that observes live capacity and backlog. One closely related paper, Shah et al. (2022), compares a reinforcement-learning strategy for discarding alerts under overload; it is being obtained in full before the comparison is finalised. Progress is tracked in [`docs/research/WP1.1_Novelty_Lock.md`](docs/research/WP1.1_Novelty_Lock.md).
 
 ## Scope
 
@@ -165,3 +173,6 @@ BS Cybersecurity, Faculty of Computer Science and Engineering, Ghulam Ishaq Khan
 5. L. Huang and Q. Zhu, "RADAMS: Resilient and Adaptive Alert and Attention Management Strategy against Informational Denial-of-Service (IDoS) Attacks," *Computers & Security*, 2022. doi:10.1016/j.cose.2022.102844
 6. M. Lázaro et al., "AI-Driven Alert Triage in Security Operations Centers: Imbalanced Learning with Human-in-the-Loop Contextual Bias Modeling," in *AIAI 2026*, IFIP AICT, vol. 794, pp. 150–164, Springer, 2026. doi:10.1007/978-3-032-30805-4_11
 7. Microsoft Security Research, "Adaptive Incident Prioritization for Security Operations at Scale," *ACM CCS*, 2026. arXiv:2607.16963
+8. A. Shah, R. Ganesan, S. Jajodia, and H. Cam, "A Two-Step Approach to Optimal Selection of Alerts for Investigation in a CSOC," *IEEE Transactions on Information Forensics and Security*, vol. 14, no. 7, pp. 1857–1870, 2019. doi:10.1109/TIFS.2018.2886465
+9. F. Jalalvand, M. Baruwal Chhetri, S. Nepal, and C. Paris, "Adaptive Alert Prioritisation in Security Operations Centres via Learning to Defer with Human Feedback," *Information Sciences*, vol. 760, Art. 124128, 2027. doi:10.1016/j.ins.2026.124128
+10. J. Ghadermazi, A. Shah, and S. Jajodia, "Machine Learning and Optimization Framework for Efficient Alert Management in a Cybersecurity Operations Center," *Digital Threats: Research and Practice*, vol. 5, no. 2, Art. 19, 2024. doi:10.1145/3644393
