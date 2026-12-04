@@ -1358,7 +1358,7 @@ A working session was lost, and the journal had not been updated since Sept 27, 
 
 ### What's Next
 
-- [ ] Record the title-defence outcome and panel feedback (only the team has this)
+- [x] Record the title-defence outcome and panel feedback (only the team has this). Recorded 2026-12-04
 - [ ] Decide whether to correct the commit metadata on already-pushed commits (rewriting history vs. leaving it)
 - [ ] Commit the Facts and Figures §9.5–9.7 update and the Next Phase Plan, staging those files explicitly
 - [ ] Decide whether the Oct 31 title form keeps the named-platform sentence
@@ -1404,7 +1404,7 @@ All reusable method from `GIKI/Semester 7/Scientific/` was consolidated into `do
 ### What's Next
 - [ ] Settle the pending direction and work changes before SRS drafting starts
 - [ ] Commit, with explicit staging and the correct identity: the Facts and Figures §9.5–9.7 update, the Next Phase Plan, this journal, and the `.gitignore` line
-- [ ] Record the title-defence outcome and panel feedback (still unrecorded)
+- [x] Record the title-defence outcome and panel feedback (still unrecorded). Recorded 2026-12-04
 - [ ] Check the FYP calendar for when weeks 13–14 actually fall
 
 ---
@@ -1607,8 +1607,8 @@ Seventeen slides in the format of the revised title-defence deck. It is written 
 
 ### What's Next
 - [x] Enable GitHub Pages (Settings → Pages → Source: GitHub Actions). Live at deez-automations.github.io/ARSS
-- [ ] Correct Facts and Figures §6.5 and §6.7
-- [ ] Update README, paper and decks for the four alert classes once WP1.5 settles the medium-alert actions
+- [x] Correct Facts and Figures §6.5 and §6.7 (done 2026-12-04)
+- [x] Update README, paper and decks for the four alert classes (done 2026-12-04; Close for medium alerts still open in WP1.5)
 
 ---
 
@@ -1647,3 +1647,26 @@ Seventeen slides in the format of the revised title-defence deck. It is written 
 - [ ] WP1.1: Shah TPDS 2020 and Lázaro 2026 still await library access
 - [ ] WP1.5: decide whether a deferred medium alert can end in an automatic close, with the novelty claim in view
 - [ ] WP1.2: check West-Brown et al. (2003) for the 80%; trace the 10,000 alerts/day claim (DEEPCASE, FireEye 2015)
+
+---
+
+## 📁 SESSION: December 4, 2026 (continued) — Title-defence result recorded, open items cleared
+
+---
+
+### Title defence (Presentation 1, Sept 28 – Oct 1 window): result
+- **It went very well**, as reported by the team.
+- **One suggestion from the panel:** model and algorithm choices must not be black-box decisions; each choice needs logical reasoning that leads to it.
+- **Team view:** the reasoning already exists. Each of the four methods is there to answer one question (does learning help at all; outcomes vs. labels; does planning ahead help), and the dashboard's methods page states why each was chosen. To make it formal, the suggestion is now written into WP1.5: its decision memo records, for every algorithm choice, the options, the choice, the reason, and what would make us change it.
+
+### Open items cleared (the dashboard's "Needs attention" list is now empty)
+- **Research question:** the README and the paper draft now state one research question with two sub-questions (SQ1: how much adaptivity is needed; SQ2: does it hold across workload levels), matching the progress-update deck. The paper's RQ1/RQ2 references and the proposed RQ3 note are replaced.
+- **Four alert classes:** the README, the paper draft (background, action set, severity floor, positioning table, workflow caption, delimitations) and the progress-update deck (slides 4, 7 and 13) now describe the four classes, with the learned policy choosing Defer or Escalate for medium-severity alerts; whether Close is also allowed stays open in WP1.5. The title-defence deck is left unchanged as the record of what was presented.
+- **Dataset:** the README and the paper draft now call CIC-IIoT 2025 a candidate, pending the WP1.4 choice.
+- **Weekend figures:** Facts and Figures §6.5 now carries the verified Semperis 2025 figure (52% of surveyed organisations targeted on holidays or weekends); §6.7 is withdrawn.
+- **Shah et al. (2022, IJIS):** moved into WP1.8 as a requested paper (DOI 10.1007/s10207-021-00573-4), alongside Shah TPDS 2020 and Lázaro 2026.
+- **Paper draft accuracy fix:** the introduction cited Ghadermazi et al. (2024) for selecting alerts under analyst constraints; it assigns analysts to alert clusters by skill. Corrected, and a note added that the gap wording must be revised once WP1.1 closes.
+- **README related work:** Shah et al. (2019), Jalalvand et al. and Ghadermazi et al. added, each with how it differs from ARSS.
+
+### Dashboard
+- The "Progress so far" list now shows every change made to the project (all commits, not only document changes), so dashboard, tooling and fix work appears as its own entry.
