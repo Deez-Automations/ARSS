@@ -1,6 +1,6 @@
 # WP1.1 — Novelty Lock: Full-Text Reads of the Closest Prior Work
 
-**Status:** In progress: 2 of the 7 listed sources done (RADAMS 2022, Jalalvand 2025/2027), plus Tariq 2025, which is read in full but is not on the list.
+**Status:** In progress: 3 of the 7 listed sources done (RADAMS 2022, Jalalvand 2025/2027, Shah TIFS 2019), plus Tariq 2025, which is read in full but is not on the list.
 **Last updated:** 2026-12-04.
 
 **Verification method:** every quote below was read from the source PDF itself. For two-column papers, numbers and table cells were read by their page coordinates (`tools/pdf_lines.py`, `tools/pdf_band.py`), not from a column-aligned text dump. Evidence labels: **[FULL]** = verified in the full text; **[ABSTRACT]** = abstract only; **[UNVERIFIED]** = not yet checked.
@@ -10,7 +10,7 @@
 | Tariq et al. 2025 (ACM CSUR) | Done [FULL] | `archive/Tariq et al. 2025 (Alert Fatigue Survey).pdf` |
 | RADAMS, Huang & Zhu 2022 | Done [FULL] | arXiv:2111.03463v2 PDF |
 | Shah et al. TPDS 2020 | Not started; access requested (IEEE Xplore) | — |
-| Shah et al. TIFS 2019 | PDF in hand (accepted manuscript); read pending | `archive/papers/A_Two_Step_Approach_to_Optimal_Selection.pdf` |
+| Shah et al. TIFS 2019 | Done [FULL] (accepted manuscript) | `archive/papers/A_Two_Step_Approach_to_Optimal_Selection.pdf` |
 | Ghadermazi et al. 2024 (DTRAP) | PDF in hand; read pending | `archive/papers/3644393.pdf` |
 | Lázaro et al. 2026 (AIAI) | Not started; access requested (SpringerLink) | — |
 | Jalalvand et al. 2025 (published 2027, Information Sciences) | Done [FULL] | arXiv:2506.18462v1 PDF (`archive/papers/oa_jalalvand.pdf`) |
@@ -118,6 +118,9 @@
 ### Recommended gap sentence (draft, pending the remaining 5 listed sources)
 > No prior work evaluates a triage policy that executes the per-alert disposition while observing, as part of its own state, the team's live capacity and the current backlog, in a closed loop where each decision changes the state for the next.
 
+**Revised after Shah et al. 2019 (§4).** Shah's hourly optimiser already sees capacity and backlog in a closed loop, so the sentence above holds only through the words "policy" and "disposition". Proposed wording, to be finalised after WP1.5:
+> Shah et al. (2019) choose each hour's investigation workload by optimisation under a known analyst-time budget, carrying unpicked alerts forward, but every alert is still investigated and the choice is solved, not learned. We found no prior work that learns a per-alert policy deciding whether an alert reaches a human at all, with the team's live capacity and backlog in the policy's own state.
+
 ---
 
 ## 3. Jalalvand et al. — "Adaptive alert prioritisation in security operations centres via learning to defer with human feedback"
@@ -165,12 +168,80 @@
 2. **"Executes the disposition" survives, with a nuance.** L2DHF executes a per-alert deferral, but what it decides is a priority label, not what happens to the alert.
 3. **"Persistent backlog" survives against this paper.** No queue carries between hourly steps.
 4. **Closest structural overlap so far.** Its defer-or-accept choice is close to ARSS's escalate-or-defer choice for medium alerts. Positioning sentence: L2DHF learns which alerts need human review under a fixed analyst budget; ARSS learns which alerts need a human now, given the team's live capacity and queue.
-5. **For WP1.2 (resolves the open "400 alerts/hour" question).** The rate is Jalalvand et al.'s own choice, justified by about 10,000 alerts a day, citing Ede et al. (2022) and FireEye (2015). RADAMS states no hourly rate (see §2). To trace it further, check DEEPCASE (Ede et al., IEEE S&P 2022, DOI 10.1109/SP46214.2022.9833671) and the FireEye report (2015, "The Numbers Game: How Many Alerts is too Many to Handle?"). The 80% analyst-time figure and the Poisson arrival model come from Shah et al. (2019), which is in hand.
+5. **For WP1.2 (resolves the open "400 alerts/hour" question).** The rate is Jalalvand et al.'s own choice, justified by about 10,000 alerts a day, citing Ede et al. (2022) and FireEye (2015). RADAMS states no hourly rate (see §2). To trace it further, check DEEPCASE (Ede et al., IEEE S&P 2022, DOI 10.1109/SP46214.2022.9833671) and the FireEye report (2015, "The Numbers Game: How Many Alerts is too Many to Handle?"). The 80% analyst-time figure and the Poisson arrival model come from Shah et al. (2019); Shah in turn cites West-Brown et al. (2003) for the 80% (see §4).
 6. **For WP1.9.** Their future work names assigning alerts to multiple analysts by expertise: one more sign that routing on its own is not new.
 7. **Corrections made because of this read:** Facts and Figures §4.3 now carries the full review-time table, the source of the 80% budget, and the source of the 400 alerts/hour.
+
+---
+
+## 4. Shah et al. 2019 — "A Two-Step Approach to Optimal Selection of Alerts for Investigation in a CSOC"
+
+**Bibliographic facts [FULL]:**
+- **Authors:** Ankit Shah, Rajesh Ganesan, Sushil Jajodia, Hasan Cam.
+- **Venue:** *IEEE Transactions on Information Forensics and Security* 14(7), 1857–1870 (2019), DOI 10.1109/TIFS.2018.2886465.
+- **Version read:** the accepted manuscript (14 pages, header "This article has been accepted for publication in a future issue of this journal, but has not been fully edited"), `archive/papers/A_Two_Step_Approach_to_Optimal_Selection.pdf`. Page numbers below are the manuscript's. The final published text has not been compared.
+- Tables I–III were read by page position (`tools/pdf_lines.py`, page 7 and 8 right column).
+
+**What it does, in two lines:** Step 1 gives every alert a risk score, a weighted sum of severity, mission criticality and time spent waiting. Step 2 runs a mixed-integer program every hour that picks which alerts go into that hour's investigation workload. It maximises the total risk score picked, keeps the total review time within the analysts' available time, and forces any alert that has waited too long into the workload.
+
+### The five WP1.1 questions
+
+**Q1. What is the decision, and is it executed or advisory? [FULL]**
+- One binary variable per alert per hour: *"xj,c,s = 1, if alert j from sensor cluster c with severity s is selected for investigation, and 0, otherwise."* (p6)
+- The decision is **which alerts analysts look at this hour**, not what finally happens to an alert. Nothing is closed by the model: *"It must be noted that all suspicious alerts will be eventually investigated in the two-step process as well."* (p2)
+- In the simulation the selection is applied automatically and the selected alerts are investigated (Algorithm 2). So it is executed, but what it executes is an ordering in time, not a disposition.
+
+**Q2. What does the decision take as input? Is capacity or load seen? [FULL]**
+- **Capacity is an input, as a hard constraint.** Available investigation time per interval is *H = Σₐ B·(Eₐ/100)* (Eq. 3), and the selected alerts' expected review time must fit in it (Eq. 4). *A* is defined as *"Total number of available analysts in the investigation time interval"* (p5), so H can change from hour to hour.
+- **The backlog is the input.** The model chooses from all alerts currently waiting, and each alert's waiting time (*persistence*) raises its risk score (weight 0.1, Table II) and triggers a hard rule: *"an alert waiting in the queue for investigation does not exceed a pre-determined threshold of waiting time"* (p5). Threshold in the base case: 4 hours (Table I).
+- **Review times are known in advance**, as per-severity averages: high 30 s, medium 8 s, low 3 s (Table I), *"based on the observed historical statistics in the CSOC"* (p7).
+- **Nothing is learned.** It is a solved optimisation (Gurobi), not a trained policy. The risk-score weights were *"elicited from the subject matter experts (SMEs) through Dr. Cam who is one of the co-authors of this paper"* (p7). The paper notes that machine learning *could* be used to estimate the weights (p4), but does not do it.
+
+**Q3. Does the backlog persist? [FULL] Yes.**
+- *"Any unanalyzed alerts at the end of an hour are returned to the alert queue."* (p4)
+- *"Any unselected and unanalyzed alert at the end of each hour of operation was returned to the alert queue and its persistence time measure was incremented by 1 hour"* (p8). Their risk scores are then recomputed and they join the new hour's alerts.
+- This is a real closed loop: what is not picked this hour is still there next hour, with a higher score.
+
+**Q4. How is it evaluated? [FULL]**
+- **Simulation only**, with parameters from the literature and from conversations with CSOC managers (p6). The authors say public data does not fit: the dataset used by an earlier study *"had only 650 unique alerts"* (p6).
+- **Base case (Table I, by page position):** 10 sensor clusters, 15,000 alerts per cluster per day (*"Poisson arrival rate of 625 alerts per hour"*, p7), 15 analysts, 80% effort on alert analysis, review times 30 / 8 / 3 s, maximum waiting time 4 h. Severity mix: 10% high, 25% medium, the rest low; about 1% mission-critical.
+- **Where 150,000 alerts a day comes from:** the US DHS reports about 30,000 alerts a day from EINSTEIN 2, and *"Five times the above reported number is taken as the average number of suspicious alerts (i.e., 150,000 alerts)"* (p6).
+- **Where the 80% comes from:** *"with Ea = 80% [17] of their effort dedicated toward alert analysis"* (p7). Reference [17] is West-Brown et al., *Handbook for Computer Security Incident Response Teams (CSIRTs)*, CMU/SEI-2003-HB-002 (2003). **[UNVERIFIED]:** we have not checked that the handbook states 80%.
+- **Shifts:** two 12-hour shifts a day; the selection runs every hour (p4).
+- **Base-case outputs (Table III, by page position):** 100% of mission-critical alerts analysed per hour; maximum backlog 76 alerts per hour; maximum waiting time 1 h; average residual risk score 22 per hour.
+- **Stress test:** *"a 15% increase for first 4 hours of the work-shift over the normal average alert arrival rate"* (p8), compared against severity-order priority queueing (PQ) and first-in-first-out (FIFO):
+  - Maximum waiting time: 3 h with their method, 9 h with PQ (p9), 5 h with FIFO (p11).
+  - Residual risk score: theirs settles near 800; PQ and FIFO cross 2,000 and do not recover within the shift (p9, p11).
+  - All mission-critical alerts analysed every hour with their method; not with PQ or FIFO.
+- **Ablation:** ranking by risk score alone (Step 1 without the optimiser) was better than PQ and FIFO but worse than the full method, because it *"consumed more CSOC analyst resource for investigating less number of alerts"* (p12).
+
+**Q5. Stated limitations and future work [FULL]**
+- Future work is one line: *"As part of future research, the two step methodology would be tested for extremely high alert generation rates."* (p12)
+- Assumption that keeps the queue finite: *"It is assumed that the average service rate of alert analysis is higher than the average arrival rate so that the queue length does not increase to infinity over time."* (p8)
+- Scale: *"The maximum computational time observed was 15 minutes on a 192 GB RAM with a dual processor machine using Gurobi solver"*, and solve time *"may increase exponentially if the input size (number of alerts) increases"* (p6).
+- Not stated as limitations, but true by construction: analysts are assumed to need exactly the average time for each severity, and every investigation is assumed correct (the paper models no analyst error).
+
+### What Shah et al. (2019) mean for ARSS's novelty claim
+This is the closest paper so far, and it changes what we can claim.
+
+1. **"Persistent backlog" is not ours.** Shah carries unpicked alerts forward every hour and raises their priority as they wait. RADAMS already showed this (§2); Shah does it inside the decision itself.
+2. **"Capacity-aware" is not ours either, in the plain sense.** Shah's hourly selection depends directly on available analyst time and on the waiting queue. If we say "the first triage approach that accounts for analyst capacity and backlog", a reviewer can point to this paper.
+3. **What still separates ARSS (all [FULL] against this paper):**
+   - **Learned versus solved.** Shah solves a fresh optimisation every hour, given exact review times and SME weights. ARSS learns a policy; it does not need a per-alert time model or hand-set weights at decision time.
+   - **Whether a human sees the alert at all.** In Shah, every alert is eventually investigated; the model only decides *when*. ARSS's design decides, per alert, whether it reaches a human.
+   - **Per-alert, as alerts arrive, versus an hourly batch.** Shah decides once an hour over the whole queue.
+4. **This makes the WP1.5 question a novelty question.** If ARSS's "defer" for medium alerts means "a human reviews it later", it is close to Shah's "not this hour", and our difference shrinks to "learned versus solved". If "defer" can end in an automatic close, the difference in point 3b holds. We should decide this with the novelty claim in view.
+5. **Useful for WP1.2 (simulator), with sources:**
+   - A per-severity review-time table, 30 / 8 / 3 seconds, which is very different from Jalalvand et al.'s 4.5 to 1 minutes (§3). The two papers disagree by an order of magnitude, so our choice needs its own justification.
+   - The surge scenario (+15% for 4 hours) is a ready-made, citable stress test, and PQ and FIFO are the baselines this paper uses.
+   - The 80% effort figure traces to West-Brown et al. (2003) through this paper, and Jalalvand et al. take it from this paper.
+6. **Read next because of this:** Shah, Ganesan, Jajodia, Cam, "Dynamic Optimization of the Level of Operational Effectiveness of a CSOC Under Adverse Conditions", *ACM TIST* 9(5), 2018 (in hand, `archive/papers/3173457.pdf`). It is the same group's follow-up on surges, and its title suggests it may add learning to this setting. If it does, it is a direct competitor for "learned and capacity-aware".
 
 ---
 
 ## Open questions
 - Does Shah TPDS 2020 put load or capacity into the **policy's input**, or only into constraints or the environment? This is the same distinction that resolved RADAMS and Jalalvand (both: constraint or environment only).
 - Tong 2020 re-check: confirm the budget is unobserved and the queue resets, using the same position-verified method.
+- **WP1.5 decides part of the novelty claim:** can a deferred medium alert end in an automatic close? If deferral always means "a human reviews it later", ARSS is close to Shah et al. (2019) and the difference is only learned versus solved (§4, point 4).
+- Shah TIST 2018 ("Dynamic Optimization … Under Adverse Conditions", in hand): does it add learning to the capacity-constrained selection? Read it before finalising the gap sentence.
+- West-Brown et al. (2003) CSIRT handbook: does it state 80% for alert analysis? This is the root of the 80% that both Shah and Jalalvand use.

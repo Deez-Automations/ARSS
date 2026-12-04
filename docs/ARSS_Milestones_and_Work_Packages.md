@@ -52,7 +52,7 @@ M9 Paper + final report + defence
 
 | WP | Title | Milestone | Suggested owner | Assigned to | Status | Deliverable |
 |---|---|---|---|---|---|---|
-| 1.1 | Novelty lock: full-text reads of closest prior work | M1 | Daniyal | Daniyal | In progress (2/7: RADAMS, Jalalvand; Tariq also read) | `docs/research/WP1.1_Novelty_Lock.md` |
+| 1.1 | Novelty lock: full-text reads of closest prior work | M1 | Daniyal | Daniyal | In progress (3/7: RADAMS, Jalalvand, Shah 2019; Tariq also read) | `docs/research/WP1.1_Novelty_Lock.md` |
 | 1.2 | SOC simulation grounding: dig everything on building the simulated SOC | M1 | Daud | | Not started | `docs/research/WP1.2_SOC_Simulation_Grounding.md` |
 | 1.3 | Reward and outcome design | M1 | Daniyal | | Not started | `docs/research/WP1.3_Reward_Design.md` |
 | 1.4 | Alert stream, severity and risk specification | M1 | Haider | | Not started | `docs/research/WP1.4_Alert_Stream_Spec.md` |
@@ -92,7 +92,7 @@ M9 Paper + final report + defence
 **Why:** no public dataset records SOC workload, so the simulator's credibility *is* the project's credibility. Every parameter needs a source or an honest "assumption" label.
 
 **Questions to answer (with numbers and sources wherever possible):**
-1. **Alert arrivals:** typical alerts per hour or day for small, medium and large SOCs; how arrivals vary by time of day and weekday; whether arrivals come in bursts. Note: the 400 alerts/hour used by RADAMS and Jalalvand looks borrowed between papers. Find where it originally came from.
+1. **Alert arrivals:** typical alerts per hour or day for small, medium and large SOCs; how arrivals vary by time of day and weekday; whether arrivals come in bursts. Note (corrected 2026-12-04): the 400 alerts/hour is Jalalvand et al.'s own choice, justified by about 10,000 alerts a day (Ede et al. 2022; FireEye 2015); RADAMS states no hourly rate. Shah et al. (2019) use 625 alerts/hour per sensor cluster (150,000 a day in total). Trace the 10,000/day claim to its sources.
 2. **Handling times:** minutes per alert by severity or type, and their distribution (mean, spread, long tail?).
 3. **Staffing:** analysts per shift; shift patterns (8h/12h, follow-the-sun); night, weekend and holiday reductions (we already have 50–90% cuts from the Semperis survey; find more).
 4. **Real data with timestamps:** check Microsoft's public **GUIDE** dataset. What fields does it have (incident timestamps per organization?), and what does its licence allow? Find any other public incident or alert dataset with timestamps. Also check whether CIC-IIoT 2025's own timestamps give a usable arrival pattern.

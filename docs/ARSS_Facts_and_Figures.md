@@ -108,7 +108,7 @@
 
 **Published version (checked against Crossref 2026-12-03):** "Adaptive Alert Prioritisation in Security Operations Centres via Learning to Defer with Human Feedback," *Information Sciences* 760, Article 124128, issue dated **2027**. Cite it as Jalalvand et al. (2027). "2025" refers to the arXiv preprint.
 
-4.3.1. Analyst capacity modeled as a **fixed, static time budget**: ~80% of an hour reviewing alerts (**~48 min/hour**).
+4.3.1. Analyst capacity modeled as a **fixed, static time budget**: ~80% of an hour reviewing alerts (**~48 min/hour**). The 80% follows Shah et al. (2019), who cite West-Brown et al. (2003) for it (§4.8.4).
 4.3.2. Per-severity handling times: critical = **4.5 min**, high = **3.5 min** (and further severity tiers below that). **Checked 2026-12-04 against arXiv v1, Table 1:** critical 4.5, high 3.5, medium 2, low 1.5, normal 1 minutes. These are the authors' assumption ("Following MITRE (Knerler et al., 2022), we assume that each alert requires a few minutes for review"); the 80% / 48-minute budget follows Shah et al. (2019). One analyst is simulated.
 4.3.3. Evaluated on synthetic benchmark datasets: **UNSW-NB15, CICIDS2017**, approximately **2 million alerts each**, simulated **400 alerts/hour** Poisson arrivals, with simulated (not real) analyst decisions. **Correction 2026-12-02:** the earlier note "same figure as RADAMS" is wrong. RADAMS states no hourly rate (see §4.1.3). **Resolved 2026-12-04 (arXiv v1, §5.4):** "The distribution had an average arrival rate of 400 alerts per hour, reflecting typical real-world SOC conditions, where approximately 10,000 alerts are received daily (Ede et al., 2022; FireEye, 2015)." The Poisson model is attributed to Shah et al. (2019), Hore et al. (2023b) and Huang & Zhu (2022). The run covers 2,016 hourly steps (12 weeks).
 
@@ -132,7 +132,16 @@
 ### 4.7 Tier-2 sources — snippet/abstract level only, flagged as unverified leads, not settled citations
 
 4.7.1. ACM Computing Surveys 2025, "Alert Fatigue in Security Operations Centres" — cites SIEM scale of **50-500 billion events/day**, **500-3,000 detection rules** per the search snippet only; full text not read.
-4.7.2. Shah, Ganesan, Jajodia, Cam, IEEE TIFS 2019, and Shah et al., IEEE TPDS 2020 — CSOC-level alert reallocation across sites; snippet-only, needs direct verification before citing.
+4.7.2. Shah et al., IEEE TPDS 2020: snippet-only, needs direct verification before citing. **Correction 2026-12-04:** this entry used to group Shah et al., IEEE TIFS 2019 with TPDS 2020 as "CSOC-level alert reallocation across sites". The TIFS 2019 full text shows that description is wrong for it. TIFS 2019 is read in full now; see §4.8.
+
+### 4.8 Shah, Ganesan, Jajodia, Cam — "A Two-Step Approach to Optimal Selection of Alerts for Investigation in a CSOC," IEEE TIFS 14(7), 2019, DOI 10.1109/TIFS.2018.2886465 [verified in full, accepted manuscript; tables read by page position]
+
+4.8.1. What it is: a risk score per alert (severity, mission criticality, waiting time; weights elicited from experts), then an hourly mixed-integer program that picks which alerts go into that hour's investigation workload, within the analysts' available time. Not learned. *"It must be noted that all suspicious alerts will be eventually investigated in the two-step process as well."*
+4.8.2. **Persistent backlog: yes.** *"Any unselected and unanalyzed alert at the end of each hour of operation was returned to the alert queue and its persistence time measure was incremented by 1 hour"*. Capacity enters each hour as a hard constraint: H = Σ B·(Eₐ/100), over the available analysts.
+4.8.3. Base case (Table I): 10 sensor clusters × 15,000 alerts/day (*"Poisson arrival rate of 625 alerts per hour"* per cluster, so 150,000 alerts/day in total), 15 analysts, **80%** of analyst effort on alert analysis, review times **high 30 s, medium 8 s, low 3 s**, maximum waiting time 4 h. The 150,000 is five times the ~30,000 alerts/day DHS reports for EINSTEIN 2.
+4.8.4. **Source of the 80%:** *"with Ea = 80% [17] of their effort dedicated toward alert analysis"*, where [17] is West-Brown et al., *Handbook for CSIRTs*, CMU/SEI-2003-HB-002 (2003). Not yet checked in the handbook itself. Jalalvand et al.'s 80% / 48-minute budget (§4.3.1) takes it from this paper.
+4.8.5. Surge test (+15% arrivals for the first 4 h of a 12-h shift): maximum waiting time **3 h** (their method) vs **9 h** (severity-order priority queue) vs **5 h** (FIFO); residual risk score settles near 800 vs above 2,000 for both baselines.
+4.8.6. **Consequence for ARSS:** "persistent backlog" and "capacity-aware selection" are both in this paper. ARSS's remaining differences are a learned (not solved) policy, a per-alert decision as alerts arrive (not an hourly batch), and deciding whether an alert reaches a human at all (in Shah every alert is eventually investigated). Details: `docs/research/WP1.1_Novelty_Lock.md` §4.
 
 ---
 

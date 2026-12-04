@@ -1606,6 +1606,36 @@ Seventeen slides in the format of the revised title-defence deck. It is written 
 - Semperis' 2025 Ransomware Holiday Risk Report (press release, 24 Nov 2025) says 52% of surveyed organisations were targeted on holidays or weekends and 78% of companies cut SOC staffing by 50% or more. The title-defence slide's wording matches.
 
 ### What's Next
-- [ ] Enable GitHub Pages (Settings → Pages → Source: GitHub Actions)
+- [x] Enable GitHub Pages (Settings → Pages → Source: GitHub Actions). Live at deez-automations.github.io/ARSS
 - [ ] Correct Facts and Figures §6.5 and §6.7
 - [ ] Update README, paper and decks for the four alert classes once WP1.5 settles the medium-alert actions
+
+---
+
+## 📁 SESSION: December 4, 2026 — WP1.1: Jalalvand et al. and Shah et al. (2019) read in full
+
+---
+
+### Correction to the December 3 entry
+- The dashboard's Update button no longer opens a GitHub issue. After the team asked for updates in place, it saves directly: a one-time "Connect GitHub" with a fine-grained token (ARSS repo only, Actions read and write), then `wp-status.yml` is run through `workflow_dispatch`, which updates the board and republishes the site. The work-package table refreshes itself when the new board is live; no reload needed.
+
+### WP1.1 progress: 3 of 7 listed sources read in full (`docs/research/WP1.1_Novelty_Lock.md`)
+- **Jalalvand et al. (2027), §3.** Learns per alert whether to defer to an analyst or accept the AI's priority. The policy's state has no workload element; analyst time is a fixed 80% budget (48 min/hour) following Shah et al. (2019). One simulated analyst, no backlog carried between hours. The 400 alerts/hour is their own choice, justified by about 10,000 alerts a day (Ede et al. 2022; FireEye 2015).
+- **Shah et al. (2019), IEEE TIFS, §4.** An hourly mixed-integer program picks which waiting alerts go into the investigation workload within the analysts' available time. Unpicked alerts return to the queue with their waiting time increased by one hour. Every alert is investigated in the end, and nothing is learned (weights elicited from experts, solved with Gurobi).
+- **What this changes:** "persistent backlog" and "capacity-aware selection" are both in Shah et al. (2019), so neither can be claimed as new. ARSS's remaining differences are a learned policy (versus an optimiser solved each hour), a per-alert decision as alerts arrive (versus an hourly batch), and deciding whether an alert reaches a person at all. That last one depends on WP1.5: if a deferred medium alert always reaches a person later, ARSS is close to Shah and the difference is only learned versus solved. A revised gap sentence is drafted in the WP1.1 doc.
+- **Simulator leads for WP1.2:** Shah's review times are 30 / 8 / 3 seconds (high / medium / low), against Jalalvand's 4.5 to 1 minutes, an order-of-magnitude disagreement our choice must justify. Shah's +15% surge for 4 hours is a citable stress test with PQ and FIFO as baselines. The 80% analyst-time figure goes back to West-Brown et al. (2003, CSIRT handbook), not yet checked.
+
+### Corrections made
+- Facts and Figures §4.7.2 described Shah TIFS 2019 as "alert reallocation across sites", which the full text shows is wrong. Replaced by a new verified §4.8.
+- Milestones WP1.2: the note saying 400 alerts/hour was used by both RADAMS and Jalalvand is corrected (RADAMS states no hourly rate).
+
+### Dashboard and tracking
+- Literature page: Shah et al. (2019) marked "Read in full", added to the comparison table, and a new "what is no longer new" note with two highlighted page citations (p8 backlog carry-over, p2 every alert investigated).
+- Progress dashboard: the WP1.5 medium-alert decision now notes that it also sets how much of the novelty claim stands.
+- WP board: WP1.1 at 3/7.
+
+### What's Next
+- [ ] WP1.1: Ghadermazi et al. (2024), then Shah et al. TIST 2018 (does it add learning to capacity-limited selection?), then the Tong et al. (2020) re-check
+- [ ] WP1.1: Shah TPDS 2020 and Lázaro 2026 still await library access
+- [ ] WP1.5: decide whether a deferred medium alert can end in an automatic close, with the novelty claim in view
+- [ ] WP1.2: check West-Brown et al. (2003) for the 80%; trace the 10,000 alerts/day claim (DEEPCASE, FireEye 2015)

@@ -1,108 +1,17 @@
 {
  "tariq-51": {
+  "img": "tariq-51.png",
   "w": 972,
   "h": 1440,
   "top": 0.5455,
-  "page": 2,
-  "img": "tariq-51.png"
+  "page": 2
  },
  "tariq-49": {
+  "img": "tariq-49.png",
   "w": 972,
   "h": 1440,
   "top": 0.4791,
-  "page": 4,
-  "img": "tariq-49.png"
- },
- "tong-observes": {
-  "w": 1224,
-  "h": 1584,
-  "top": 0.3476,
-  "page": 4,
-  "img": "tong-observes.png"
- },
- "radams-label": {
-  "w": 1224,
-  "h": 1584,
-  "top": 0.2418,
-  "page": 7,
-  "img": "radams-label.png"
- },
- "radams-queue": {
-  "w": 1224,
-  "h": 1584,
-  "top": 0.4257,
-  "page": 6,
-  "img": "radams-queue.png"
- },
- "radams-idos": {
-  "w": 1224,
-  "h": 1584,
-  "top": 0.2915,
-  "page": 1,
-  "img": "radams-idos.png"
- },
- "jalalvand-80": {
-  "w": 1224,
-  "h": 1584,
-  "top": 0.85,
-  "page": 13,
-  "img": "jalalvand-80.png"
- },
- "freitas-1000": {
-  "w": 1224,
-  "h": 1584,
-  "top": 0.4654,
-  "page": 1,
-  "img": "freitas-1000.png"
- },
- "freitas-score": {
-  "w": 1224,
-  "h": 1584,
-  "top": 0.2229,
-  "page": 4,
-  "img": "freitas-score.png"
- },
- "rosbach-severity": {
-  "w": 1224,
-  "h": 1584,
-  "top": 0.4065,
-  "page": 1,
-  "img": "rosbach-severity.png"
- },
- "shah19-capacity": {
-  "w": 1224,
-  "h": 1584,
-  "top": 0.7043,
-  "page": 2,
-  "img": "shah19-capacity.png"
- },
- "ghadermazi-expertise": {
-  "w": 1224,
-  "h": 1584,
-  "top": 0.3286,
-  "page": 1,
-  "img": "ghadermazi-expertise.png"
- },
- "ganesan16-rl": {
-  "w": 972,
-  "h": 1440,
-  "top": 0.4081,
-  "page": 1,
-  "img": "ganesan16-rl.png"
- },
- "li-bandit": {
-  "w": 1224,
-  "h": 1584,
-  "top": 0.3987,
-  "page": 1,
-  "img": "li-bandit.png"
- },
- "etcibasi-timestamps": {
-  "w": 1224,
-  "h": 1584,
-  "top": 0.4883,
-  "page": 1,
-  "img": "etcibasi-timestamps.png"
+  "page": 4
  },
  "semperis-78": {
   "img": "semperis.png",
@@ -119,5 +28,110 @@
   "top": 0.3492,
   "page": null,
   "captured": "2026-12-03"
+ },
+ "tong-observes": {
+  "img": "tong-observes.png",
+  "w": 1224,
+  "h": 1584,
+  "top": 0.3476,
+  "page": 4
+ },
+ "radams-label": {
+  "img": "radams-label.png",
+  "w": 1224,
+  "h": 1584,
+  "top": 0.2418,
+  "page": 7
+ },
+ "radams-queue": {
+  "img": "radams-queue.png",
+  "w": 1224,
+  "h": 1584,
+  "top": 0.4257,
+  "page": 6
+ },
+ "radams-idos": {
+  "img": "radams-idos.png",
+  "w": 1224,
+  "h": 1584,
+  "top": 0.2915,
+  "page": 1
+ },
+ "jalalvand-80": {
+  "img": "jalalvand-80.png",
+  "w": 1224,
+  "h": 1584,
+  "top": 0.85,
+  "page": 13
+ },
+ "freitas-1000": {
+  "img": "freitas-1000.png",
+  "w": 1224,
+  "h": 1584,
+  "top": 0.4654,
+  "page": 1
+ },
+ "freitas-score": {
+  "img": "freitas-score.png",
+  "w": 1224,
+  "h": 1584,
+  "top": 0.2229,
+  "page": 4
+ },
+ "rosbach-severity": {
+  "img": "rosbach-severity.png",
+  "w": 1224,
+  "h": 1584,
+  "top": 0.4065,
+  "page": 1
+ },
+ "shah19-capacity": {
+  "img": "shah19-capacity.png",
+  "w": 1224,
+  "h": 1584,
+  "top": 0.7043,
+  "page": 2
+ },
+ "shah19-backlog": {
+  "img": "shah19-backlog.png",
+  "w": 1224,
+  "h": 1584,
+  "top": 0.9029,
+  "page": 8
+ },
+ "shah19-all": {
+  "img": "shah19-all.png",
+  "w": 1224,
+  "h": 1584,
+  "top": 0.6264,
+  "page": 2
+ },
+ "ghadermazi-expertise": {
+  "img": "ghadermazi-expertise.png",
+  "w": 1224,
+  "h": 1584,
+  "top": 0.3286,
+  "page": 1
+ },
+ "ganesan16-rl": {
+  "img": "ganesan16-rl.png",
+  "w": 972,
+  "h": 1440,
+  "top": 0.4081,
+  "page": 1
+ },
+ "li-bandit": {
+  "img": "li-bandit.png",
+  "w": 1224,
+  "h": 1584,
+  "top": 0.3987,
+  "page": 1
+ },
+ "etcibasi-timestamps": {
+  "img": "etcibasi-timestamps.png",
+  "w": 1224,
+  "h": 1584,
+  "top": 0.4883,
+  "page": 1
  }
 }

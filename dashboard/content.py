@@ -114,8 +114,8 @@ OVERVIEW = {
          "note": "Option A: work from the alert alone. Option B: also fetch the raw events behind it, if Splunk allows",
          "src": S("ms", "WP1.4 task 7", "Define the Alert Understanding input contract")},
         {"id": "medium", "t": "What ARSS may do with a medium-severity alert", "wp": "1.5",
-         "note": "Escalate or defer; and whether closing it automatically stays allowed",
-         "src": FOUR_CLASSES},
+         "note": "Escalate or defer; and whether closing it automatically stays allowed. This now also sets how much of our novelty claim stands: if a deferred alert always reaches a person later, ARSS is close to Shah et al. (2019)",
+         "src": [FOUR_CLASSES, S("nov", "Open questions", "decides part of the novelty claim")]},
         {"id": "reward", "t": "What each outcome costs", "wp": "1.3",
          "note": "These costs steer how all three learning methods train",
          "src": S("ms", "WP1.3", "gate the training of all three learned methods")},
@@ -294,6 +294,7 @@ LITERATURE = {
     "narrowed": [
         {"h": "A queue of waiting alerts isn't new.", "t": "RADAMS already keeps uninspected alerts in a queue for later.", "cite": "radams-queue"},
         {"h": "Planning around analyst capacity isn't new.", "t": "One research group has scheduled analysts and selected alerts under limited capacity since 2016.", "cite": ["ganesan16-rl", "shah19-capacity", "ghadermazi-expertise"]},
+        {"h": "Carrying alerts over and sizing work to capacity isn't new.", "t": "Shah et al. (2019) pick each hour's investigation workload so it fits the analysts' available time, and alerts not picked come back next hour with a higher score. What they don't do: learn the choice (an optimiser solves it fresh every hour), or decide whether an alert reaches a person at all. In their model every alert is investigated in the end.", "cite": ["shah19-backlog", "shah19-all"]},
         {"h": "One paper could narrow it further.", "t": "Shah et al. (2020) use reinforcement learning to manage alerts across several SOCs. We have requested the full text.", "cite": "ref:shah20tpds"},
     ],
     "rows": [
@@ -303,6 +304,8 @@ LITERATURE = {
          "sees": "No. It only sees each alert's category.", "yes": False, "cite": "radams-label"},
         {"key": "jalalvand", "work": "Jalalvand et al. (2027)", "decides": "Whether the model handles an alert or hands it to an analyst",
          "sees": "No. Analyst time is a fixed 48 minutes an hour.", "yes": False, "cite": "jalalvand-80"},
+        {"key": "shah19", "work": "Shah et al. (2019)", "decides": "Which waiting alerts analysts look at this hour; every alert is investigated in the end",
+         "sees": "Yes, analyst time and the waiting queue, but as limits on an optimiser solved each hour, not a learned policy.", "yes": True, "cite": "shah19-backlog"},
         {"key": "freitas", "work": "Freitas et al. (2026)", "decides": "How to rank incidents, across 1,000 organisations",
          "sees": "No. The score is built from incident content only.", "yes": False, "cite": ["freitas-1000", "freitas-score"]},
         {"key": "lazaro", "work": "Lázaro et al. (2026)", "decides": "Whether to advise an analyst to escalate (63,410 real alerts)",
@@ -318,7 +321,7 @@ LITERATURE = {
         {"key": "jalalvand", "short": "Jalalvand et al. (2027)", "level": "full", "role": "Learns when to hand an alert to an analyst; analyst time is fixed", "wps": ["1.1", "1.2", "1.3"]},
         {"key": "freitas", "short": "Freitas et al. (2026)", "level": "full", "role": "Microsoft's incident ranking across 1,000 organisations; source of the GUIDE dataset", "wps": ["1.1", "1.4"]},
         {"key": "lazaro", "short": "Lázaro et al. (2026)", "level": "preview", "role": "Workload features improve an escalation adviser on real SOC data", "wps": ["1.1"]},
-        {"key": "shah19", "short": "Shah et al. (2019)", "level": "inhand", "role": "Selects which alerts to investigate within the team's capacity", "wps": ["1.1", "1.2"]},
+        {"key": "shah19", "short": "Shah et al. (2019)", "level": "full", "role": "An hourly optimiser picks which waiting alerts analysts see, within their available time; unpicked alerts carry over", "wps": ["1.1", "1.2"]},
         {"key": "ghadermazi", "short": "Ghadermazi et al. (2024)", "level": "inhand", "role": "Machine learning and optimisation to manage alerts during shifts", "wps": ["1.1", "1.9"]},
         {"key": "shah20tpds", "short": "Shah et al. (2020), TPDS", "level": "requested", "role": "Reinforcement learning for alerts across several SOCs; could narrow our claim", "wps": ["1.1", "1.2"]},
         {"key": "ganesan16", "short": "Ganesan et al. (2016)", "level": "inhand", "role": "Reinforcement learning to schedule analysts", "wps": ["1.1", "1.2"]},
@@ -331,7 +334,7 @@ LITERATURE = {
         {"key": "sutton", "short": "Sutton & Barto (2018)", "level": "background", "role": "The standard reinforcement-learning textbook", "wps": ["1.5"]},
         {"key": "li", "short": "Li et al. (2010)", "level": "background", "role": "The contextual-bandit approach", "wps": ["1.5"]},
     ],
-    "papers_src": [S("nov", "Sources table", "Tariq et al. 2025 (ACM CSUR) | Done [FULL]"), S("nov", "Sources table", "Shah et al. TPDS 2020 | Not started; access requested"),
+    "papers_src": [S("nov", "Sources table", "Tariq et al. 2025 (ACM CSUR) | Done [FULL]"), S("nov", "Sources table", "Shah et al. TPDS 2020 | Not started; access requested"), S("nov", "Sources table", "Shah et al. TIFS 2019 | Done [FULL]"),
                    S("deck", 8, "Publisher preview"), S("facts", "§3.4.1", "[Verified: abstract read directly.]")],
 }
 
