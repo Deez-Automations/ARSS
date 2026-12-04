@@ -52,7 +52,7 @@ M9 Paper + final report + defence
 
 | WP | Title | Milestone | Suggested owner | Assigned to | Status | Deliverable |
 |---|---|---|---|---|---|---|
-| 1.1 | Novelty lock: full-text reads of closest prior work | M1 | Daniyal | Daniyal | In progress (3/7: RADAMS, Jalalvand, Shah 2019; Tariq also read) | `docs/research/WP1.1_Novelty_Lock.md` |
+| 1.1 | Novelty lock: full-text reads of closest prior work | M1 | Daniyal | Daniyal | In progress (4/8: RADAMS, Jalalvand, Shah 2019, Ghadermazi; Shah 2022 needs library access) | `docs/research/WP1.1_Novelty_Lock.md` |
 | 1.2 | SOC simulation grounding: dig everything on building the simulated SOC | M1 | Daud | | Not started | `docs/research/WP1.2_SOC_Simulation_Grounding.md` |
 | 1.3 | Reward and outcome design | M1 | Daniyal | | Not started | `docs/research/WP1.3_Reward_Design.md` |
 | 1.4 | Alert stream, severity and risk specification | M1 | Haider | | Not started | `docs/research/WP1.4_Alert_Stream_Spec.md` |
@@ -69,7 +69,7 @@ M9 Paper + final report + defence
 ### WP1.1 — Novelty lock: full-text reads of the closest prior work
 **Why:** the whole paper rests on a narrow gap: a per-alert disposition that is executed, with live observed capacity in the state, a backlog that persists, and closed-loop evaluation. RADAMS and Shah TPDS 2020 could each shrink it. Until they are read in full, the Introduction and Related Work stay at `[VERIFY]`.
 
-**Read in full:** RADAMS (free on arXiv), Shah TIFS 2019, Shah TPDS 2020, Ghadermazi 2024, Lázaro 2026, Jalalvand 2025 (free on arXiv), Tong 2020 (re-check only).
+**Read in full:** RADAMS (free on arXiv), Shah TIFS 2019, Shah TPDS 2020, Ghadermazi 2024, Lázaro 2026, Jalalvand 2025 (free on arXiv), Tong 2020 (re-check only), and **Shah IJIS 2022** (added 2026-12-04: its abstract describes a reinforcement-learning strategy for discarding alerts when the team is overloaded; highest novelty risk).
 
 **For each paper, answer:**
 1. What exactly is the decision (per alert? per period? routing?), and is it executed or only advised?
@@ -275,6 +275,7 @@ Save PDFs to `archive/papers/`, which is git-ignored: never redistribute publish
 
 | # | Paper | Where | Needed for |
 |---|---|---|---|
+| 0 | **Shah, Ganesan, Jajodia, Cam, "Maintaining the Level of Operational Effectiveness of a CSOC Under Adverse Conditions," Int. J. Inf. Secur. 21, 637–651 (2022), DOI 10.1007/s10207-021-00573-4** (added 2026-12-04) | SpringerLink (not open access) | **WP1.1, highest priority (novelty risk #1):** RL strategy for discarding alerts under overload. Abstract saved in `archive/papers/shah22_ijis_abstract.txt` |
 | 1 | Shah, Ganesan, Jajodia, Samarati, Cam, "Adaptive Alert Management for Balancing Optimal Performance among Distributed CSOCs Using Reinforcement Learning," IEEE TPDS, 2020 | IEEE Xplore | WP1.1 (novelty risk #2); WP1.2 (their simulation setup) |
 | 2 | Shah, Ganesan, Jajodia, Cam, "A Two-Step Approach to Optimal Selection of Alerts for Investigation in a CSOC," IEEE TIFS 14(7), 2019 | IEEE Xplore | WP1.1, WP1.2. **✅ Downloaded 2026-12-02** |
 | 3 | Ghadermazi, Shah, Jajodia, "Machine Learning and Optimization Framework for Efficient Alert Management in a Cybersecurity Operations Center," ACM DTRAP 5(2), 2024 | ACM DL | WP1.1. **✅ Downloaded 2026-12-02** |

@@ -143,6 +143,21 @@
 4.8.5. Surge test (+15% arrivals for the first 4 h of a 12-h shift): maximum waiting time **3 h** (their method) vs **9 h** (severity-order priority queue) vs **5 h** (FIFO); residual risk score settles near 800 vs above 2,000 for both baselines.
 4.8.6. **Consequence for ARSS:** "persistent backlog" and "capacity-aware selection" are both in this paper. ARSS's remaining differences are a learned (not solved) policy, a per-alert decision as alerts arrive (not an hourly batch), and deciding whether an alert reaches a human at all (in Shah every alert is eventually investigated). Details: `docs/research/WP1.1_Novelty_Lock.md` §4.
 
+### 4.9 Ghadermazi, Shah, Jajodia — "Machine Learning and Optimization Framework for Efficient Alert Management in a CSOC," ACM DTRAP 5(2), Article 19, 2024, DOI 10.1145/3644393 [verified in full, published version; tables read by page position]
+
+4.9.1. **Real CSOC alerts:** 931 alerts in one 8-hour shift after preprocessing, 16,933 in total including a one-week test, from *"a large collaborating organization that maintains an internal CSOC"* (alerts arrive as e-mail reports from one IDS appliance).
+4.9.2. **Measured inspection time:** a primary inspection takes *"approximately 3 min"* with a perfect analyst-skill match, measured *"Through our experiments conducted on the SRT personnel"*. Weaker matches: 3.5, 4.5 and 6 min (Table 9). Primary inspection is *"a few minutes"*; secondary inspection *"may take several hours to days"*.
+4.9.3. **Executed automatic discard by fixed rule:** alerts about hosts already investigated, patched or under remediation (looking back at most two days) are discarded automatically; this removed *"approximately 30–40% of benign alerts on a daily basis"* (Table 11: 34.5%–39.4%). The paper does not test whether any discarded alert was malicious.
+4.9.4. Shift staffing in the main experiment: 2 senior, 1 intermediate, 2 junior analysts = 2,400 min available against 2,793 min of expected work (Tables 6–7).
+4.9.5. Results against Shah et al. (2019)'s risk score with round-robin assignment: 28% more alerts investigated and 23% less time per alert in one shift; after one week the backlog is 1,871 vs 4,757 (60% lower). Both methods receive the same new alerts each day, so the 60% comes from skill matching, not from the discard filter.
+4.9.6. **Consequence for ARSS:** automatic closing on its own, and routing by analyst skill, are both prior work. Their discard is not load-aware and not learned. Details: `docs/research/WP1.1_Novelty_Lock.md` §5.
+
+### 4.10 Shah, Ganesan, Jajodia, Cam — "Maintaining the Level of Operational Effectiveness of a CSOC Under Adverse Conditions," Int. J. Inf. Secur. 21, 637–651 (2022; online 22 Nov 2021), DOI 10.1007/s10207-021-00573-4 [ABSTRACT ONLY, from the Springer page; full text not open access]
+
+4.10.1. Found through Ghadermazi et al. (2024), who describe it as *"a reinforcement learning (RL) model to intelligently discard alerts from the investigation queue"*.
+4.10.2. Abstract: when *"the alert arrival rate far exceeds the service rate"*, *"Upon exhausting all the analyst resources, the only option available to a CSOC manager is to discard alerts for restoring the LOE of the CSOC."* A value-based (static optimisation) and an RL-based (dynamic optimisation) discard strategy are compared; *"the RL strategy is the best performer among all strategies that guarantees the AvgTTA below the threshold value in every hour of shift operation while discarding the fewest number of alerts under adverse events."*
+4.10.3. **Do not cite beyond the abstract until the full text is read.** Unknown: whether the RL decides per alert or only how many and when; what its state contains; whether a severity floor exists; how missed attacks are counted. Highest current novelty risk for ARSS.
+
 ---
 
 ## 5. Field maturity — verified history (this session)

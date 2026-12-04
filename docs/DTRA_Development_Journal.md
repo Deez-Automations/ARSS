@@ -1634,8 +1634,16 @@ Seventeen slides in the format of the revised title-defence deck. It is written 
 - Progress dashboard: the WP1.5 medium-alert decision now notes that it also sets how much of the novelty claim stands.
 - WP board: WP1.1 at 3/7.
 
+### Ghadermazi et al. (2024) read in full (WP1.1 card §5); WP1.1 now 4 of 8
+- Published ACM version (DTRAP 5(2), Article 19). Real alerts from a collaborating SOC (931 in one 8-hour shift; 16,933 in total). A fixed rule automatically discards alerts about hosts already investigated, patched or under remediation: 30–40% a day. Clustering groups alerts, and an optimiser assigns analyst types to groups by skill within each shift's available time.
+- **For ARSS:** automatic closing on its own and routing by skill are prior work. Their discard ignores load and is not learned. The paper never checks whether a discarded alert was malicious.
+- **For WP1.2:** a measured primary-inspection time of about 3 minutes per alert from the SOC's own analysts. This sides with Jalalvand's minutes, not Shah 2019's seconds.
+- **New lead, now the biggest novelty risk:** Ghadermazi cite Shah, Ganesan, Jajodia & Cam (2022), *Int. J. Inf. Secur.* 21, 637–651, DOI 10.1007/s10207-021-00573-4, as *"a reinforcement learning (RL) model to intelligently discard alerts from the investigation queue"*. Its abstract (Springer page, saved to `archive/papers/shah22_ijis_abstract.txt`) compares a value-based and an RL strategy for discarding alerts when arrivals exceed what analysts can handle, judged by average time-to-analyse per hour. Not open access. Added to the WP1.1 list, the Milestones retrieval table (row 0), Facts §4.10 and the dashboard (Overview "Needs access", Literature, Risks).
+
 ### What's Next
-- [ ] WP1.1: Ghadermazi et al. (2024), then Shah et al. TIST 2018 (does it add learning to capacity-limited selection?), then the Tong et al. (2020) re-check
+- [ ] **Get Shah et al. (2022, IJIS) through the GIKI library**, then read it in full: per-alert or aggregate discards? what is in the RL state? any severity floor? how are missed attacks counted?
+- [x] WP1.1: Ghadermazi et al. (2024)
+- [ ] WP1.1: Shah et al. TIST 2018 next (same group's earlier RL on the same performance measure; in hand), then the Tong et al. (2020) re-check
 - [ ] WP1.1: Shah TPDS 2020 and Lázaro 2026 still await library access
 - [ ] WP1.5: decide whether a deferred medium alert can end in an automatic close, with the novelty claim in view
 - [ ] WP1.2: check West-Brown et al. (2003) for the 80%; trace the 10,000 alerts/day claim (DEEPCASE, FireEye 2015)

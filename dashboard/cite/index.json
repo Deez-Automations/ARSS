@@ -113,6 +113,20 @@
   "top": 0.3286,
   "page": 1
  },
+ "ghad-discard": {
+  "img": "ghad-discard.png",
+  "w": 1224,
+  "h": 1584,
+  "top": 0.6069,
+  "page": 6
+ },
+ "ghad-rl34": {
+  "img": "ghad-rl34.png",
+  "w": 1224,
+  "h": 1584,
+  "top": 0.7329,
+  "page": 2
+ },
  "ganesan16-rl": {
   "img": "ganesan16-rl.png",
   "w": 972,

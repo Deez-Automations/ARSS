@@ -1,6 +1,6 @@
 # WP1.1 — Novelty Lock: Full-Text Reads of the Closest Prior Work
 
-**Status:** In progress: 3 of the 7 listed sources done (RADAMS 2022, Jalalvand 2025/2027, Shah TIFS 2019), plus Tariq 2025, which is read in full but is not on the list.
+**Status:** In progress: 4 of the 8 listed sources done (RADAMS 2022, Jalalvand 2025/2027, Shah TIFS 2019, Ghadermazi 2024), plus Tariq 2025, which is read in full but is not on the list. Shah IJIS 2022 was added on 2026-12-04 (found through Ghadermazi; see §5) and is now the highest-priority unread source.
 **Last updated:** 2026-12-04.
 
 **Verification method:** every quote below was read from the source PDF itself. For two-column papers, numbers and table cells were read by their page coordinates (`tools/pdf_lines.py`, `tools/pdf_band.py`), not from a column-aligned text dump. Evidence labels: **[FULL]** = verified in the full text; **[ABSTRACT]** = abstract only; **[UNVERIFIED]** = not yet checked.
@@ -11,7 +11,8 @@
 | RADAMS, Huang & Zhu 2022 | Done [FULL] | arXiv:2111.03463v2 PDF |
 | Shah et al. TPDS 2020 | Not started; access requested (IEEE Xplore) | — |
 | Shah et al. TIFS 2019 | Done [FULL] (accepted manuscript) | `archive/papers/A_Two_Step_Approach_to_Optimal_Selection.pdf` |
-| Ghadermazi et al. 2024 (DTRAP) | PDF in hand; read pending | `archive/papers/3644393.pdf` |
+| Ghadermazi et al. 2024 (DTRAP) | Done [FULL] (published ACM version) | `archive/papers/3644393.pdf` |
+| **Shah et al. IJIS 2022 (added 2026-12-04)** | **[ABSTRACT] only; not open access (Springer). Highest priority: needs library access** | `archive/papers/shah22_ijis_abstract.txt` (publisher abstract, with source) |
 | Lázaro et al. 2026 (AIAI) | Not started; access requested (SpringerLink) | — |
 | Jalalvand et al. 2025 (published 2027, Information Sciences) | Done [FULL] | arXiv:2506.18462v1 PDF (`archive/papers/oa_jalalvand.pdf`) |
 | Tong et al. 2020 | Re-check pending | arXiv:1906.08805 PDF in hand (`archive/papers/oa_tong.pdf`) |
@@ -239,9 +240,62 @@ This is the closest paper so far, and it changes what we can claim.
 
 ---
 
+## 5. Ghadermazi et al. 2024 — "Machine Learning and Optimization Framework for Efficient Alert Management in a Cybersecurity Operations Center"
+
+**Bibliographic facts [FULL], from the paper's own ACM reference format:** Jalal Ghadermazi, Ankit Shah (University of South Florida), Sushil Jajodia (George Mason University). *Digit. Threat. Res. Pract.* 5, 2, Article 19 (June 2024), 23 pages. https://doi.org/10.1145/3644393. **Version read:** the published ACM version (`archive/papers/3644393.pdf`). Tables 6–12 were read by page position (`tools/pdf_lines.py`, pages 16–18).
+
+**What it does, in three lines:** (1) A rule-based filter throws away alerts about hosts that analysts have already investigated, or that are patched or being remediated. (2) Unsupervised clustering (K-Modes was best) groups the remaining alerts by attack type, operating system and network zone. (3) At the start of each 8-hour shift, a mixed-integer program assigns analyst types (senior, intermediate, junior) to clusters so their skills match, within each type's available time.
+
+### The five WP1.1 questions
+
+**Q1. What is the decision, and is it executed or advisory? [FULL]** There are two decisions, and both are executed.
+- **An automatic discard, by fixed rule.** *"If there is a match, indicating that the current alert pertains to a host IP that has already been addressed, then our automated process discards the redundant (benign) alert."* (p6) The authors chose a rule on purpose: *"we prioritize human-centric knowledge using a rule-based approach and do not use another ML/DL-based classifier that might override decisions made by an ML/DL-based IDS."* (p6) The feedback only reaches back a short time: *"we considered an upper bound of two days for this feedback"* (p11).
+- **A routing decision.** The optimiser's output is *"the assignment of the security analysts to clusters of alerts for mitigation"* (p9). It decides who looks at which group of alerts, not whether an alert is looked at.
+
+**Q2. What does the decision take as input? Is capacity or load seen? [FULL]**
+- **The assignment sees capacity, as a constraint, once per shift.** Available time per analyst type is the number of analysts times the shift length (*"if there are two analysts of type I ("Senior") and the shifts are scheduled for 8 h, then the total time available for analyst type I is 2 × 8 × 60 = 960 min"*, p8), and no type may be given more than that (Eq. 6). The authors describe it as optimising *"at the start of a work shift based on the number and types of analysts reported to work and the number and types of alerts waiting in the investigation queue"* (p3).
+- **The discard rule does not see load.** It depends only on the alert's host and its recent investigation or patching history.
+- **Nothing in the decision is learned.** The machine learning is the clustering step; the assignment is a solved optimisation (Gurobi or CPLEX, p9).
+
+**Q3. Does the backlog persist? [FULL] Yes, in the one-week experiment.**
+- In Table 12, each day's "Total number of alerts for investigation" is that day's new alerts plus the previous day's backlog. For example, for their method, day 2 is 2,365 new + 487 left over = 2,852 (all three numbers read by page position).
+- The backlog is something the experiment measures. It is not a separate input to the decision beyond "alerts waiting in the queue" at the start of a shift.
+
+**Q4. How is it evaluated? [FULL]**
+- **Real alerts:** *"We investigated the alert data of a large collaborating organization that maintains an internal CSOC."* (p9) The alerts arrive as e-mail reports from one IDS appliance (Albert, used by US state, local, tribal and territorial governments). One 8-hour shift has 931 alerts after preprocessing; the one-week test adds 16,002, so 16,933 alerts in total (p10).
+- **Investigation times are averages, not replayed outcomes.** A perfect skill match is *"approximately 3 min"*, found *"Through our experiments conducted on the SRT personnel"* (p15). Weaker matches take longer (Table 9, by page position): matching score 1 → 3 min, 2/3 → 3.5, 1/3 → 4.5, 0 → 6 min. These times are used *"to calculate the time expended in investigating alerts in the simulation"* (p17). So the alerts are real, but how long each investigation takes is simulated from these averages.
+- **Staffing:** one shift has 2 senior, 1 intermediate and 2 junior analysts, 2,400 minutes in total, against 2,793 minutes of expected work (Tables 6 and 7, by page position). So the shift is short-staffed by design. The one-week test uses 10 analysts (p18).
+- **Baseline:** Shah et al. (2019)'s risk score with round-robin assignment to analysts ("QVFH"); the best of 100 random analyst orders is reported for it (p17).
+- **Results:**
+  - One shift: *"On an average, 28% more alerts were investigated using the ML+OPT method"* and *"23% less time to investigate an alert"* (p17–18).
+  - One week: *"the backlog of alerts was reduced from 4,757 alerts (using the QVFH method) to 1,871 alerts (using the ML+OPT method), indicating a 60% decrease in the backlog size"* (p21). Both methods get the same new alerts each day (Table 12), so this 60% comes from the skill matching, not from the discard filter.
+  - The filter: *"This feedback system effectively identified and removed approximately 30–40% of benign alerts on a daily basis."* (p20) Table 11 gives 34.5% to 39.4% per day.
+- **Not checked by the paper:** whether any discarded alert was actually malicious. The paper reports no false-negative, missed-attack or ground-truth check for the filter (searched: "false negative", "missed", "ground truth", "verif": no hits).
+
+**Q5. Stated limitations and future work [FULL]**
+- There is no limitations section. Assumptions stated in the text: *"we assume that the mix of analysts is maintained during each shift"* (p8); skills are coded as binary per analyst *type*, not per person (Table 5, with the caveat on p15 that a 0 means slower, not unable).
+- Future work (p21): use analysts' false-positive decisions *"to refine the training data for customizing the IDS"*; training strategies for analyst skills; and *"developing a methodology that automates the remediation of alerts in the investigation queue using historical data."*
+
+### What Ghadermazi et al. (2024) mean for ARSS's novelty claim
+1. **An executed automatic close is not new by itself.** This paper discards 30–40% of alerts a day automatically, on real data. ARSS's fixed-rule closing of false positives and low-severity alerts is in the same family. We should not present that part as a contribution; it is the setting we work in.
+2. **Their close is not load-aware or learned.** The discard depends on host history only. ARSS's learned decision for medium alerts uses the team's current load. That difference stands against this paper.
+3. **Routing by expertise is done (relevant to WP1.9).** Matching analyst skills to alert clusters within each analyst type's time is this paper's main contribution. If ARSS adds routing, it must cite this and say what is different.
+4. **The new lead matters most.** The introduction says: *"Shah et al. [34] developed a reinforcement learning (RL) model to intelligently discard alerts from the investigation queue"* (p2). [34] is Shah, Ganesan, Jajodia, Cam, "Maintaining the level of operational effectiveness of a CSOC under adverse conditions," *International Journal of Information Security* 21 (2022), 637–651. **[UNVERIFIED: not read; we only have this one-sentence description.]** An RL model that discards alerts from the queue is the closest description to ARSS we have found. It must be added to the WP1.1 list and read before the gap sentence is finalised.
+   - **Abstract, read on the Springer page 2026-12-04 [ABSTRACT]** (DOI 10.1007/s10207-021-00573-4; online 22 Nov 2021, issue June 2022): *"Upon exhausting all the analyst resources, the only option available to a CSOC manager is to discard alerts for restoring the LOE of the CSOC. The paper proposes two strategies: the value-based strategy is developed using a static optimization model while the reinforcement learning-based strategy is developed using a dynamic optimization model."* LOE (level of operational effectiveness) is measured by *"the average time to analyze alerts (AvgTTA) in every hour of shift operation, where the time to analyze an alert (TTA) is the sum of waiting time in the queue and investigation time by the analysts."* Result: *"the RL strategy is the best performer among all strategies that guarantees the AvgTTA below the threshold value in every hour of shift operation while discarding the fewest number of alerts under adverse events."*
+   - **Why this is the biggest risk so far:** reinforcement learning, deciding to drop alerts, because the team is overloaded, judged by queue waiting time. That is close to ARSS's core idea.
+   - **What the abstract does not tell us** (the full text must answer these): Does the RL decide per alert, or only how many to discard and when (*"determine the optimal time at which the alerts must be discarded in a shift"* suggests the latter)? Which alerts are dropped: by risk score, by rule? What is in the RL state: queue length, arrival rate, waiting time? Is any severity floor kept? How are missed attacks among the discarded alerts measured?
+5. **Useful for WP1.2 and WP1.4:**
+   - A measured primary-inspection time of about 3 minutes per alert, from the CSOC's own analysts (p15). This sits with Jalalvand et al.'s 1 to 4.5 minutes (§3), not with Shah et al. (2019)'s 3 to 30 seconds (§4).
+   - The paper's own description of the work: primary inspection takes *"a few minutes"* per alert; secondary inspection *"may take several hours to days"* (p2).
+   - An evaluation pattern we could copy: real alerts, simulated investigation times, backlog carried from day to day.
+   - A 2,400-minute shift against 2,793 minutes of work is a concrete, citable "under-staffed shift" scenario.
+
+---
+
 ## Open questions
 - Does Shah TPDS 2020 put load or capacity into the **policy's input**, or only into constraints or the environment? This is the same distinction that resolved RADAMS and Jalalvand (both: constraint or environment only).
 - Tong 2020 re-check: confirm the budget is unobserved and the queue resets, using the same position-verified method.
+- **Shah IJIS 2022 is now the deciding source.** Get the full text (Springer; library access) before finalising the gap sentence. Shah TIST 2018 (in hand) is the same group's earlier RL work on the same LOE metric, so reading it first will show their likely RL state and actions.
 - **WP1.5 decides part of the novelty claim:** can a deferred medium alert end in an automatic close? If deferral always means "a human reviews it later", ARSS is close to Shah et al. (2019) and the difference is only learned versus solved (§4, point 4).
 - Shah TIST 2018 ("Dynamic Optimization … Under Adverse Conditions", in hand): does it add learning to the capacity-constrained selection? Read it before finalising the gap sentence.
 - West-Brown et al. (2003) CSIRT handbook: does it state 80% for alert analysis? This is the root of the 80% that both Shah and Jalalvand use.
