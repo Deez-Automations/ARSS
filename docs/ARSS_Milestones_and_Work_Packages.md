@@ -59,7 +59,7 @@ M9 Paper + final report + defence
 | 1.5 | Decision-method choices (label, bandit, RL algorithm) | M1 | Daniyal | | Not started | `docs/research/WP1.5_Method_Choices.md` |
 | 1.6 | Evaluation and statistics plan | M1 | Haider | | Not started | `docs/research/WP1.6_Evaluation_Plan.md` |
 | 1.7 | Splunk feasibility check | M1 | Daud | | Not started | `docs/research/WP1.7_Splunk_Feasibility.md` |
-| 1.8 | Paywalled paper retrieval (list in §5) | M1 | Whoever has campus access | Daniyal | In progress (6 in hand; TPDS 2020 and Lázaro 2026 requested) | PDFs in `archive/papers/` (git-ignored) |
+| 1.8 | Paywalled paper retrieval (list in §5) | M1 | Whoever has campus access | Daniyal | In progress (6 in hand; requested: Shah IJIS 2022, TPDS 2020, Lázaro 2026; DOIs in §5) | PDFs in `archive/papers/` (git-ignored) |
 | 1.9 | *Exploration:* per-analyst alert routing (the "conductor" idea) | M1 (exploratory, not core scope) | Unassigned | | Not started | `docs/research/WP1.9_Analyst_Routing_Exploration.md` |
 
 ---
@@ -170,7 +170,7 @@ M9 Paper + final report + defence
 ---
 
 ### WP1.5 — Decision-method choices
-**Why:** these choices fix what gets built in M4–M6.
+**Why:** these choices fix what gets built in M4–M6. The title-defence panel also asked that model and algorithm choices not be black-box decisions: each must follow from stated reasoning. The decision memo below is where that reasoning is recorded.
 
 **Decide, with reasons:**
 1. **Supervised target label:** an outcome-derived "correct" action, or a simulated analyst's action? Which one avoids learning analyst bias?
@@ -300,5 +300,5 @@ Save PDFs to `archive/papers/`, which is git-ignored: never redistribute publish
 | 2026-10-07 | Four methods: static threshold, supervised, contextual bandit, sequential RL | Team | Learning-to-defer dropped as a separate arm |
 | 2026-12-01 | No SRS drafting until the team says go | Team | SRS presentation week 13/14 |
 | 2026-12-03 | Per-analyst alert routing ("conductor") recorded as an exploration item (WP1.9), outside core scope | Team | Prior work exists (commercial least-busy routing; GMU and Ghadermazi assignment research); risks include profile gaming and bias |
-| 2026-12-03 | Four alert classes. False positives and low-severity attacks are closed by a fixed rule, and low-severity attacks are logged; high-severity attacks go straight to an analyst (severity floor); the learned triage decides only for medium-severity attacks | Team | Detection tools and the SIEM already filter most false positives, so ARSS's job is deciding which real attacks need a human now. The action set for medium alerts (escalate or defer; whether auto-close stays) is settled in WP1.5. Affects WP1.3, WP1.4 task 4 and WP1.5; the README, paper draft and decks still describe the earlier three-way decision |
+| 2026-12-03 | Four alert classes. False positives and low-severity attacks are closed by a fixed rule, and low-severity attacks are logged; high-severity attacks go straight to an analyst (severity floor); the learned triage decides only for medium-severity attacks | Team | Detection tools and the SIEM already filter most false positives, so ARSS's job is deciding which real attacks need a human now. The action set for medium alerts (escalate or defer; whether auto-close stays) is settled in WP1.5. Affects WP1.3, WP1.4 task 4 and WP1.5. README, paper draft and progress-update deck updated 2026-12-04; the title-defence deck is left as presented |
 | | | | |
