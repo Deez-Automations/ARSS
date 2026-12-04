@@ -1,7 +1,7 @@
 # WP1.1 — Novelty Lock: Full-Text Reads of the Closest Prior Work
 
-**Status:** In progress (2 of 7 sources done: Tariq 2025, RADAMS 2022).
-**Last updated:** 2026-12-02.
+**Status:** In progress: 2 of the 7 listed sources done (RADAMS 2022, Jalalvand 2025/2027), plus Tariq 2025, which is read in full but is not on the list.
+**Last updated:** 2026-12-04.
 
 **Verification method:** every quote below was read from the source PDF itself. For two-column papers, numbers and table cells were read by their page coordinates (`tools/pdf_lines.py`, `tools/pdf_band.py`), not from a column-aligned text dump. Evidence labels: **[FULL]** = verified in the full text; **[ABSTRACT]** = abstract only; **[UNVERIFIED]** = not yet checked.
 
@@ -13,14 +13,14 @@
 | Shah et al. TIFS 2019 | PDF in hand (accepted manuscript); read pending | `archive/papers/A_Two_Step_Approach_to_Optimal_Selection.pdf` |
 | Ghadermazi et al. 2024 (DTRAP) | PDF in hand; read pending | `archive/papers/3644393.pdf` |
 | Lázaro et al. 2026 (AIAI) | Not started; access requested (SpringerLink) | — |
+| Jalalvand et al. 2025 (published 2027, Information Sciences) | Done [FULL] | arXiv:2506.18462v1 PDF (`archive/papers/oa_jalalvand.pdf`) |
+| Tong et al. 2020 | Re-check pending | arXiv:1906.08805 PDF in hand (`archive/papers/oa_tong.pdf`) |
 
 **Also in hand for WP1.2 (same research group; titles and venues verified from each PDF's own ACM reference block):**
 - Ganesan, Jajodia, Shah, Cam, "Dynamic Scheduling of Cybersecurity Analysts for Minimizing Risk Using Reinforcement Learning," *ACM TIST* 8(1), Art. 4, July 2016. `archive/papers/2882969.pdf`
 - Ganesan, Jajodia, Cam, "Optimal Scheduling of Cybersecurity Analysts for Minimizing Risk," *ACM TIST* 8(4), Art. 52, Feb 2017. `archive/papers/2914795.pdf`
 - Shah, Ganesan, Jajodia, Cam, "Dynamic Optimization of the Level of Operational Effectiveness of a CSOC Under Adverse Conditions," *ACM TIST* 9(5), Art. 51, April 2018. `archive/papers/3173457.pdf`
 - Shah, Ganesan, Jajodia, Cam, "An Outsourcing Model for Alert Analysis in a Cybersecurity Operations Center," *ACM Transactions on the Web* 14(1), Art. 2, 2020, DOI 10.1145/3372498. Venue, volume and article number are confirmed in the saved page ("ACM Trans. Web, Vol. 14, No. 1, Article 2"); year from Crossref. Full-text HTML (about 12,200 words, all sections): `archive/papers/An Outsourcing Model for Alert Analysis in a Cybersecurity Operations Center.html`
-| Jalalvand et al. 2025 | Not started; free (arXiv:2506.18462) | — |
-| Tong et al. 2020 | Re-check pending; free (AAAI) | — |
 
 ---
 
@@ -115,11 +115,62 @@
    - Facts doc §4.3.3: the claim "same figure as RADAMS" was removed.
    - Paper draft: §I gap sentence, §III RADAMS paragraph, Table I row, and the simulator parameter table.
 
-### Recommended gap sentence (draft, pending the remaining 5 sources)
+### Recommended gap sentence (draft, pending the remaining 5 listed sources)
 > No prior work evaluates a triage policy that executes the per-alert disposition while observing, as part of its own state, the team's live capacity and the current backlog, in a closed loop where each decision changes the state for the next.
 
 ---
 
+## 3. Jalalvand et al. — "Adaptive alert prioritisation in security operations centres via learning to defer with human feedback"
+
+**Bibliographic facts [FULL]:**
+- **Authors:** Fatemeh Jalalvand, Mohan Baruwal Chhetri, Surya Nepal, Cécile Paris (CSIRO's Data61).
+- **Version read:** arXiv:2506.18462v1, 23 Jun 2025 (35 pages).
+- **Published version:** *Information Sciences* 760, Article 124128, issue dated 2027, DOI 10.1016/j.ins.2026.124128 (checked against Crossref on 2026-12-03). The published text has not been compared with v1.
+
+### The five WP1.1 questions
+
+**Q1. What is the decision, and is it executed or advisory? [FULL]**
+- One binary decision per alert: *"The action is represented as a binary variable, where 1 denotes deferring the alert to an analyst, and 0 indicates accepting the predictive AI’s assigned priority."* (§3.3.2)
+- What is decided is the alert's **priority** (critical, high, medium, low, normal), not what happens to it. A deferred alert gets an analyst-validated priority; an accepted one keeps the AI's priority. The framework's output is *"Prioritised alerts P"* (Algorithm 1).
+- The action is applied automatically (Algorithm 1, lines 15–19), but its result is a priority label, not a close, defer or escalate disposition.
+
+**Q2. What is in the policy's state? Is capacity or load observed? [FULL]**
+- The state (§3.3.1) has four kinds of element: the predictive AI's priority; per-feature matches against analyst-validated alerts stored in AVAR; the category with the smallest average Euclidean distance; and a transition-status element (*"Initially, it is set to 10 (unknown) for all alerts."*). §4.3 adds the PCA components used for the feature elements.
+- **No element describes workload, the queue, or the analyst's remaining time.**
+- Capacity enters only as a constraint: *"The interaction between the DRL agent and the analyst was subjected to a limited time budget, reflecting the analyst’s constrained availability."* (§4.3.2)
+- The budget is fixed: *"Following the approach in (Shah et al., 2019), we assumed that approximately 80% of an analyst’s time is spent on reviewing alerts … if each time step corresponds to one hour, the analyst can devote roughly 48 minutes to reviewing alerts deferred by the DRL agent."*
+- Review times per alert (Table 1): critical 4.5, high 3.5, medium 2, low 1.5, normal 1 minutes. These are the authors' assumption: *"Following MITRE (Knerler et al., 2022), we assume that each alert requires a few minutes for review, with more severe alerts requiring additional time."*
+- One analyst: *"our implementation of L2DHF involved only one analyst."*
+- **Conclusion:** like RADAMS, the policy does not observe capacity or load. Capacity is a fixed hourly budget that limits how many alerts the agent gets to process.
+
+**Q3. Does the backlog persist? [FULL, by absence]**
+- Alerts the agent does not reach before the budget runs out are counted as unprocessed, *U = |A_rec| − |A_proc|* (§5.3), and keep the predictive AI's priority (Tables 3–4, row "Unprocessed alerts (time budget = 0)").
+- The paper describes no queue carried from one hourly step to the next. The words "queue", "backlog", "carry" and "next time step" do not occur in it.
+- The unprocessed volume can be large: on CICIDS2017, *"unprocessed alerts remain consistently high, averaging around 363"* per step (§6.3).
+
+**Q4. How is it evaluated? [FULL]**
+- **Simulation** over two benchmark datasets, UNSW-NB15 and CICIDS2017 (*"Each dataset contains more than 2 million alerts"*), with priorities from the five CVSS severity levels (§5.1).
+- **Time and arrivals:** *"The models were run continuously to simulate alert processing over a 12-week period, representing 24/7 SOC operations across 2016 hourly time steps. At each hourly time step, the number of incoming raw alerts was modelled using a Poisson distribution, as outlined in (Shah et al., 2019; Hore et al., 2023b; Huang & Zhu, 2022). The distribution had an average arrival rate of 400 alerts per hour, reflecting typical real-world SOC conditions, where approximately 10,000 alerts are received daily (Ede et al., 2022; FireEye, 2015)."* (§5.4)
+- **Analyst:** simulated, *"ground truth data was used to simulate the analyst’s feedback"* (§4.3.2).
+- **Reward:** Eq. (1), with *q = 5, z = 1, f = 2, g = 4, h = 6, w = 8* (§4.3). No empirical source is given: *"These parameters are configurable and can be adapted to suit different problem contexts."*
+- **Headline results (abstract):** *"13-16% higher AP accuracy for critical alerts on UNSW-NB15 and 60-67% on CICIDS2017"*; misprioritisations reduced *"by 98% for high-category alerts on CICIDS2017"*; deferrals reduced *"by 37% on UNSW-NB15"*.
+
+**Q5. Stated limitations and future work [FULL]**
+- Analyst proxy (§7.1): ground truth *"may not fully capture the subjectivity of human decision-making"*.
+- Analyst error (§7.3): *"Our study assumes that human analysts always provide correct feedback when reviewing alerts."*
+- Future work (§8): *"Future work could address the challenge of unprocessed alerts by leveraging multiple analysts, with mechanisms for assigning alerts based on expertise and preferences."* Also personalised feedback to analysts and integrating large language models.
+
+### What Jalalvand et al. mean for ARSS's novelty claim
+1. **"The policy observes live workload" survives.** L2DHF's state has no workload, queue or remaining-budget element.
+2. **"Executes the disposition" survives, with a nuance.** L2DHF executes a per-alert deferral, but what it decides is a priority label, not what happens to the alert.
+3. **"Persistent backlog" survives against this paper.** No queue carries between hourly steps.
+4. **Closest structural overlap so far.** Its defer-or-accept choice is close to ARSS's escalate-or-defer choice for medium alerts. Positioning sentence: L2DHF learns which alerts need human review under a fixed analyst budget; ARSS learns which alerts need a human now, given the team's live capacity and queue.
+5. **For WP1.2 (resolves the open "400 alerts/hour" question).** The rate is Jalalvand et al.'s own choice, justified by about 10,000 alerts a day, citing Ede et al. (2022) and FireEye (2015). RADAMS states no hourly rate (see §2). To trace it further, check DEEPCASE (Ede et al., IEEE S&P 2022, DOI 10.1109/SP46214.2022.9833671) and the FireEye report (2015, "The Numbers Game: How Many Alerts is too Many to Handle?"). The 80% analyst-time figure and the Poisson arrival model come from Shah et al. (2019), which is in hand.
+6. **For WP1.9.** Their future work names assigning alerts to multiple analysts by expertise: one more sign that routing on its own is not new.
+7. **Corrections made because of this read:** Facts and Figures §4.3 now carries the full review-time table, the source of the 80% budget, and the source of the 400 alerts/hour.
+
+---
+
 ## Open questions
-- Do Shah TPDS 2020 and Jalalvand 2025 put load or capacity into the **policy's input**, or only into constraints or the environment? This is the same distinction that resolved RADAMS.
+- Does Shah TPDS 2020 put load or capacity into the **policy's input**, or only into constraints or the environment? This is the same distinction that resolved RADAMS and Jalalvand (both: constraint or environment only).
 - Tong 2020 re-check: confirm the budget is unobserved and the queue resets, using the same position-verified method.
