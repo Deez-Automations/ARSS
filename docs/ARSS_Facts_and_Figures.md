@@ -180,12 +180,12 @@
 6.2. **6%** cut SOC staffing entirely during these periods.
 6.3. **44%** of respondents reduce security staff by as much as 70% on weekends/holidays.
 6.4. **21%** operate a skeleton crew, cutting staff by as much as 90%.
-6.5. **More than half** of all ransomware attacks in the past 12 months occurred during a holiday or weekend.
+6.5. **52%** of surveyed organisations were targeted on holidays or weekends. Semperis 2025 Ransomware Holiday Risk Report, press release of 24 Nov 2025, verbatim: *"52% of surveyed organizations in the U.S., UK, France, Germany, Italy, Spain, Singapore, Canada, Australia and New Zealand were targeted on holidays or weekends"*. This is a share of organisations, not of attacks. **Corrected 2026-12-04:** this entry used to read "more than half of all ransomware attacks in the past 12 months occurred during a holiday or weekend", which appears in neither cited page.
 6.6. **56%** of U.S. ransomware attacks and **47%** of healthcare-specific attacks occur during weekends/holidays; **73%** of healthcare organizations cut SOC staffing by half or more during these periods.
-6.7. Ransomware groups launch **52%** of their attacks during weekends specifically.
+6.7. **Withdrawn 2026-12-04.** This entry read "Ransomware groups launch 52% of their attacks during weekends specifically". Neither cited page says this; the only 52% in the Semperis 2025 release is the share of surveyed organisations targeted on holidays or weekends (§6.5). Do not use.
 6.8. **34%** of organizations hit during a weekend/holiday attack struggled to quickly assemble their incident response team.
 
-— [Cybersecurity Dive](https://www.cybersecuritydive.com/news/cyberattacks-weekends-holidays/636956/), [Semperis study](https://www.semperis.com/press-release/semperis-study-reveals-majority-ransomware-attacks-continue-during-holidays-weekends/)
+— [Cybersecurity Dive](https://www.cybersecuritydive.com/news/cyberattacks-weekends-holidays/636956/), [Semperis study (2025 press release, 24 Nov 2025)](https://www.semperis.com/press-release/semperis-study-reveals-majority-ransomware-attacks-continue-during-holidays-weekends/). §6.1 and §6.5 were checked word for word against the Semperis 2025 release on 2026-12-03.
 
 ---
 
