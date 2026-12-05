@@ -9,8 +9,8 @@
 |---|---|---|
 | Tariq et al. 2025 (ACM CSUR) | Done [FULL] | `archive/Tariq et al. 2025 (Alert Fatigue Survey).pdf` |
 | RADAMS, Huang & Zhu 2022 | Done [FULL] | arXiv:2111.03463v2 PDF |
-| Shah et al. TPDS 2020 | Not started; access requested (IEEE Xplore) | — |
-| Shah et al. TIFS 2019 | Done [FULL] (accepted manuscript) | `archive/papers/A_Two_Step_Approach_to_Optimal_Selection.pdf` |
+| Shah et al. TPDS 2020 | In progress: text read 2026-12-05; figures/tables pass running (§8) | `archive/papers/Adaptive_Alert_Management_for_Balancing_Optimal_Performance_among_Distributed_CSOCs_using_Reinforcement_Learning.pdf` (published IEEE version) |
+| Shah et al. TIFS 2019 | Done [FULL] (accepted manuscript; published version compared 2026-12-05) | `archive/papers/A_Two_Step_Approach_to_Optimal_Selection.pdf` |
 | Ghadermazi et al. 2024 (DTRAP) | Done [FULL] (published ACM version) | `archive/papers/3644393.pdf` |
 | Shah et al. TIST 2018 (extra; same group's earlier RL on the same measure as IJIS 2022) | Done [FULL] (published ACM version), §6 | `archive/papers/3173457.pdf` + online appendix `archive/papers/3173457_appendix.pdf` |
 | **Shah et al. IJIS 2022 (added 2026-12-04)** | **[ABSTRACT] only; not open access (Springer). Highest priority: needs library access** | `archive/papers/shah22_ijis_abstract.txt` (publisher abstract, with source) |
@@ -208,7 +208,8 @@ Method: all figures rendered and inspected (a helper agent produced readings; Fi
 **Bibliographic facts [FULL]:**
 - **Authors:** Ankit Shah, Rajesh Ganesan, Sushil Jajodia, Hasan Cam.
 - **Venue:** *IEEE Transactions on Information Forensics and Security* 14(7), 1857–1870 (2019), DOI 10.1109/TIFS.2018.2886465.
-- **Version read:** the accepted manuscript (14 pages, header "This article has been accepted for publication in a future issue of this journal, but has not been fully edited"), `archive/papers/A_Two_Step_Approach_to_Optimal_Selection.pdf`. Page numbers below are the manuscript's. The final published text has not been compared.
+- **Version read:** the accepted manuscript (14 pages, header "This article has been accepted for publication in a future issue of this journal, but has not been fully edited"), `archive/papers/A_Two_Step_Approach_to_Optimal_Selection.pdf`. Page numbers below are the manuscript's.
+- **Published version compared 2026-12-05** (`archive/papers/A_Two-Step_Approach_to_Optimal_Selection_of_Alerts_for_Investigation_in_a_CSOC.pdf`, pp. 1857–1870): a word-level comparison shows only copy-editing (hyphenation, capitalisation, citation formatting, author footnotes); all 32 quotes in this card appear verbatim in the published text; Tables I–III (drawn as graphics in the published PDF) were checked by eye and are identical. Cite the published version; manuscript page numbers do not map one-to-one onto pp. 1857–1870.
 - Tables I–III were read by page position (`tools/pdf_lines.py`, page 7 and 8 right column).
 
 **What it does, in two lines:** Step 1 gives every alert a risk score, a weighted sum of severity, mission criticality and time spent waiting. Step 2 runs a mixed-integer program every hour that picks which alerts go into that hour's investigation workload. It maximises the total risk score picked, keeps the total review time within the analysts' available time, and forces any alert that has waited too long into the workload.
@@ -491,6 +492,46 @@ Method: all seven figures rendered and inspected; Tables 4, 11 and 12 re-read by
 3. **Persistent backlog: holds against this paper, with the careful wording in Q3.** (Note that Shah et al. 2018 and 2019 do carry a backlog, §§4 and 6, so "persistent backlog" is no longer an ARSS differentiator on its own.)
 4. **Granularity:** Tong allocates a budget over alert *types* each period, with alerts within a type picked at random and no analyst. ARSS decides per alert whether it reaches a person.
 5. **Panel safety:** several of the paper's own headline numbers are stronger than its figures (Figs. 8 and 10; the convergence claim). If we cite Tong's results, cite the figures' values or the IDS-case "50% better than Uniform", not "≥25%" or "<3%".
+
+## 8. Shah et al. 2020 (TPDS) — "Adaptive Alert Management for Balancing Optimal Performance among Distributed CSOCs using Reinforcement Learning"
+
+**Bibliographic facts [FULL]:** Ankit Shah, Rajesh Ganesan, Sushil Jajodia, Pierangela Samarati, Hasan Cam. *IEEE Transactions on Parallel and Distributed Systems* 31(1), January 2020 (pages 16–31 by the running heads read on the PDF), DOI 10.1109/TPDS.2019.2927977. **Version read:** the published IEEE version (18 pages), `archive/papers/Adaptive_Alert_Management_for_Balancing_Optimal_Performance_among_Distributed_CSOCs_using_Reinforcement_Learning.pdf`. Two-column paper: text read column by column; page numbers below are PDF pages. Figures and tables: see the figures pass at the end of this card.
+
+**What it does, in two lines:** an organisation has several SOC locations. When one is hit by a surge or slowdown and has used its own spare time, a central RL agent decides each hour **whether to move alerts to other locations, how many, and to which**, so that all locations stay near their target waiting times.
+
+### The five WP1.1 questions
+
+**Q1. What is the decision, and is it executed or advisory? [FULL]**
+- The decision is **how many alerts to move between locations**: *"yi,l,t represents the alert workload re-allocated from location i to location l for investigation between time t and t + 1"* (p6). The objective lists three sub-decisions: *"(1) timing of a re-allocation decision, (2) number of alerts to be re-allocated, and (3) selection of the locations to which the alerts must be distributed"* (abstract, p1).
+- **Not a per-alert decision, and nothing is closed.** Alerts are counts moved between queues; all are still investigated somewhere. The paper's own future work stays at the batch level: *"By considering hourly batches of alerts, which are collected/triaged from the sensors, a RL model could be tested as a part of the future work to re-distribute the number of batches that are backlogged at the CSOC locations."* (p16)
+- **Executed in simulation; advisory in practice.** The abstract and conclusion say "autonomously", but: *"In real-world, these decisions are provided to the CSOC managers for their approval."* (p5) A location first uses its own spare 20% analyst time and the manager's time before the agent moves anything (p8, p10).
+
+**Q2. What is in the policy's state? Is capacity or load observed? [FULL] The backlog of every location.**
+- *"It is a n-dimensional vector, Bt = (X1,t, ..., Xn,t), where Xi,t is the number of alerts that are backlogged at CSOC location i at time t."* (p5; notation retyped)
+- For scalability, a second state: the mean of the normalised backlogs and the largest deviation from that mean, *"State variable is deﬁned as a 2-dimensional vector, Bt = (Mt; Dt)"* (p15; notation retyped). With this aggregated state, results were *"statistically insigniﬁcant"* from the full state (p15).
+- Nothing about individual alerts (severity, type, risk) is in the state.
+- Reward (Eq. 3, p6): the sum of each location's normalised backlog score minus the pairwise absolute differences between them, i.e. low total backlog and balanced locations. Each location's score is 1 at or below its normal queue and 0 at or above its threshold queue (L1: 1,175 → 4,350; p8).
+
+**Q3. Does the backlog persist? [FULL] Yes.** *"an alert is considered to be either analyzed or it remains backlogged in the queue at the end of each hour"* (p5); the state at t + 1 comes from the simulated queues after the hour.
+
+**Q4. How is it evaluated? [FULL, text]**
+- **Simulation only**; inputs *"were obtained from the literature and numerous conversations with the CSOC operators"* (p8). Three locations, L1–L3 (10, 15, 15 sensor clusters and analysts; 80% effort; 15 s per alert; time between alerts per cluster Expo(18.8) s; baseline/threshold waiting times 1/4 h, 0.5/2 h, 1/3 h; Table 1, p8). L1's inputs come from Shah et al. (2018) (§6).
+- Disruptions: Table 2 (p8), a subset of Shah et al. (2018)'s list; number per 14 days Poisson with mean 7 across the three locations.
+- Learning: Algorithm 1 inputs *"Number of iterations for learning J = 336,000"* ("=" retyped), *"discount parameter β = 0.9, initial learning parameter α0 = 0.8"* (p7; Greek letters and "=" retyped: the PDF text layer encodes them as "b", "a" and "¼"); ε-greedy exploration, *"Usually 10-20 percent of the iterations are used for exploration"* (p7). The learning phase is described as *"1,000 iterations of 14-day work cycles"* (p9).
+- Evaluation: *"using 50 simulation runs of the 14-day work cycles to obtain 95 percent conﬁdence intervals for the LOE performance metrics"* (p9). The results section, however, presents *"the results from the experiment conducted with the sample realization (Fig. 6)"* (p10), i.e. one realisation of seven disruptions.
+- Baselines: no re-allocation; a rule-based approach (move alerts when a location crosses into yellow / orange / red, rules from SOC managers, p9); two load-balancing approaches (equalise queue length, or balance waiting-time status, between the worst and best location, p9–10).
+- Claimed result: *"the RL approach outperformed both rule-based approach and static load balancing approaches, by maintaining a lower value for avgTTA/hr, and by uniformly balancing the individual avgTTA/hr performances (LOE) between the CSOC locations"* (p14). In the shown realisation all locations still approach the red zone by the end of the 14 days (p13).
+- Scalability: a nine-location run with the aggregated state, *"Results from one instance of the adverse events across the nine locations"* (p15).
+
+**Q5. Stated limitations and future work [FULL]**
+- Future work (p16): combine this with the on-call analyst RL of Shah et al. (2018); re-distribute hourly *batches* of alerts; multi-period look-ahead tree search (*"computationally very expensive"*).
+- State-space growth: the full state has *"more than two million states (100 X 120 X 180)"* (p15), which motivated the aggregated state.
+
+### What Shah et al. (2020) mean for ARSS's novelty claim
+1. **Third confirmation of the group's pattern.** In Shah 2018 (§6) and here, an RL agent has the **backlog in its state** and decides an **aggregate quantity each hour** (extra staff in 2018; number of alerts moved between sites here), advisory to managers, with every alert still investigated. "RL that observes the backlog" is therefore clearly not ours.
+2. **Our difference holds against this paper:** ARSS decides per alert, from the alert's own content together with the live workload, whether that alert reaches a person at all, within a single SOC.
+3. **It sharpens the inference about Shah et al. (2022) [still inference]:** given 2018 (add staff) and 2020 (move alerts), the 2022 paper (discard alerts once resources are exhausted, same performance measure) most likely decides how many alerts to discard per hour from a backlog-based state. The full text is still needed.
+4. **Useful for WP1.2/WP1.6:** a rule-based policy taken from SOC managers (act when a location crosses yellow / orange / red) and two load-balancing heuristics are ready-made, citable baselines; and the aggregated state (mean and maximum deviation of normalised backlogs) is a compact way to put workload into a state.
 
 ---
 

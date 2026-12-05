@@ -59,7 +59,7 @@ M9 Paper + final report + defence
 | 1.5 | Decision-method choices (label, bandit, RL algorithm) | M1 | Daniyal | | Not started | `docs/research/WP1.5_Method_Choices.md` |
 | 1.6 | Evaluation and statistics plan | M1 | Haider | | Not started | `docs/research/WP1.6_Evaluation_Plan.md` |
 | 1.7 | Splunk feasibility check | M1 | Daud | | Not started | `docs/research/WP1.7_Splunk_Feasibility.md` |
-| 1.8 | Paywalled paper retrieval (list in §5) | M1 | Whoever has campus access | Daniyal | In progress (6 in hand; requested: Shah IJIS 2022, TPDS 2020, Lázaro 2026; DOIs in §5) | PDFs in `archive/papers/` (git-ignored) |
+| 1.8 | Paywalled paper retrieval (list in §5) | M1 | Whoever has campus access | Daniyal | In progress (8 in hand incl. TPDS 2020 and published TIFS 2019; still requested: Shah IJIS 2022, Lázaro 2026; DOIs in §5) | PDFs in `archive/papers/` (git-ignored) |
 | 1.9 | *Exploration:* per-analyst alert routing (the "conductor" idea) | M1 (exploratory, not core scope) | Unassigned | | Not started | `docs/research/WP1.9_Analyst_Routing_Exploration.md` |
 
 ---
@@ -276,8 +276,8 @@ Save PDFs to `archive/papers/`, which is git-ignored: never redistribute publish
 | # | Paper | Where | Needed for |
 |---|---|---|---|
 | 0 | **Shah, Ganesan, Jajodia, Cam, "Maintaining the Level of Operational Effectiveness of a CSOC Under Adverse Conditions," Int. J. Inf. Secur. 21, 637–651 (2022), DOI 10.1007/s10207-021-00573-4** (added 2026-12-04) | SpringerLink (not open access) | **WP1.1, highest priority (novelty risk #1):** RL strategy for discarding alerts under overload. Abstract saved in `archive/papers/shah22_ijis_abstract.txt` |
-| 1 | Shah, Ganesan, Jajodia, Samarati, Cam, "Adaptive Alert Management for Balancing Optimal Performance among Distributed CSOCs Using Reinforcement Learning," IEEE TPDS, 2020 | IEEE Xplore | WP1.1 (novelty risk #2); WP1.2 (their simulation setup) |
-| 2 | Shah, Ganesan, Jajodia, Cam, "A Two-Step Approach to Optimal Selection of Alerts for Investigation in a CSOC," IEEE TIFS 14(7), 2019 | IEEE Xplore | WP1.1, WP1.2. **✅ Downloaded 2026-12-02** |
+| 1 | Shah, Ganesan, Jajodia, Samarati, Cam, "Adaptive Alert Management for Balancing Optimal Performance among Distributed CSOCs Using Reinforcement Learning," IEEE TPDS, 2020 | IEEE Xplore | WP1.1 (novelty risk #2); WP1.2 (their simulation setup). **✅ Downloaded 2026-12-05 (published version)** |
+| 2 | Shah, Ganesan, Jajodia, Cam, "A Two-Step Approach to Optimal Selection of Alerts for Investigation in a CSOC," IEEE TIFS 14(7), 2019 | IEEE Xplore | WP1.1, WP1.2. **✅ Downloaded 2026-12-02 (accepted manuscript); published version 2026-12-05** |
 | 3 | Ghadermazi, Shah, Jajodia, "Machine Learning and Optimization Framework for Efficient Alert Management in a Cybersecurity Operations Center," ACM DTRAP 5(2), 2024 | ACM DL | WP1.1. **✅ Downloaded 2026-12-02** |
 | 4 | Lázaro et al., "AI-Driven Alert Triage in Security Operations Centers…," AIAI 2026, Springer, DOI 10.1007/978-3-032-30805-4_11 | SpringerLink | WP1.1 (closest real-data work) |
 | 5 | Other CSOC papers by the same group (Ganesan, Jajodia, Shah, Cam): **search** IEEE Xplore / ACM DL for their analyst-scheduling and CSOC-simulation work, 2016–2020 | IEEE Xplore / ACM DL | WP1.2. **✅ 3 downloaded** (ACM TIST 2016, 2017, 2018: analyst scheduling and CSOC operational effectiveness). **✅ 4th saved (HTML):** "An Outsourcing Model for Alert Analysis in a Cybersecurity Operations Center," ACM TWEB 14(1), Art. 2, 2020, DOI 10.1145/3372498 |
