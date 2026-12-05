@@ -195,7 +195,7 @@
 
 **Q2. What does the decision take as input? Is capacity or load seen? [FULL]**
 - **Capacity is an input, as a hard constraint.** Available investigation time per interval is *H = Σₐ B·(Eₐ/100)* (Eq. 3), and the selected alerts' expected review time must fit in it (Eq. 4). *A* is defined as *"Total number of available analysts in the investigation time interval"* (p5), so H can change from hour to hour.
-- **The backlog is the input.** The model chooses from all alerts currently waiting, and each alert's waiting time (*persistence*) raises its risk score (weight 0.1, Table II) and triggers a hard rule: *"an alert waiting in the queue for investigation does not exceed a pre-determined threshold of waiting time"* (p5). Threshold in the base case: 4 hours (Table I).
+- **The backlog is the input.** The model chooses from all alerts currently waiting, and each alert's waiting time (*persistence*) enters its risk score (weight 0.1, Table II; but see the second pass below: the paper contradicts itself on the direction) and triggers a hard rule: *"an alert waiting in the queue for investigation does not exceed a pre-determined threshold of waiting time"* (p5). Threshold in the base case: 4 hours (Table I).
 - **Review times are known in advance**, as per-severity averages: high 30 s, medium 8 s, low 3 s (Table I), *"based on the observed historical statistics in the CSOC"* (p7).
 - **Nothing is learned.** It is a solved optimisation (Gurobi), not a trained policy. The risk-score weights were *"elicited from the subject matter experts (SMEs) through Dr. Cam who is one of the co-authors of this paper"* (p7). The paper notes that machine learning *could* be used to estimate the weights (p4), but does not do it.
 
@@ -230,14 +230,44 @@ This is the closest paper so far, and it changes what we can claim.
 2. **"Capacity-aware" is not ours either, in the plain sense.** Shah's hourly selection depends directly on available analyst time and on the waiting queue. If we say "the first triage approach that accounts for analyst capacity and backlog", a reviewer can point to this paper.
 3. **What still separates ARSS (all [FULL] against this paper):**
    - **Learned versus solved.** Shah solves a fresh optimisation every hour, given exact review times and SME weights. ARSS learns a policy; it does not need a per-alert time model or hand-set weights at decision time.
-   - **Whether a human sees the alert at all.** In Shah, every alert is eventually investigated; the model only decides *when*. ARSS's design decides, per alert, whether it reaches a human.
+   - **Whether a human sees the alert at all.** In Shah, every suspicious alert is eventually investigated; the model only decides *when*. ARSS's design decides, per alert, whether it reaches a human.
    - **Per-alert, as alerts arrive, versus an hourly batch.** Shah decides once an hour over the whole queue.
 4. **This makes the WP1.5 question a novelty question.** If ARSS's "defer" for medium alerts means "a human reviews it later", it is close to Shah's "not this hour", and our difference shrinks to "learned versus solved". If "defer" can end in an automatic close, the difference in point 3b holds. We should decide this with the novelty claim in view.
 5. **Useful for WP1.2 (simulator), with sources:**
    - A per-severity review-time table, 30 / 8 / 3 seconds, which is very different from Jalalvand et al.'s 4.5 to 1 minutes (§3). The two papers disagree by an order of magnitude, so our choice needs its own justification.
    - The surge scenario (+15% for 4 hours) is a ready-made, citable stress test, and PQ and FIFO are the baselines this paper uses.
    - The 80% effort figure traces to West-Brown et al. (2003) through this paper, and Jalalvand et al. take it from this paper.
-6. **Read next because of this:** Shah, Ganesan, Jajodia, Cam, "Dynamic Optimization of the Level of Operational Effectiveness of a CSOC Under Adverse Conditions", *ACM TIST* 9(5), 2018 (in hand, `archive/papers/3173457.pdf`). It is the same group's follow-up on surges, and its title suggests it may add learning to this setting. If it does, it is a direct competitor for "learned and capacity-aware".
+6. **Read next because of this:** Shah, Ganesan, Jajodia, Cam, "Dynamic Optimization of the Level of Operational Effectiveness of a CSOC Under Adverse Conditions", *ACM TIST* 9(5), 2018 (in hand, `archive/papers/3173457.pdf`). It is the same group's follow-up on surges, and its title suggests it may add learning to this setting. If it does, it is a direct competitor for "learned and capacity-aware". **Done: see §6.**
+
+### Second pass (2026-12-05): figures, constraints and reporting
+Method: all twelve figures rendered and inspected as images (a helper agent produced readings; every figure claim below was re-checked by eye on the rendered images, and every quote was matched against the PDF text). Values read off charts are approximate.
+
+**Scope correction.** "Every alert is investigated" means every *suspicious* alert. Upstream triage drops innocuous alerts before the model (Fig. 2), and the paper says *"Henceforth, the term alerts refers to suspicious alerts."* (p2) Within the plotted 12-hour surge shift, many suspicious alerts are still unanalysed at the end (Fig. 6a / 11a: about 1,700 for the method, about 16,000 for PQ, about 4,100 for FIFO; read from figure).
+
+**What the figures show.**
+- **All of Figs. 5–12 are one 12-hour surge shift, one run, no error bars.** The comparisons used one random seed: *"The experiments were performed with the same seed for the random number generator to produce comparable results using both the methods."* (p9) No confidence interval, standard deviation or replication count appears anywhere in the paper (text searched).
+- **No figure plots waiting time (persistence).** The 3 h / 9 h / 5 h maximum waiting times (p9, p11) are stated in prose only. The abstract and conclusion claim a lower *average* persistence (*"The average persistence time of an alert in the CSOC system is also shown to significantly reduce"*, p1), but no average persistence is reported anywhere.
+- **Fig. 9 (residual risk) clips the baselines.** The y-axis stops at 2,000; PQ leaves the chart after hour 4 and FIFO after hour 3. The method's curve levels at about 800 from hour 8, as the text says, but the text's "did not improve for the rest of the work-shift" for PQ and FIFO cannot be seen in the figure.
+- **Fig. 8: the method investigates fewer high-severity alerts than priority queueing in most hours** (about 350–500 an hour against about 600–850; read from figure) and far more low-severity alerts (about 4,000–5,400 against about 750–4,050). With review times of 30 s (high) vs. 3 s (low), maximising total risk score within a time budget favours many cheap alerts over a few expensive ones.
+- **Two text claims the figures do not support:** *"the PQ method had lower number of alerts analyzed than the new methodology"* (p9), but Fig. 7(b) shows PQ analysing more at hours 7, 9 and 11; and *"For most of the shift, the FIFO method had higher number of alerts waiting at the CSOC"* (p11), but Fig. 12(a) shows FIFO with fewer alerts waiting in hours 1–6 and more only in hours 9–12.
+- **Mission-critical alerts (Figs. 6b, 11b):** the method analyses 100% every hour; PQ about 75–98%; FIFO swings between about 18% and 95% (read from figure).
+
+**Constraints and assumptions (beyond the first pass).**
+- Decision interval: *"if the decision is made every hour, B takes a value of 3600."* (p5) Capacity per hour, our arithmetic: H = 15 × 3,600 × 0.8 = 43,200 analyst-seconds. A and Ea are fixed in all experiments, so "H can change hourly" is allowed by the model but never exercised.
+- The 80% is described as a ceiling: *"Analysts spend no more than 80%"* (p3), used as the actual value (p7).
+- Review times are averages by choice: *"However, this could also be drawn from a distribution based on the alert severity type."* (p7)
+- **Arrival rate is per cluster:** *"Each cluster generates 15,000 alerts in a day (Poisson arrival rate of 625 alerts per hour)."* (p7) With 10 clusters that is 6,250 alerts an hour in total (our arithmetic).
+- **The paper's own stability assumption narrowly fails on Table I's numbers.** The paper assumes *"the average service rate of alert analysis is higher than the average arrival rate"* (p8). Our arithmetic from Table I: mean review time = 0.10 × 30 + 0.25 × 8 + 0.65 × 3 = 6.95 s; demand = 6,250 × 6.95 ≈ 43,440 s an hour, slightly above the 43,200 s available. The base case still reports a maximum backlog of 76 (Table III), so the simulation may differ from a literal reading; not explained.
+- The persistence limit can differ by severity in the model (*"different thresholds for persistence based on the severity types of the alerts"*, p6), but the experiments use one value, 4 h. Since the method's reported maximum waiting is 3 h, the hard limit probably never bound in the reported runs (our inference).
+- Solver: Gurobi; worst case 15 minutes on a 192 GB machine (p6). No time limit or optimality gap is stated.
+- Only one surge pattern is shown. Other surge sizes and the myopic-ranking comparison are described in words with no numbers (p11–12).
+
+**An internal inconsistency in the paper.** Waiting time is said to *raise* the score: *"the individual risk-scores of the remaining alerts in the workload queue are dynamic, which will keep on increasing as the waiting time in the queue for investigation increases"* (p2), and *"the composite risk-scores of high and medium priority alerts increasing for every hour that they waited in the queue"* (p9). But the value definition says persistence *"takes a value of 1 for the minimum persistence (desired) and 0 for the maximum persistence (undesired)"* (p4), which, plugged into the additive score of Eq. 1, would *lower* a waiting alert's score. The paper does not resolve this. Anyone reimplementing this method as a baseline must choose a direction and say so.
+
+**What the second pass changes for ARSS.**
+- The novelty points above stand.
+- **New, useful for the severity floor (WP1.3/WP1.5):** an optimiser that maximises total risk within a time budget investigated *fewer* high-severity alerts than simple severity ordering (Fig. 8). This is a concrete, citable example of why ARSS keeps a fixed floor for high-severity alerts outside any optimised or learned decision.
+- **For our evaluation (WP1.6):** this paper's evidence is one seed, one shift and one surge pattern, with maximum (not average) waiting times. Our results must report several seeds with intervals, and average as well as maximum waiting time, or a reviewer can make the same criticism of us.
 
 ---
 
