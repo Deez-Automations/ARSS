@@ -1695,5 +1695,9 @@ Seventeen slides in the format of the revised title-defence deck. It is written 
 ### What's Next
 - [ ] WP1.1: Tong et al. (2020) re-check (arXiv PDF in hand), figures included
 - [ ] WP1.8: Shah IJIS 2022, Shah TPDS 2020 and Lázaro 2026 through the library
-- [ ] Optional: get Shah et al. (2018)'s electronic appendix from the ACM DL (learning settings, Eqs. 5–6, Algorithms 1–2)
+- [x] Shah et al. (2018)'s online appendix: the team downloaded it (ACM blocked the automated browser); read in full 2026-12-05, saved as `archive/papers/3173457_appendix.pdf`.
+  - Learning settings: discount 0.95, about 350,000 iterations, a lookup table over 2 million discretised states (not a neural network).
+  - Queue: M/D/1 with all analysts pooled, plus the two rate equations; both main-paper rates check out.
+  - Still unresolved: Fig. 4's event sizes; no confidence intervals reported anywhere; a 4,175 vs. 4,350 backlog-limit mismatch between the appendix and the paper.
+  - New WP1.4 lead: the US DoD incident/event categories (CIO 2008) reproduced in the appendix, a citable severity scheme.
 
