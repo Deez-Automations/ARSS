@@ -286,7 +286,7 @@ Method: all twelve figures rendered and inspected as images (a helper agent prod
 **Q2. What does the decision take as input? Is capacity or load seen? [FULL]**
 - **The assignment sees capacity, as a constraint, once per shift.** Available time per analyst type is the number of analysts times the shift length (*"if there are two analysts of type I ("Senior") and the shifts are scheduled for 8 h, then the total time available for analyst type I is 2 × 8 × 60 = 960 min"*, p8), and no type may be given more than that (Eq. 6). The authors describe it as optimising *"at the start of a work shift based on the number and types of analysts reported to work and the number and types of alerts waiting in the investigation queue"* (p3).
 - **The discard rule does not see load.** It depends only on the alert's host and its recent investigation or patching history.
-- **Nothing in the decision is learned.** The machine learning is the clustering step; the assignment is a solved optimisation (Gurobi or CPLEX, p9).
+- **Nothing in the decision is learned.** The machine learning is the clustering step; the assignment is a mixed-integer program that *"can be solved using specialized solvers like Gurobi [20] or CPLEX [10]"* (p9). Which solver was actually run, and with what settings, is not stated.
 
 **Q3. Does the backlog persist? [FULL] Yes, in the one-week experiment.**
 - In Table 12, each day's "Total number of alerts for investigation" is that day's new alerts plus the previous day's backlog. For example, for their method, day 2 is 2,365 new + 487 left over = 2,852 (all three numbers read by page position).
@@ -316,10 +316,35 @@ Method: all twelve figures rendered and inspected as images (a helper agent prod
    - **Why this is the biggest risk so far:** reinforcement learning, deciding to drop alerts, because the team is overloaded, judged by queue waiting time. That is close to ARSS's core idea.
    - **What the abstract does not tell us** (the full text must answer these): Does the RL decide per alert, or only how many to discard and when (*"determine the optimal time at which the alerts must be discarded in a shift"* suggests the latter)? Which alerts are dropped: by risk score, by rule? What is in the RL state: queue length, arrival rate, waiting time? Is any severity floor kept? How are missed attacks among the discarded alerts measured?
 5. **Useful for WP1.2 and WP1.4:**
-   - A measured primary-inspection time of about 3 minutes per alert, from the CSOC's own analysts (p15). This sits with Jalalvand et al.'s 1 to 4.5 minutes (§3), not with Shah et al. (2019)'s 3 to 30 seconds (§4).
+   - A primary-inspection time of about 3 minutes per alert, reported from *"our experiments conducted on the SRT personnel"* and then adopted as a baseline because *"Other studies in the literature [3, 9] use a similar estimate of a few minutes for alert investigation, which we use as a baseline value"* (p15). So it is part observation, part convention; no sample size is given. It sits with Jalalvand et al.'s 1 to 4.5 minutes (§3), not with Shah et al. (2019)'s 3 to 30 seconds (§4).
    - The paper's own description of the work: primary inspection takes *"a few minutes"* per alert; secondary inspection *"may take several hours to days"* (p2).
    - An evaluation pattern we could copy: real alerts, simulated investigation times, backlog carried from day to day.
    - A 2,400-minute shift against 2,793 minutes of work is a concrete, citable "under-staffed shift" scenario.
+
+### Second pass (2026-12-05): figures, constraints and internal consistency
+Method: all seven figures rendered and inspected; Tables 4, 11 and 12 re-read by position; a helper agent produced readings, and every claim below was re-checked (quotes against the PDF text, table cells by x/y position, arithmetic redone, Fig. 5 checked by eye).
+
+**Corrections to this card.**
+- **The "30–40% of benign alerts" are shares of all e-mails received, not of alerts.** Table 11's "Redundant (%)" divides by "Total E-mails", which include threat-intelligence and advisory e-mails (e.g. day 1: 1,563 / 4,481 = 34.9%). Whether the discarded items were really benign is never checked.
+- **The one-shift 931 alerts are also after the discard step:** preprocessing removes *"alerts, including duplicates, completed investigations, and ones with mitigated machine vulnerabilities"* (p11); 1,561 e-mails became 931 alerts (p10).
+- **The feedback window is described twice, differently:** applied *"in the work shifts immediately following the one that has just concluded"* (p6), and *"an upper bound of two days for this feedback, a parameter that could be customized"* (p11).
+- **The headline number.** The abstract claims *"a 60.16% reduction in the alert backlog for an 8-h work shift"* (p1). The only backlog comparison is the one-week Table 12, where 1 − 1,871 / 4,757 = 60.67% (our arithmetic). Cite the body's one-week "60%" (p21), not the abstract's.
+- **The best-of-100 baseline applies to the one-shift comparison only:** *"We report the best results obtained from these runs in Table 10 for the QVFH method."* (p17) How QVFH was run for the one-week Table 12 is not stated. Their own method is a single run; no variance, interval or test is reported anywhere.
+
+**Errors inside the paper (verified).**
+- **Table 4 and Fig. 5(c) disagree on network zones.** Table 4 (read by position) marks Zone-2 for clusters 0, 2, 3, 4, 6, 7 and Zone-3 for cluster 5; Fig. 5(c) shows Zone-3 as the majority for clusters 0, 2, 3, 4, 6, 7 and Zone-2 for cluster 5. One of the two has the zones swapped. Fig. 5(b) also shows cluster 5 as mostly Windows, but Table 4 gives it no operating-system skill.
+- **Table 12, day 3:** the method's backlog is printed as 997, but 2,970 − 1,979 = 991 (every other day and every QVFH day subtracts correctly; day 4's total uses 997).
+- **Daily capacity does not match "10 analysts".** In Table 12, alerts investigated × average minutes ≈ 7,200 analyst-minutes every day for both methods (e.g. 1,633 × 4.41 ≈ 7,202; 1,997 × 3.6 ≈ 7,189; our arithmetic). Ten analysts on one 8-hour shift give 4,800; 7,200 is three shifts of the 5-analyst, 2,400-minute team. The text says *"totaling 10 analysts, who worked in shifts throughout the week"* (p18).
+
+**What drives the result (our arithmetic, from the printed tables).** Both methods spend the same analyst time each day (≈7,200 minutes), so the whole difference in alerts cleared comes from shorter average investigation times (3.57 vs. 4.49 min over the week), and those times come from the assumed matching-score table (Table 9). The 60% backlog reduction is therefore a consequence of the Table 9 assumption applied to real alert volumes, not a measured outcome. The discard filter plays no part: Table 11's "Actual Alerts" equal Table 12's "new alerts assigned" for both methods on every day.
+
+**Constraints and assumptions (beyond the first pass).**
+- Analyst skills are binary per analyst *type*, not per person; nobody has the Botnet skill (Table 5, by position).
+- The time lower bound P: tested from 0.50 to 0.90 in steps of 0.05, *"we identified P = 0.85 as the best value"*, and *"when P ≥0.90, the optimization model becomes infeasible"* (p16). The largest feasible value is 2,400 / 2,793 ≈ 0.859, so P = 0.85 simply means each cluster gets at least 85% of its expected time; about 14% of expected work is left unassigned by design (our arithmetic).
+- The optimiser has no risk or severity input; it matches skills only.
+- Fig. 7's trend line for QVFH looks exponential, but the daily backlog in Table 12 grows roughly linearly for both methods; the method's backlog still rises every day, at about 40% of QVFH's rate.
+
+**What the second pass changes for ARSS.** The novelty conclusions stand (fixed-rule discard, no load awareness, no learning in the decision). Two cautions: (1) when citing this paper's 60%, say it is a one-week simulation on real alert volumes with assumed investigation times; (2) the discard rate is a share of all e-mails, and its safety (missed attacks) is untested.
 
 ---
 
@@ -393,7 +418,7 @@ Method: all twelve figures rendered and inspected as images (a helper agent prod
 5. **Useful for WP1.2:**
    - A ready-made **disruption catalogue** (Table 2) with durations and sizes, sourced from discussions with SOC managers. It can be used directly for our workload profiles (SQ2).
    - The design choice of running the baseline just under capacity (λ = 1,919 vs. μ = 1,920 per hour) and treating backlog as queue length above a normal level (1,175).
-   - A third review-time figure: 15 s per alert. With Shah 2019's 3–30 s, Jalalvand's 1–4.5 min and Ghadermazi's measured ~3 min, the published values span more than an order of magnitude.
+   - A third review-time figure: 15 s per alert. With Shah 2019's 3–30 s, Jalalvand's 1–4.5 min and Ghadermazi's reported ~3 min, the published values span more than an order of magnitude.
    - The 80% effort figure appears again, here as *"usually 60% to 80% in reality"* (p7), without a citation.
    - A citable queue model (M/D/1, analysts pooled, fixed service time) with its two rate equations, and a stated shift pattern (80 hours per analyst per 14 days).
 6. **Useful for WP1.4 (severity classes):** the appendix reproduces the US DoD incident and event categories (*"Table 3. Alert Categories (CIO 2008)"*, App. p3). Categories 1 (root-level intrusion), 2 (user-level intrusion), 4 (denial of service) and 7 (malicious logic) are *incidents* and trigger the watch officer and a report; 3, 5, 6, 8 and 9 are *events* (9 = *"Explained Anomaly"*, e.g. a false positive). This is an existing, citable severity scheme we could map our four alert classes onto. The original source (CIO 2008, a DoD manual) has not been read.
