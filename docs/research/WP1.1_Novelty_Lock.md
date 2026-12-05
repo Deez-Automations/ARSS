@@ -1,6 +1,6 @@
 # WP1.1 — Novelty Lock: Full-Text Reads of the Closest Prior Work
 
-**Status:** In progress: 4 of the 8 listed sources done (RADAMS 2022, Jalalvand 2025/2027, Shah TIFS 2019, Ghadermazi 2024), plus two read in full that are not on the list (Tariq 2025; Shah TIST 2018, §6). Shah IJIS 2022 was added on 2026-12-04 (found through Ghadermazi; see §5) and is now the highest-priority unread source.
+**Status:** In progress: 5 of the 8 listed sources done (RADAMS 2022, Jalalvand 2025/2027, Shah TIFS 2019, Ghadermazi 2024, Tong 2020), plus two read in full that are not on the list (Tariq 2025; Shah TIST 2018, §6). Shah IJIS 2022 was added on 2026-12-04 (found through Ghadermazi; see §5) and is now the highest-priority unread source.
 **Last updated:** 2026-12-05.
 
 **Verification method:** every quote below was read from the source PDF itself. For two-column papers, numbers and table cells were read by their page coordinates (`tools/pdf_lines.py`, `tools/pdf_band.py`), not from a column-aligned text dump. Evidence labels: **[FULL]** = verified in the full text; **[ABSTRACT]** = abstract only; **[UNVERIFIED]** = not yet checked.
@@ -16,7 +16,7 @@
 | **Shah et al. IJIS 2022 (added 2026-12-04)** | **[ABSTRACT] only; not open access (Springer). Highest priority: needs library access** | `archive/papers/shah22_ijis_abstract.txt` (publisher abstract, with source) |
 | Lázaro et al. 2026 (AIAI) | Not started; access requested (SpringerLink) | — |
 | Jalalvand et al. 2025 (published 2027, Information Sciences) | Done [FULL] | arXiv:2506.18462v1 PDF (`archive/papers/oa_jalalvand.pdf`) |
-| Tong et al. 2020 | Re-check pending | arXiv:1906.08805 PDF in hand (`archive/papers/oa_tong.pdf`) |
+| Tong et al. 2020 | Done [FULL] (arXiv version; re-check 2026-12-05, §7) | arXiv:1906.08805 PDF (`archive/papers/oa_tong.pdf`) |
 
 **Also in hand for WP1.2 (same research group; titles and venues verified from each PDF's own ACM reference block):**
 - Ganesan, Jajodia, Shah, Cam, "Dynamic Scheduling of Cybersecurity Analysts for Minimizing Risk Using Reinforcement Learning," *ACM TIST* 8(1), Art. 4, July 2016. `archive/papers/2882969.pdf`
@@ -425,9 +425,51 @@ Method: all seven figures rendered and inspected; Tables 4, 11 and 12 re-read by
 
 ---
 
+## 7. Tong et al. 2020 — "Finding Needles in a Moving Haystack: Prioritizing Alerts with Adversarial Reinforcement Learning" (re-check, 2026-12-05)
+
+**Bibliographic facts:** Liang Tong, Aron Laszka, Chao Yan, Ning Zhang, Yevgeniy Vorobeychik. *Proc. AAAI* 34(01), 946–953 (2020), DOI 10.1609/aaai.v34i01.5442. **Version read:** the authors' arXiv version, arXiv:1906.08805v1 (16 pages including an appendix), `archive/papers/oa_tong.pdf`; the published AAAI text has not been compared. Two-column paper: quotes were matched against the PDF text, the state-transition equation was checked on the rendered page, and all twelve figures were inspected as images (a helper agent produced readings; the decisive ones were re-checked by eye). Values read off charts are approximate.
+
+### The five WP1.1 questions
+
+**Q1. What is the decision, and is it executed or advisory? [FULL]**
+- **Per period, over alert types, not per alert.** The defender's policy *"maps the portion of ADE state … observed by the defender to the number of alerts of each type to investigate."* (p5) The network outputs *"fractions of the total defense budget allocated to each alert type"* (p7); within a type, alerts are picked *"uniformly at random"* (p5).
+- **Executed in simulation, with no analyst model:** *"the defense oracle chooses which alerts to investigate, and this policy is then implemented by the alert analyzer"* (p4), and detection is assumed perfect: *"if any of the alerts raised by an attack is chosen to be inspected, then the attack is detected; otherwise, the attack is not detected."* (p5) There is no close / defer / escalate outcome.
+
+**Q2. What is in the policy's state? Is capacity observed? [FULL] Capacity is not observed.**
+- *"the defender only observes N(k), the numbers of remaining uninvestigated alerts, grouped by alert type"* (p4). Attacks and the alerts they raised are *"only observed by the attacker"* (p3).
+- The budget is a constraint: *"This choice is constrained by the defender's budget, which in practice can translate to time the defender has to investigate alerts."* (p4), with a single constant B (Eq. 2). It differs between experiments (500 / 1,000 / 1,500 in the IDS case; 10 / 20 / 30 in the fraud case) but not within a run.
+
+**Q3. Does a backlog persist? [FULL] Not in the formal model; the prose is looser.**
+- The transition rule, checked on the rendered page: *"Then the total number of alerts in the next time period k + 1 is"* N_t^(k+1) = f_t^(k) + S_{a,t}^(k+1) (p5), i.e. newly generated false alerts plus newly triggered attack alerts. **There is no term for alerts left uninvestigated in period k.**
+- The introduction is looser: the defender must consider *"which alerts from past time periods have not yet been investigated, but could be investigated in the future"* (p2). The paper never says "reset" or "persist". **Wording to use:** "in Tong et al.'s formal model each period's alert counts are newly generated; uninvestigated alerts do not enter the next state". Do not write "Tong resets the queue".
+
+**Q4. How is it evaluated? [FULL]**
+- **Model-based simulation**, with per-period alert counts drawn from distributions fitted to two datasets (CICIDS2017 scanned with Suricata; a Kaggle credit-card fraud set), not replayed alert by alert.
+- Learning: DDPG-based, an *"actor-critic algorithm that operates in continuous action spaces"* (p8); *"The discount factor τ was set to be 0.95, and we set the size of the memory buffer to 40,000. The learning process contained 500 episodes, each with 400 learning steps."* (p8) Runs: *"Each experiment was repeatedly executed 20 times with 20 different random seeds."* (p8) The error bars are not defined.
+- Attacker: *"We consider a strong attacker who is capable of observing the current state of the ADE."* (p3) Training uses double-oracle iterations, which *"may not converge"* in general (p6).
+- **Results, as claimed, and what the figures show:**
+  - IDS: *"the proposed approach is 50% better than the Uniform policy"* (p10). Fig. 4 is consistent (about 45–57% lower loss than Uniform across budgets; read from figure). GAIN and RIO *"do not scale computationally to the size of our IDS case study"* (p10).
+  - Fraud: the text says the method *"outperforms other baselines in all settings, typically by at least 25%"* (p12). **Fig. 8 does not support "at least 25%" against the best baseline**: e.g. at defence budget 10 the loss is about 258 vs. about 268 for Uniform (≈4%); elsewhere about 13–18% (read from figure). It exceeds 25% only against the weakest baseline in some settings.
+  - Budget misestimation, IDS: *"there is only a 5% performance degradation compared to when the defender has full knowledge of the adversary"* (p11); Fig. 6 shows up to about 6%. Fraud: the text says the impact is under 10% and that underestimating *"hurts performance less than 3%"* (p12), but Fig. 10 shows overestimation costing about 14% (234 vs. 205) and 12% (114 vs. 102), and underestimation up to about 5% (286 vs. 272).
+  - Against a greedy attacker, *"RIO does outperform ARL by 8% when the defender's budget is small, and by 13% when the defender's budget is large"* (p13).
+  - Double-oracle convergence: *"converged in fewer than 15 iterations"* (p6) in the main text, but *"fewer than 15 iterations in most cases"* in the appendix (p15).
+
+**Q5. Stated limitations and future work [FULL]**
+- No limitations section. *"We leave studying the sensitivity to other parameters to future work."* (p14); *"The most difficult parameter to estimate is the attacker's budget"* (p14).
+- The defender is assumed to know the attacker's budget and attack costs: *"we assume that the defender knows the attack budget"* (p4); some experiments relax this.
+
+### What Tong et al. (2020) mean for ARSS's novelty claim
+1. **Do not claim as new:** RL alert prioritisation under an investigation budget; adversarial training against a strategic attacker (double oracle); a learned policy conditioned on observed alert counts.
+2. **Capacity as an observed state feature: the gap holds against this paper.** The policy sees only per-type alert counts; the budget is a constant constraint.
+3. **Persistent backlog: holds against this paper, with the careful wording in Q3.** (Note that Shah et al. 2018 and 2019 do carry a backlog, §§4 and 6, so "persistent backlog" is no longer an ARSS differentiator on its own.)
+4. **Granularity:** Tong allocates a budget over alert *types* each period, with alerts within a type picked at random and no analyst. ARSS decides per alert whether it reaches a person.
+5. **Panel safety:** several of the paper's own headline numbers are stronger than its figures (Figs. 8 and 10; the convergence claim). If we cite Tong's results, cite the figures' values or the IDS-case "50% better than Uniform", not "≥25%" or "<3%".
+
+---
+
 ## Open questions
 - Does Shah TPDS 2020 put load or capacity into the **policy's input**, or only into constraints or the environment? This is the same distinction that resolved RADAMS and Jalalvand (both: constraint or environment only).
-- Tong 2020 re-check: confirm the budget is unobserved and the queue resets, using the same position-verified method.
+- ~~Tong 2020 re-check~~ **Done 2026-12-05 (§7):** budget unobserved (confirmed); in the formal model leftover alerts do not enter the next period (say it that way, not "resets"); several headline numbers are stronger than the figures.
 - **Shah IJIS 2022 is now the deciding source.** Get the full text (Springer; library access) before finalising the gap sentence. Shah TIST 2018 (in hand) is the same group's earlier RL work on the same LOE metric, so reading it first will show their likely RL state and actions.
 - **WP1.5 decides part of the novelty claim:** can a deferred medium alert end in an automatic close? If deferral always means "a human reviews it later", ARSS is close to Shah et al. (2019) and the difference is only learned versus solved (§4, point 4).
 - ~~Shah TIST 2018: does it add learning to the capacity-constrained selection?~~ **Answered 2026-12-05 (§6):** yes, RL with the backlog and reserve capacity in its state, but its action is how much extra staff to add each hour (advisory), not a decision about alerts.
