@@ -57,12 +57,12 @@
 ### The five WP1.1 questions
 
 **Q1. What is the decision, and is it executed or advisory? [FULL]**
-- The action set is *"A := {a_m}, m ∈ {0,1,…,M}, that de-emphasize consecutive alerts"*. Under a_m, RADAMS *"will make the next m alerts less noticeable"*, *"e.g., without sounds or in a light color"*.
+- The action set is *"A := {a_m}_{m∈{0,1,···,M}}, that de-emphasize consecutive alerts"* (maths notation retyped). Under a_m, RADAMS *"will make the next m alerts less noticeable"*, *"e.g., without sounds or in a light color"*.
 - The learned action is applied automatically, but it changes only **how noticeable alerts are**. The disposition stays with the human: the operator *"either dismisses the alert (denoted by w_FE) or escalates the alert to tier-2 SOC analysts"*.
 - The decision is made per inspection stage. Case study: M = 3 (actions a0–a3), and the optimal strategy *"is to take a3 for all category labels."*
 
 **Q2. What is in the policy's state? Is capacity or load observed? [FULL]**
-- The policy is *"the stationary strategy σ: S → A that is adaptive to the category label of the h-th alert"*.
+- The policy is *"the stationary strategy σ ∈ Σ : S ↦ A that is adaptive to the category label of the h-th alert"* (maths notation retyped from the PDF).
 - Q-learning update, Eq. (4): *"where s_Ih and s_Ih+1 are the observed category labels of the alerts"*.
 - The workload terms belong to the **simulated operator model**, not to the policy's input:
   - the arrival count n^t (*"the number of alerts that arrives during the current inspection"*);
@@ -149,13 +149,13 @@
 - **Conclusion:** like RADAMS, the policy does not observe capacity or load. Capacity is a fixed hourly budget that limits how many alerts the agent gets to process.
 
 **Q3. Does the backlog persist? [FULL, by absence]**
-- Alerts the agent does not reach before the budget runs out are counted as unprocessed, *U = |A_rec| − |A_proc|* (§5.3), and keep the predictive AI's priority (Tables 3–4, row "Unprocessed alerts (time budget = 0)").
+- Alerts the agent does not reach before the budget runs out appear to be counted as unprocessed, *U = |A_rec| − |A_proc|* (§5.3); for L2DHF and L2D they keep the predictive AI's priority (Tables 4–5, row "Unprocessed alerts (time budget = 0)"), while for DRLHF *"the unprocessed alerts have no assigned priority"* (Table 3). The paper never spells out the procedure by which the budget runs out (see second pass).
 - The paper describes no queue carried from one hourly step to the next. The words "queue", "backlog", "carry" and "next time step" do not occur in it.
 - The unprocessed volume can be large: on CICIDS2017, *"unprocessed alerts remain consistently high, averaging around 363"* per step (§6.3).
 
 **Q4. How is it evaluated? [FULL]**
 - **Simulation** over two benchmark datasets, UNSW-NB15 and CICIDS2017 (*"Each dataset contains more than 2 million alerts"*), with priorities from the five CVSS severity levels (§5.1).
-- **Time and arrivals:** *"The models were run continuously to simulate alert processing over a 12-week period, representing 24/7 SOC operations across 2016 hourly time steps. At each hourly time step, the number of incoming raw alerts was modelled using a Poisson distribution, as outlined in (Shah et al., 2019; Hore et al., 2023b; Huang & Zhu, 2022). The distribution had an average arrival rate of 400 alerts per hour, reflecting typical real-world SOC conditions, where approximately 10,000 alerts are received daily (Ede et al., 2022; FireEye, 2015)."* (§5.4)
+- **Time and arrivals:** *"The models were run continuously to simulate alert processing over a 12-week period, representing 24/7 SOC operations across 2016 hourly time steps. … At each hourly time step, the number of incoming raw alerts was modelled using a Poisson distribution, as outlined in (Shah et al., 2019; Hore et al., 2023b; Huang & Zhu, 2022). The distribution had an average arrival rate of 400 alerts per hour, reflecting typical real-world SOC conditions, where approximately 10,000 alerts are received daily (Ede et al., 2022; FireEye, 2015)."* (§5.4)
 - **Analyst:** simulated, *"ground truth data was used to simulate the analyst’s feedback"* (§4.3.2).
 - **Reward:** Eq. (1), with *q = 5, z = 1, f = 2, g = 4, h = 6, w = 8* (§4.3). No empirical source is given: *"These parameters are configurable and can be adapted to suit different problem contexts."*
 - **Headline results (abstract):** *"13-16% higher AP accuracy for critical alerts on UNSW-NB15 and 60-67% on CICIDS2017"*; misprioritisations reduced *"by 98% for high-category alerts on CICIDS2017"*; deferrals reduced *"by 37% on UNSW-NB15"*.
@@ -175,6 +175,33 @@
 7. **Corrections made because of this read:** Facts and Figures §4.3 now carries the full review-time table, the source of the 80% budget, and the source of the 400 alerts/hour.
 
 ---
+
+### Second pass (2026-12-05): figures, constraints and the headline numbers
+Method: all figures rendered and inspected (a helper agent produced readings; Fig. 7 re-checked by eye); Tables 4 and 5 re-read by position; every quote matched against the PDF text; arithmetic redone.
+
+**The headline accuracy gains are relative, and on CICIDS2017 they cover only the alerts L2DHF processed.**
+- Table 5 (CICIDS2017, by position): L2DHF processes 77,424 alerts, **10%** of all alerts, including **348 of 553 critical alerts (63%)** at accuracy 1.0; the other **205 critical alerts are unprocessed and keep the predictive AI's 0.624**. The abstract's "60-67% on CICIDS2017" is 1.0 / 0.624 and 1.0 / 0.6 (relative gains on the processed subset). Over **all** critical alerts, L2DHF's accuracy would be (348 × 1.0 + 205 × 0.624) / 553 ≈ 0.861, about 38% above 0.624 (our arithmetic).
+- Table 4 (UNSW-NB15): L2DHF processes 98.2% of alerts; critical accuracy 0.977 vs. 0.864 (L2D) and 0.841 (predictive AI), i.e. the "13-16%" are relative gains (our arithmetic: 0.977 / 0.864 = 1.13; 0.977 / 0.841 = 1.16). Here the subset effect is small.
+- Misprioritisation reductions (98% / 100% / 52%) are compared at a matched processed share: *"For a fair comparison, we ensure that the processed alert percentage of L2DHF matches that of the other models."* (p22) How the matching was done is not described.
+
+**The "37%" deferral reduction is within one run, not against baselines.** The body: *"L2DHF decreases deferred alerts from an average of 16 in the first 500 time steps to 10 in the last 500, marking a 37% reduction over time"* (p25). The introduction says *"compared to baseline approaches"* (p4). Fig. 7 (inspected) shows L2DHF's deferrals at about 15–20 per step for the first ~1,000 steps, drifting to about 10, and then **collapsing to about 0–4 from around step 1,930**, which the paper does not explain and which pulls down the "last 500" average. L2D defers about 1 alert per step throughout (read from figure).
+
+**Statistics.** One continuous run per dataset (*"The models were run continuously to simulate alert processing over a 12-week period"*, p16); the words "seed" and "episode" do not occur; no standard deviations or confidence intervals. Significance: *"we performed the Mann-Whitney U-test"* and all p-values but one are under 0.05 (p22), but the samples compared are not stated (per-step values from one run are autocorrelated).
+
+**Constraints and hyperparameters (beyond the first pass).**
+- Alerts are decided one by one (*"checks each alert in the received batch individually"*, p10), and **processed in severity order**: *"To increase the processing of more severe alerts, L2DHF sorts alerts by their predictive AI's priority before the DRLHF phase."* (p14) Alerts already matched in the validated-alert store skip the agent (*"Matched alerts are then excluded from those passed to the DRL agent."*, p8).
+- The budget limits the analyst, not the agent: *"While the DRL agent can evaluate all incoming alerts, the analyst may not have sufficient time to review every deferred alert in a given iteration."* (p13) Algorithm 1 contains no budget variable; whether review time uses the AI's or the true priority, and what happens when a deferral does not fit, is not stated.
+- Learning: D3QN; *"we set the discount factor to γ = 0.70 and the greedy parameter to ε0 = 0.75"*, with ε = ε0 / (1 + time step × dε) (p13). Normal alerts in UNSW-NB15 *"are excluded from being forwarded to the DRLHF component"* (p19).
+- State features: if a feature matches several categories or none, *"the state element is assigned a value of 10 to indicate ambiguity"* (p9). PCA: *"The optimal setup used all 12 PCA features for UNSW-NB15 and the top 6 PCA features for CICIDS2017."* (p12) The validated-alert store is never refreshed: *"we did not retrain the predictive AI model or refresh the AVAR over this period"* (p12).
+
+**Errors inside the paper (verified).** Table 5, L2D: unprocessed total printed as 128,855, but its categories sum to 103 + 8,331 + 21,006 + 75,596 = 105,036 (by position; our arithmetic).
+
+**Backlog carry-over: re-confirmed absent.** Synonyms searched (queue, backlog, carry, next time step, accumulate, roll over, pending, leftover, outstanding). The only cross-step language is prose (unprocessed alerts may *"increase the analyst's workload during subsequent investigation steps"*, p24); nothing in the model carries them.
+
+**What the second pass changes for ARSS.**
+- The novelty conclusions stand (no workload in the state; fixed budget; no carried backlog).
+- **Cite the results carefully:** on CICIDS2017, L2DHF's best numbers apply to the 10% of alerts it processed; the rest keep the base model's priority. "37%" is a within-run reduction.
+- **Design note:** L2DHF spends its limited analyst time on the most severe alerts first (sorting by predicted priority). This is a simple, citable rule that any ARSS baseline should also have, so that ARSS's gain is not just "processing severe alerts first".
 
 ## 4. Shah et al. 2019 — "A Two-Step Approach to Optimal Selection of Alerts for Investigation in a CSOC"
 
