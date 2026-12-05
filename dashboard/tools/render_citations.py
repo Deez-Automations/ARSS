@@ -26,6 +26,7 @@ for key, (ref, pdf, page, quotes, note) in CITES.items():
         continue
     doc = pymupdf.open(ROOT / "archive" / pdf)
     pg = doc[page - 1]
+    # Publisher download stamps name the institution whose licence was used; blank them before rendering.
     rects = []
     for q in quotes:
         hits = pg.search_for(q, flags=pymupdf.TEXT_DEHYPHENATE | pymupdf.TEXT_PRESERVE_WHITESPACE) or pg.search_for(q)
@@ -37,6 +38,12 @@ for key, (ref, pdf, page, quotes, note) in CITES.items():
         annot.set_colors(stroke=(1.0, 0.93, 0.0))
         annot.set_opacity(0.55)
         annot.update()
+    # Paint over publisher download stamps (they name the institution whose licence was used). Done after the
+    # quote search and only over the stamp's own block, trimmed at the top so neighbouring text is not covered.
+    for b in pg.get_text("blocks"):
+        if "Authorized licensed use limited to" in b[4]:
+            r = pymupdf.Rect(b[:4]); r.y0 += 0.3 * r.height
+            pg.draw_rect(r, color=None, fill=(1, 1, 1), overlay=True)
     pix = pg.get_pixmap(matrix=pymupdf.Matrix(2, 2), annots=True)
     im = Image.open(io.BytesIO(pix.tobytes("png"))).convert("RGB")
     im = im.quantize(colors=128, method=Image.Quantize.MEDIANCUT)

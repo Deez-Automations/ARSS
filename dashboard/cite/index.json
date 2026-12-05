@@ -89,21 +89,21 @@
   "img": "shah19-capacity.png",
   "w": 1224,
   "h": 1584,
-  "top": 0.7043,
+  "top": 0.8119,
   "page": 2
  },
  "shah19-backlog": {
   "img": "shah19-backlog.png",
   "w": 1224,
   "h": 1584,
-  "top": 0.9029,
+  "top": 0.2821,
   "page": 8
  },
  "shah19-all": {
   "img": "shah19-all.png",
   "w": 1224,
   "h": 1584,
-  "top": 0.6264,
+  "top": 0.7364,
   "page": 2
  },
  "ghadermazi-expertise": {
@@ -119,6 +119,13 @@
   "h": 1440,
   "top": 0.3461,
   "page": 10
+ },
+ "shah20-state": {
+  "img": "shah20-state.png",
+  "w": 1130,
+  "h": 1543,
+  "top": 0.7058,
+  "page": 5
  },
  "ghad-discard": {
   "img": "ghad-discard.png",
