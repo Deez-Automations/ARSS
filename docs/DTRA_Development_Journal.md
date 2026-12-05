@@ -1687,7 +1687,13 @@ Seventeen slides in the format of the revised title-defence deck. It is written 
 - **Inference to check in Shah et al. (2022):** if it reuses this framework, its RL probably decides how many alerts to discard per hour, not which alert by its content. Not verified until the full text is read.
 - **For WP1.2:** a disruption catalogue (alert surges, absent analysts, slower investigations, a link outage) with sizes and durations, usable for our workload profiles; and a fourth published review time, 15 s per alert.
 
+### Second pass on Shah et al. (2018), at the team's request
+- The first pass read the text and tables but described the results from the text, not from the figures, and listed only some constraints. Second pass: all six figures inspected as images (Fig. 5 zoomed to read the band edges), and the full constraint list added to card §6.
+- **What changed:** RL's peaks in Fig. 5 reach the green/yellow edge (about 2 h waiting, about 2,200 alerts queued), not comfortably inside green; the RL panels are drawn on shorter axes than the others. The results are single sample runs; the 95% confidence intervals mentioned in the text are never reported. Fig. 4's plotted event sizes do not obviously match Table 2's percentages. The paper's text calls the waiting-time measure an RL input, but its formal state uses the backlog. Learning settings (α, β, state binning) are only in the electronic appendix, which we do not have.
+- **Lesson for every remaining card:** figures are part of the read. Inspect each figure as an image and list every constraint, not only the text's summary of them.
+
 ### What's Next
-- [ ] WP1.1: Tong et al. (2020) re-check (arXiv PDF in hand)
+- [ ] WP1.1: Tong et al. (2020) re-check (arXiv PDF in hand), figures included
 - [ ] WP1.8: Shah IJIS 2022, Shah TPDS 2020 and Lázaro 2026 through the library
+- [ ] Optional: get Shah et al. (2018)'s electronic appendix from the ACM DL (learning settings, Eqs. 5–6, Algorithms 1–2)
 
