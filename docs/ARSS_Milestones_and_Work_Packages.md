@@ -52,7 +52,7 @@ M9 Paper + final report + defence
 
 | WP | Title | Milestone | Suggested owner | Assigned to | Status | Deliverable |
 |---|---|---|---|---|---|---|
-| 1.1 | Novelty lock: full-text reads of closest prior work | M1 | Daniyal | Daniyal | In progress (4/8: RADAMS, Jalalvand, Shah 2019, Ghadermazi; also Shah 2018; Shah 2022 needs library access) | `docs/research/WP1.1_Novelty_Lock.md` |
+| 1.1 | Novelty lock: full-text reads of closest prior work | M1 | Daniyal | Daniyal | In progress (6/8: RADAMS, Jalalvand, Shah 2019, Ghadermazi, Tong, Shah TPDS 2020; also Shah 2018; Shah 2022 and Lázaro 2026 need library access) | `docs/research/WP1.1_Novelty_Lock.md` |
 | 1.2 | SOC simulation grounding: dig everything on building the simulated SOC | M1 | Daud | | Not started | `docs/research/WP1.2_SOC_Simulation_Grounding.md` |
 | 1.3 | Reward and outcome design | M1 | Daniyal | | Not started | `docs/research/WP1.3_Reward_Design.md` |
 | 1.4 | Alert stream, severity and risk specification | M1 | Haider | | Not started | `docs/research/WP1.4_Alert_Stream_Spec.md` |

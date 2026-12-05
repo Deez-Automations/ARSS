@@ -1707,4 +1707,4 @@ Seventeen slides in the format of the revised title-defence deck. It is written 
 - Published Shah 2019 compared with the manuscript: copy-editing only; dashboard citations now use the published pages.
 - Dashboard citation images now paint over IEEE "Authorized licensed use limited to …" download stamps, which name the licensing institution.
 - Next: TPDS figures/tables pass (stopped mid-run); Shah IJIS 2022 and Lázaro 2026 via the library.
-
+- TPDS 2020 figures/tables pass completed (WP1.1 §8): one sample run shown, no intervals reported; RL ends near the red line at all three sites but spends 0% of time in red; the paper's Fig. 13 caption mislabels Type 2 as Type 1. README related work now lists Shah 2018 and TPDS 2020.

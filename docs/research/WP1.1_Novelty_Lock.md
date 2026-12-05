@@ -1,6 +1,6 @@
 # WP1.1 — Novelty Lock: Full-Text Reads of the Closest Prior Work
 
-**Status:** In progress: 5 of the 8 listed sources done (RADAMS 2022, Jalalvand 2025/2027, Shah TIFS 2019, Ghadermazi 2024, Tong 2020), plus two read in full that are not on the list (Tariq 2025; Shah TIST 2018, §6). Shah IJIS 2022 was added on 2026-12-04 (found through Ghadermazi; see §5) and is now the highest-priority unread source.
+**Status:** In progress: 6 of the 8 listed sources done (RADAMS 2022, Jalalvand 2025/2027, Shah TIFS 2019, Ghadermazi 2024, Tong 2020, Shah TPDS 2020); remaining: Shah IJIS 2022 and Lázaro 2026 (both awaiting library access); plus two read in full that are not on the list (Tariq 2025; Shah TIST 2018, §6). Shah IJIS 2022 was added on 2026-12-04 (found through Ghadermazi; see §5) and is now the highest-priority unread source.
 **Last updated:** 2026-12-05.
 
 **Verification method:** every quote below was read from the source PDF itself. For two-column papers, numbers and table cells were read by their page coordinates (`tools/pdf_lines.py`, `tools/pdf_band.py`), not from a column-aligned text dump. Evidence labels: **[FULL]** = verified in the full text; **[ABSTRACT]** = abstract only; **[UNVERIFIED]** = not yet checked.
@@ -9,7 +9,7 @@
 |---|---|---|
 | Tariq et al. 2025 (ACM CSUR) | Done [FULL] | `archive/Tariq et al. 2025 (Alert Fatigue Survey).pdf` |
 | RADAMS, Huang & Zhu 2022 | Done [FULL] | arXiv:2111.03463v2 PDF |
-| Shah et al. TPDS 2020 | In progress: text read 2026-12-05; figures/tables pass running (§8) | `archive/papers/Adaptive_Alert_Management_for_Balancing_Optimal_Performance_among_Distributed_CSOCs_using_Reinforcement_Learning.pdf` (published IEEE version) |
+| Shah et al. TPDS 2020 | Done [FULL] (published version; text, tables and figures, §8) | `archive/papers/Adaptive_Alert_Management_for_Balancing_Optimal_Performance_among_Distributed_CSOCs_using_Reinforcement_Learning.pdf` (published IEEE version) |
 | Shah et al. TIFS 2019 | Done [FULL] (accepted manuscript; published version compared 2026-12-05) | `archive/papers/A_Two_Step_Approach_to_Optimal_Selection.pdf` |
 | Ghadermazi et al. 2024 (DTRAP) | Done [FULL] (published ACM version) | `archive/papers/3644393.pdf` |
 | Shah et al. TIST 2018 (extra; same group's earlier RL on the same measure as IJIS 2022) | Done [FULL] (published ACM version), §6 | `archive/papers/3173457.pdf` + online appendix `archive/papers/3173457_appendix.pdf` |
@@ -516,7 +516,7 @@ Method: all seven figures rendered and inspected; Tables 4, 11 and 12 re-read by
 
 **Q4. How is it evaluated? [FULL, text]**
 - **Simulation only**; inputs *"were obtained from the literature and numerous conversations with the CSOC operators"* (p8). Three locations, L1–L3 (10, 15, 15 sensor clusters and analysts; 80% effort; 15 s per alert; time between alerts per cluster Expo(18.8) s; baseline/threshold waiting times 1/4 h, 0.5/2 h, 1/3 h; Table 1, p8). L1's inputs come from Shah et al. (2018) (§6).
-- Disruptions: Table 2 (p8), a subset of Shah et al. (2018)'s list; number per 14 days Poisson with mean 7 across the three locations.
+- Disruptions: Table 2 (p8, read by position), described as *"obtained from [3]"* (Shah et al. 2018), but not identical to 2018's list: E3 (investigation 5× slower) lasts 12 h here vs. 8 h in 2018, and E4 (+30% alerts for 12 h) is not in the 2018 list. Number per 14 days: Poisson with mean 7 across the three locations.
 - Learning: Algorithm 1 inputs *"Number of iterations for learning J = 336,000"* ("=" retyped), *"discount parameter β = 0.9, initial learning parameter α0 = 0.8"* (p7; Greek letters and "=" retyped: the PDF text layer encodes them as "b", "a" and "¼"); ε-greedy exploration, *"Usually 10-20 percent of the iterations are used for exploration"* (p7). The learning phase is described as *"1,000 iterations of 14-day work cycles"* (p9).
 - Evaluation: *"using 50 simulation runs of the 14-day work cycles to obtain 95 percent conﬁdence intervals for the LOE performance metrics"* (p9). The results section, however, presents *"the results from the experiment conducted with the sample realization (Fig. 6)"* (p10), i.e. one realisation of seven disruptions.
 - Baselines: no re-allocation; a rule-based approach (move alerts when a location crosses into yellow / orange / red, rules from SOC managers, p9); two load-balancing approaches (equalise queue length, or balance waiting-time status, between the worst and best location, p9–10).
@@ -526,6 +526,15 @@ Method: all seven figures rendered and inspected; Tables 4, 11 and 12 re-read by
 **Q5. Stated limitations and future work [FULL]**
 - Future work (p16): combine this with the on-call analyst RL of Shah et al. (2018); re-distribute hourly *batches* of alerts; multi-period look-ahead tree search (*"computationally very expensive"*).
 - State-space growth: the full state has *"more than two million states (100 X 120 X 180)"* (p15), which motivated the aggregated state.
+
+### Figures and tables pass (2026-12-05)
+Tables 1 and 2 re-read by word position (match the text above). Figures 6, 7, 10–14 inspected as rendered images; values read off charts are approximate.
+- **Everything shown is one sample run** (the Fig. 6 realisation: seven events, the largest being E5 at L2 with about 1,250 extra alerts). The 50-run, 95%-confidence-interval evaluation is mentioned once (p9); **no interval or 50-run summary appears in any figure or table.**
+- **Without re-allocation (Fig. 7):** L1 and L3 reach red; L2 stays green.
+- **RL (Fig. 11):** all three locations end the 14 days in orange, just below red (L1 about 3.8 h vs. 4 h threshold; L2 about 1.9 vs. 2; L3 about 2.9 vs. 3), consistent with the text. **Type 2 load balancing (Fig. 10):** L1 ends in red, L2 and L3 at the red edge.
+- **Fig. 13 (% of time in each zone):** green time is similar for every method (about 56–59% per location). RL's distinctive result is **0% red at all three locations**, with about 25% in orange; the other approaches spend some time in red at one or more locations. The caption labels panels (j–l) *"Type 1 load balancing approach"* twice; (j–l) must be Type 2.
+- **Fig. 12:** share of time in "centralized mode" (alerts being moved): rule-based 5%, Type 1 6%, Type 2 9%, RL 10%.
+- **Fig. 14:** the aggregated two-number state vs. the full state, one run with the same seed; the curves look nearly identical. The text calls the difference *"statistically insigniﬁcant"* without naming a test.
 
 ### What Shah et al. (2020) mean for ARSS's novelty claim
 1. **Third confirmation of the group's pattern.** In Shah 2018 (§6) and here, an RL agent has the **backlog in its state** and decides an **aggregate quantity each hour** (extra staff in 2018; number of alerts moved between sites here), advisory to managers, with every alert still investigated. "RL that observes the backlog" is therefore clearly not ours.
