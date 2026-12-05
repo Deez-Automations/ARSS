@@ -1,7 +1,7 @@
 # WP1.1 — Novelty Lock: Full-Text Reads of the Closest Prior Work
 
-**Status:** In progress: 4 of the 8 listed sources done (RADAMS 2022, Jalalvand 2025/2027, Shah TIFS 2019, Ghadermazi 2024), plus Tariq 2025, which is read in full but is not on the list. Shah IJIS 2022 was added on 2026-12-04 (found through Ghadermazi; see §5) and is now the highest-priority unread source.
-**Last updated:** 2026-12-04.
+**Status:** In progress: 4 of the 8 listed sources done (RADAMS 2022, Jalalvand 2025/2027, Shah TIFS 2019, Ghadermazi 2024), plus two read in full that are not on the list (Tariq 2025; Shah TIST 2018, §6). Shah IJIS 2022 was added on 2026-12-04 (found through Ghadermazi; see §5) and is now the highest-priority unread source.
+**Last updated:** 2026-12-05.
 
 **Verification method:** every quote below was read from the source PDF itself. For two-column papers, numbers and table cells were read by their page coordinates (`tools/pdf_lines.py`, `tools/pdf_band.py`), not from a column-aligned text dump. Evidence labels: **[FULL]** = verified in the full text; **[ABSTRACT]** = abstract only; **[UNVERIFIED]** = not yet checked.
 
@@ -12,6 +12,7 @@
 | Shah et al. TPDS 2020 | Not started; access requested (IEEE Xplore) | — |
 | Shah et al. TIFS 2019 | Done [FULL] (accepted manuscript) | `archive/papers/A_Two_Step_Approach_to_Optimal_Selection.pdf` |
 | Ghadermazi et al. 2024 (DTRAP) | Done [FULL] (published ACM version) | `archive/papers/3644393.pdf` |
+| Shah et al. TIST 2018 (extra; same group's earlier RL on the same measure as IJIS 2022) | Done [FULL] (published ACM version), §6 | `archive/papers/3173457.pdf` |
 | **Shah et al. IJIS 2022 (added 2026-12-04)** | **[ABSTRACT] only; not open access (Springer). Highest priority: needs library access** | `archive/papers/shah22_ijis_abstract.txt` (publisher abstract, with source) |
 | Lázaro et al. 2026 (AIAI) | Not started; access requested (SpringerLink) | — |
 | Jalalvand et al. 2025 (published 2027, Information Sciences) | Done [FULL] | arXiv:2506.18462v1 PDF (`archive/papers/oa_jalalvand.pdf`) |
@@ -292,10 +293,59 @@ This is the closest paper so far, and it changes what we can claim.
 
 ---
 
+## 6. Shah et al. 2018 — "Dynamic Optimization of the Level of Operational Effectiveness of a CSOC Under Adverse Conditions" (extra source, read 2026-12-05)
+
+**Why it was read for WP1.1:** it is not on the original list (it was retrieved for WP1.2), but it is the same group's earlier reinforcement-learning work on the same performance measure (average time to analyse alerts per hour) as Shah et al. (2022), the unread paper that is now our biggest novelty risk (§5). It shows what this group's RL observes and controls.
+
+**Bibliographic facts [FULL], from the paper's own ACM reference format:** Ankit Shah, Rajesh Ganesan, Sushil Jajodia (George Mason University), Hasan Cam (Army Research Laboratory). *ACM Trans. Intell. Syst. Technol.* 9, 5, Article 51 (April 2018), 20 pages. https://doi.org/10.1145/3173457. **Version read:** the published ACM version (`archive/papers/3173457.pdf`). Tables 1 and 2 were read by page position (pages 13 and 15). The paper's electronic appendix (simulation algorithm, queueing equations) is not in our file.
+
+**What it does, in two lines:** a SOC normally runs with analysts spending 80% of their time on alerts. When disruptions (alert surges, absent analysts, slow new alert types, a link outage) push up how long alerts wait, an RL agent decides each hour **whether and how much extra analyst capacity to bring in** (the spare 20% of analyst time, the manager's time, then on-call analysts), so that a limited 14-day reserve lasts the whole cycle.
+
+### The five WP1.1 questions
+
+**Q1. What is the decision, and is it executed or advisory? [FULL]**
+- The decision is a **staffing amount**, not anything about an alert: *"Decision gt: This is a 1D vector (0 ≤ gt ≤ Gt) that indicates the resource allocation at time t, which is the number of additional alerts (additional resources) that can be investigated (serviced) between time t and t + 1 over and above the normal service rate"* (p10).
+- It is **advisory**: *"The decision is then ratified by the CSOC manager and implemented for the next hour of CSOC operation."* (p6) The authors call it *"a decision support tool"* (abstract).
+- Every alert is still investigated, first come first served: analysts *"investigate alerts from a single queue of alerts populated by the IDSs in a first-come-first-served (FCFS) manner"* (p8).
+
+**Q2. What is in the policy's state? Is capacity or load observed? [FULL] Yes, both.**
+- *"System state Bt ∈ B: This is a 3D vector Bt = {Xt, Gt, Yt}, where Xt indicates the backlog of alerts at time t, Gt indicates the available capacity in terms of the number of additional alerts (additional resource) that can be investigated (serviced) between time t and t + 1 … and Yt is the number of hours left between current time t and the end of the current 14-day work cycle."* (p10)
+- So the **backlog and the remaining reserve capacity are in the RL policy's own state.** What is *not* in the state: anything about individual alerts (severity, type, risk).
+- Reward (*"contribution function"*, Eq. 2, p11): an equal-weight sum of a normalised backlog score (1 at no backlog, 0 at or above the backlog that matches the 4-hour waiting limit) and a normalised score for reserve left per hour remaining. Learning is approximate dynamic programming with value updates on post-decision states (Eqs. 3–4, p12).
+
+**Q3. Does the backlog persist? [FULL] Yes.** The state's backlog *Xt+1* comes from the simulated queue after each hour (p10), and the paper's premise is that *"unanalyzed alerts can be moved from one shift to another at a CSOC"* (p4).
+
+**Q4. How is it evaluated? [FULL]**
+- **Simulation only**, over 14-day cycles of 336 hourly steps; *"50 simulation runs of the 14-day work cycles"* with 95% confidence intervals (p14). The authors say why: *"In the absence of a real-world learning dataset due to confidentiality reasons, this article uses a Poisson probability distribution for the arrival of the events"* (p7).
+- **Baseline (Table 1, by page position):** 10 sensor clusters; time between alerts Expo(18.8) s; 10 analysts; 80% of analyst effort on alerts; 15 s to investigate an alert. This gives *"the average arrival rate λ = 1,919 alerts per hour"* and *"the average service rate μ = 1,920 alerts per hour"* (p13), so the system runs just below capacity on purpose. Baseline average time to analyse is 1 hour; the limit is 4 hours.
+- **Reserve:** 10 on-call analysts for the 14 days, up to 12 hours each, i.e. at most 28,800 extra alerts (p14).
+- **Disruptions (Table 2, by page position):** +30% or +40% alerts for 8 h; 1 or 2 analysts absent for a 12-h shift; a new vulnerability making investigation 5× slower for 8 h or 10× slower for 12 h; a 12-h sensor-to-SOC link outage. Their number per cycle is Poisson with mean 7 (p14).
+- **Baselines:** a greedy policy (calls on-call help once 4 hours of work has piled up) and a rule that spreads the reserve evenly over the 14 days.
+- **Results (figures, described in the text):** with five disruptions, greedy runs out of reserve after 10 days and waiting time enters the red zone on day 11; the even-spread rule crosses the 4-hour limit at the 4th event; RL keeps waiting time in the green zone throughout and has reserve left (p15–16). With eight disruptions, RL *"never reached the orange or red zone"* (p17).
+
+**Q5. Stated limitations and future work [FULL]**
+- Future work (p18–19): compare against *"a predictive baseline model that estimates the additional workload and spreads the resources accordingly"*; and *"allocating additional resources to investigate a false-negative alert … while minimizing false-positive alerts"*.
+- Stated scope: *"The objective of the experiment performed was to provide a proof of concept"* (p18). The 80% effort, arrival and service rates came *"through discussions with the CSOC managers"* (p13).
+- Assumption: investigation time is a constant 15 s per alert except during a "new vulnerability" event (p8–9).
+
+### What Shah et al. (2018) mean for ARSS's novelty claim
+1. **"An RL policy that observes the backlog" is not new.** This paper's RL state is literally the backlog, the reserve capacity and the time left. We cannot claim to be the first to put workload into an RL agent's state in a SOC.
+2. **What it decides is different.** Its action is how much extra staff to bring in each hour, ratified by a manager. Every alert is still investigated in arrival order. ARSS decides, per alert, what happens to that alert. The two are complementary: theirs changes capacity to meet the queue; ours changes what enters the queue given the capacity.
+3. **Implication for Shah et al. (2022) [inference, not verified]:** the 2022 paper uses the same performance measure and, per its abstract, replaces "add resources" with "discard alerts" once resources are exhausted. If it reuses this framework, its RL probably decides **how many** alerts to discard per hour from a state like {backlog, resources, time left}, not which alert to discard by its own content. That would leave ARSS's per-alert, content-and-workload decision distinct, but **this must be checked in the full text** before we rely on it.
+4. **The defensible core is now narrower.** Across §§2–6, every element has appeared somewhere: persistent backlog (RADAMS, Shah 2019), capacity in an optimiser (Shah 2019, Ghadermazi), backlog in an RL state (Shah 2018), automatic closing (Ghadermazi), per-alert learned deferral (Jalalvand). What we have not yet seen in one method is a **learned per-alert decision that reads both the alert and the live workload, and decides whether that alert reaches a person.** Draft wording for after the Shah (2022) read:
+   > Prior work has learned when to add analyst capacity from the backlog (Shah et al., 2018), selected or discarded alerts under capacity limits by optimisation or fixed rules (Shah et al., 2019; Ghadermazi et al., 2024), and learned per-alert deferral under a fixed analyst budget (Jalalvand et al., 2027). We study a learned per-alert triage policy whose state combines the alert with the team's live capacity and backlog.
+5. **Useful for WP1.2:**
+   - A ready-made **disruption catalogue** (Table 2) with durations and sizes, sourced from discussions with SOC managers. It can be used directly for our workload profiles (SQ2).
+   - The design choice of running the baseline just under capacity (λ = 1,919 vs. μ = 1,920 per hour) and treating backlog as queue length above a normal level (1,175).
+   - A third review-time figure: 15 s per alert. With Shah 2019's 3–30 s, Jalalvand's 1–4.5 min and Ghadermazi's measured ~3 min, the published values span more than an order of magnitude.
+   - The 80% effort figure appears again, here as *"usually 60% to 80% in reality"* (p7), without a citation.
+
+---
+
 ## Open questions
 - Does Shah TPDS 2020 put load or capacity into the **policy's input**, or only into constraints or the environment? This is the same distinction that resolved RADAMS and Jalalvand (both: constraint or environment only).
 - Tong 2020 re-check: confirm the budget is unobserved and the queue resets, using the same position-verified method.
 - **Shah IJIS 2022 is now the deciding source.** Get the full text (Springer; library access) before finalising the gap sentence. Shah TIST 2018 (in hand) is the same group's earlier RL work on the same LOE metric, so reading it first will show their likely RL state and actions.
 - **WP1.5 decides part of the novelty claim:** can a deferred medium alert end in an automatic close? If deferral always means "a human reviews it later", ARSS is close to Shah et al. (2019) and the difference is only learned versus solved (§4, point 4).
-- Shah TIST 2018 ("Dynamic Optimization … Under Adverse Conditions", in hand): does it add learning to the capacity-constrained selection? Read it before finalising the gap sentence.
+- ~~Shah TIST 2018: does it add learning to the capacity-constrained selection?~~ **Answered 2026-12-05 (§6):** yes, RL with the backlog and reserve capacity in its state, but its action is how much extra staff to add each hour (advisory), not a decision about alerts.
 - West-Brown et al. (2003) CSIRT handbook: does it state 80% for alert analysis? This is the root of the 80% that both Shah and Jalalvand use.

@@ -1670,3 +1670,24 @@ Seventeen slides in the format of the revised title-defence deck. It is written 
 
 ### Dashboard
 - The "Progress so far" list now shows every change made to the project (all commits, not only document changes), so dashboard, tooling and fix work appears as its own entry.
+
+---
+
+## 📁 SESSION: December 5, 2026 — WP1.1: Shah et al. (2018) read in full
+
+---
+
+### Why this paper
+- Not on the original WP1.1 list (it was retrieved for WP1.2), but it is the same group's earlier RL work on the same measure (average time to analyse alerts per hour) as Shah et al. (2022), which is still awaiting library access. Reading it shows what their RL observes and controls.
+
+### Findings (WP1.1 card §6; Facts §4.11)
+- **The RL's state is {backlog, reserve capacity left, hours left in the 14-day cycle}.** So an RL policy that observes the SOC's backlog already exists; we cannot claim to be first at that.
+- **Its action is staffing, not triage:** how much extra analyst capacity to add each hour (spare analyst time, then the manager, then on-call analysts), ratified by the manager. Every alert is still investigated first come, first served.
+- **What still separates ARSS:** a learned decision per alert, reading both the alert and the live workload, about whether that alert reaches a person. A draft gap sentence naming Shah 2018, Shah 2019, Ghadermazi 2024 and Jalalvand 2027 is in card §6.
+- **Inference to check in Shah et al. (2022):** if it reuses this framework, its RL probably decides how many alerts to discard per hour, not which alert by its content. Not verified until the full text is read.
+- **For WP1.2:** a disruption catalogue (alert surges, absent analysts, slower investigations, a link outage) with sizes and durations, usable for our workload profiles; and a fourth published review time, 15 s per alert.
+
+### What's Next
+- [ ] WP1.1: Tong et al. (2020) re-check (arXiv PDF in hand)
+- [ ] WP1.8: Shah IJIS 2022, Shah TPDS 2020 and Lázaro 2026 through the library
+

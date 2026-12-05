@@ -158,6 +158,14 @@
 4.10.2. Abstract: when *"the alert arrival rate far exceeds the service rate"*, *"Upon exhausting all the analyst resources, the only option available to a CSOC manager is to discard alerts for restoring the LOE of the CSOC."* A value-based (static optimisation) and an RL-based (dynamic optimisation) discard strategy are compared; *"the RL strategy is the best performer among all strategies that guarantees the AvgTTA below the threshold value in every hour of shift operation while discarding the fewest number of alerts under adverse events."*
 4.10.3. **Do not cite beyond the abstract until the full text is read.** Unknown: whether the RL decides per alert or only how many and when; what its state contains; whether a severity floor exists; how missed attacks are counted. Highest current novelty risk for ARSS.
 
+### 4.11 Shah, Ganesan, Jajodia, Cam — "Dynamic Optimization of the Level of Operational Effectiveness of a CSOC Under Adverse Conditions," ACM TIST 9(5), Article 51, 2018, DOI 10.1145/3173457 [verified in full, published version; tables read by page position]
+
+4.11.1. **RL with the backlog in its state.** State = {backlog of alerts, reserve capacity left, hours left in the 14-day cycle}. Action = how many extra alerts' worth of analyst capacity to add for the next hour (spare 20% of analyst time, then the manager, then on-call analysts). Advisory: *"The decision is then ratified by the CSOC manager"*. Every alert is still investigated first come, first served.
+4.11.2. Baseline (Table 1): 10 sensor clusters, time between alerts Expo(18.8) s, 10 analysts, 80% effort on alerts, **15 s** per alert investigation; arrival 1,919/h vs. service 1,920/h; baseline average time-to-analyse 1 h, limit 4 h; normal queue 1,175 alerts.
+4.11.3. **Disruption catalogue (Table 2):** +30% or +40% alerts for 8 h; 1 or 2 analysts absent for a 12-h shift; a new vulnerability making investigation 5× slower for 8 h or 10× slower for 12 h; a 12-h sensor-to-SOC link outage. Number of disruptions per 14-day cycle: Poisson, mean 7. Values from discussions with SOC managers.
+4.11.4. Evaluation: 50 simulated 14-day runs; RL keeps waiting time in the green zone, while greedy and even-spread baselines run out of reserve or cross the 4-hour limit.
+4.11.5. **Consequence for ARSS:** "an RL policy that observes the backlog" is not new. ARSS's difference is the action: a per-alert decision about what happens to the alert, not a staffing amount. Details: `docs/research/WP1.1_Novelty_Lock.md` §6.
+
 ---
 
 ## 5. Field maturity — verified history (this session)
