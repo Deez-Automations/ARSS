@@ -316,7 +316,7 @@ LITERATURE = {
         {"key": "sutton", "short": "Sutton & Barto (2018)", "level": "background", "role": "The standard reinforcement-learning textbook", "wps": ["1.5"]},
         {"key": "li", "short": "Li et al. (2010)", "level": "background", "role": "The contextual-bandit approach", "wps": ["1.5"]},
     ],
-    "papers_src": [S("nov", "Sources table", "Tariq et al. 2025 (ACM CSUR) | Done [FULL]"), S("nov", "Sources table", "Shah et al. TPDS 2020 | In progress: text read 2026-12-05"), S("nov", "Sources table", "Shah et al. TIFS 2019 | Done [FULL]"), S("nov", "Sources table", "Ghadermazi et al. 2024 (DTRAP) | Done [FULL]"), S("nov", "Sources table", "Done [FULL] (published ACM version), §6"),
+    "papers_src": [S("nov", "Sources table", "Tariq et al. 2025 (ACM CSUR) | Done [FULL]"), S("nov", "Sources table", "Shah et al. TPDS 2020 | Done [FULL]"), S("nov", "Sources table", "Shah et al. TIFS 2019 | Done [FULL]"), S("nov", "Sources table", "Ghadermazi et al. 2024 (DTRAP) | Done [FULL]"), S("nov", "Sources table", "Done [FULL] (published ACM version), §6"),
                    S("deck", 8, "Publisher preview"), S("facts", "§3.4.1", "[Verified: abstract read directly.]")],
 }
 
