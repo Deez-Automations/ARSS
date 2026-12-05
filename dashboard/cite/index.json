@@ -113,6 +113,13 @@
   "top": 0.3286,
   "page": 1
  },
+ "shah18-state": {
+  "img": "shah18-state.png",
+  "w": 972,
+  "h": 1440,
+  "top": 0.3461,
+  "page": 10
+ },
  "ghad-discard": {
   "img": "ghad-discard.png",
   "w": 1224,
