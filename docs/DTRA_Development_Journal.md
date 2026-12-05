@@ -1701,3 +1701,10 @@ Seventeen slides in the format of the revised title-defence deck. It is written 
   - Still unresolved: Fig. 4's event sizes; no confidence intervals reported anywhere; a 4,175 vs. 4,350 backlog-limit mismatch between the appendix and the paper.
   - New WP1.4 lead: the US DoD incident/event categories (CIO 2008) reproduced in the appendix, a citable severity scheme.
 
+### Later on December 5: second passes, TPDS 2020, published Shah 2019
+- Figures-and-constraints second passes done for Shah 2019, Ghadermazi, Jalalvand; Tong re-checked in full (WP1.1 §§3–5, 7). Every agent finding was re-verified (quotes against PDFs, tables by position, figures by eye).
+- Shah et al. (2020, TPDS) read in full (§8): RL with every site's backlog in its state moves alert counts between SOC sites hourly (advisory); no per-alert decision. WP1.1 now 6 of 8 listed sources.
+- Published Shah 2019 compared with the manuscript: copy-editing only; dashboard citations now use the published pages.
+- Dashboard citation images now paint over IEEE "Authorized licensed use limited to …" download stamps, which name the licensing institution.
+- Next: TPDS figures/tables pass (stopped mid-run); Shah IJIS 2022 and Lázaro 2026 via the library.
+
