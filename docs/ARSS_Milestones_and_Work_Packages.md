@@ -59,7 +59,7 @@ M9 Paper + final report + defence
 | 1.5 | Decision-method choices (label, bandit, RL algorithm) | M1 | Daniyal | | Not started | `docs/research/WP1.5_Method_Choices.md` |
 | 1.6 | Evaluation and statistics plan | M1 | Haider | | Not started | `docs/research/WP1.6_Evaluation_Plan.md` |
 | 1.7 | Splunk feasibility check | M1 | Daud | | Not started | `docs/research/WP1.7_Splunk_Feasibility.md` |
-| 1.8 | Paywalled paper retrieval (list in §5) | M1 | Whoever has campus access | Daniyal | In progress (8 in hand incl. TPDS 2020 and published TIFS 2019; still requested: Shah IJIS 2022, Lázaro 2026; DOIs in §5) | PDFs in `archive/papers/` (git-ignored) |
+| 1.8 | Paywalled paper retrieval (list in §5) | M1 | Whoever has campus access | Daniyal | In progress (8 in hand incl. TPDS 2020 and published TIFS 2019; still needed: Shah IJIS 2022 via SpringerLink/HEC, Lázaro 2026 from the authors; see §5) | PDFs in `archive/papers/` (git-ignored) |
 | 1.9 | *Exploration:* per-analyst alert routing (the "conductor" idea) | M1 (exploratory, not core scope) | Unassigned | | Not started | `docs/research/WP1.9_Analyst_Routing_Exploration.md` |
 
 ---
@@ -272,6 +272,11 @@ M9 Paper + final report + defence
 ## 5. Papers to retrieve (paywalled; needs campus or library access)
 
 Save PDFs to `archive/papers/`, which is git-ignored: never redistribute publisher PDFs in the repo.
+
+**Library access (GIKI Central Library, confirmed 2026-12-07):** journals only, through the HEC National Digital Library: ScienceDirect (Computer Science, Engineering), Taylor & Francis, Wiley, SpringerLink. **IEEE and ACM are not available through the library**, and conference proceedings are not covered. Routes for what is still needed:
+- Shah et al. 2022, *Int. J. Inf. Secur.* (Springer journal), DOI 10.1007/s10207-021-00573-4: **SpringerLink via HEC**.
+- Lázaro et al. 2026, AIAI proceedings (Springer IFIP AICT book series, not a journal), DOI 10.1007/978-3-032-30805-4_11: not covered; no open copy found (not yet indexed by Semantic Scholar, checked 2026-12-07). Route: request the PDF from the authors (ResearchGate or e-mail).
+- Published RADAMS (*Computers & Security*, DOI 10.1016/j.cose.2022.102844) and Jalalvand (*Information Sciences*, DOI 10.1016/j.ins.2026.124128): **ScienceDirect via HEC** (Jalalvand's is listed as open access).
 
 | # | Paper | Where | Needed for |
 |---|---|---|---|
