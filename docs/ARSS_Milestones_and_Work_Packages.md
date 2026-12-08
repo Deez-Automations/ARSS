@@ -54,9 +54,9 @@ M9 Paper + final report + defence
 |---|---|---|---|---|---|---|
 | 1.1 | Novelty lock: full-text reads of closest prior work | M1 | Daniyal | Daniyal | In progress (7/8: RADAMS, Jalalvand, Shah 2019, Ghadermazi, Tong, Shah TPDS 2020, Shah 2022; also Shah 2018; Lázaro 2026 low priority; revised gap sentence awaits team sign-off) | `docs/research/WP1.1_Novelty_Lock.md` |
 | 1.2 | SOC simulation grounding: dig everything on building the simulated SOC | M1 | Daud | | Not started | `docs/research/WP1.2_SOC_Simulation_Grounding.md` |
-| 1.3 | Reward and outcome design | M1 | Daniyal | | Not started | `docs/research/WP1.3_Reward_Design.md` |
+| 1.3 | Reward and outcome design | M1 | Daniyal | Daniyal | In progress (draft cost function, alternatives and sweep plan written 2026-12-08; awaiting team sign-off) | `docs/research/WP1.3_Reward_Design.md` |
 | 1.4 | Alert stream, severity and risk specification | M1 | Haider | | Not started | `docs/research/WP1.4_Alert_Stream_Spec.md` |
-| 1.5 | Decision-method choices (label, bandit, RL algorithm) | M1 | Daniyal | | Not started | `docs/research/WP1.5_Method_Choices.md` |
+| 1.5 | Decision-method choices (label, bandit, RL algorithm) | M1 | Daniyal | Daniyal | In progress (draft decision memo written 2026-12-08; awaiting team sign-off) | `docs/research/WP1.5_Method_Choices.md` |
 | 1.6 | Evaluation and statistics plan | M1 | Haider | | Not started | `docs/research/WP1.6_Evaluation_Plan.md` |
 | 1.7 | Splunk feasibility check | M1 | Daud | | Not started | `docs/research/WP1.7_Splunk_Feasibility.md` |
 | 1.8 | Paywalled paper retrieval (list in §5) | M1 | Whoever has campus access | Daniyal | In progress (9 in hand incl. TPDS 2020, published TIFS 2019 and Shah IJIS 2022 (NSF public-access copy, 2026-12-08); still needed: Lázaro 2026 from the authors; see §5) | PDFs in `archive/papers/` (git-ignored) |
