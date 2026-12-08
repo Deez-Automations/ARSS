@@ -1745,3 +1745,21 @@ Seventeen slides in the format of the revised title-defence deck. It is written 
   - the overview decisions, risks, literature (GUIDE added) and glossary (baseline, LinUCB, DQN, trade-off curve, re-deciding) are updated;
   - 9 new cited passages.
 - README: short "In short" block with the normalised sentences; extra baseline, proposed algorithms, ablations; dataset line now proposes GUIDE.
+
+### Later on December 8: WP1.5 and WP1.3 drafted
+- **WP1.5 memo** (`docs/research/WP1.5_Method_Choices.md`), awaiting team sign-off:
+  - Action set Escalate/Defer, with deferred alerts re-offered each step.
+  - `T_max` = 4 h, the waiting limit in Shah 2019 and Shah 2018/2022.
+  - One state shared by the bandit and RL: the alert part plus the six workload signals.
+  - Supervised label = GUIDE incident grade (outcome-derived, not a simulated analyst).
+  - Methods: LinUCB online; DQN family online, with CQL offline as a stretch; γ fixed before tuning (candidate 0.9, as in Shah 2020/2022; Shah 2018 used 0.95).
+  - Baselines: A+ is a threshold rising between the normal and threshold backlog; B is a classifier with a defer threshold.
+  - IDoS is future work, with the flood scenario kept; the hybrid is recorded as a hypothesis only.
+- **WP1.3 memo** (`docs/research/WP1.3_Reward_Design.md`), awaiting team sign-off:
+  - Costs in analyst-hours: review time, severity-weighted delay until an analyst starts, severity-weighted miss on age-out, and an optional fatigue term.
+  - Defer scoring and the always-defer guard.
+  - Sweep: λ_miss over 10 to 10⁵, λ_delay over {0, 1, 10}, `T_max` over {2, 4, 8} h. The main figure is a curve of misses against analyst hours.
+  - Alternatives: the constrained form (as a second reading of the same runs) is kept; Shah-style workload score and RADAMS-style price list are rejected.
+  - Anchor: IBM's 2025 global average breach cost of $4.44M, verified on ibm.com. The BLS wage is marked unverified because bls.gov refuses automated access, and needs checking in a browser.
+- GUIDE download confirmed with the user: the Kaggle page the paper names (Microsoft account). Files go in `archive/data/guide/` (git-ignored).
+- Next: WP1.4 once GUIDE is on disk; WP1.2 and WP1.6 meanwhile.
