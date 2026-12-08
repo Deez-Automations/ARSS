@@ -38,7 +38,7 @@ What we do **not** claim: being first to put workload into an RL agent's state (
 | Shah et al. 2018, 2020, 2022: RL whose state is workload only (backlog, waiting time, hour) | They decide aggregate amounts (staff, alerts moved, number to discard); no individual alert is ever examined | The policy's input combines the alert's evidence with the workload, and it decides per alert |
 | Shah et al. 2022: discarding under overload | Nothing measures what the discarded alerts contained | Every method is scored on the attacks it lets through, by severity |
 | Shah et al. 2018, 2020, 2022: evaluations | Every figure is one sample run; 50-run or confidence-interval results are mentioned but not reported | Many seeds per scenario, a pre-chosen statistical test, results with intervals |
-| Shah et al. 2022: three reward weightings | The weighting changes which method looks best: case II discards fewest (≈7,200) but peaks at the threshold; case III is recommended but discards ≈16,000 (Figs. 8, 10, read off the charts) | We sweep the weights and report the whole trade-off curve |
+| Shah et al. 2022: three reward weightings | The weighting changes the results a lot: case II discards fewest (≈7,200) but its waiting time peaks at the threshold; case III is the one the authors recommend but discards ≈16,000 (Figs. 8, 10, read off the charts) | We sweep the weights and report the whole trade-off curve |
 | Jalalvand et al. 2027: learned per-alert deferral | Analyst capacity is a fixed 48 minutes an hour | Capacity changes with shifts and disruptions (Shah et al. 2018's disruption catalogue) |
 | Shah et al. 2018, 2022: tabular learning over a coarse state | Workable only because the state was shrunk to a few normalised numbers (*"we are able to avoid the curse of state space dimensionality"*, Shah 2022 p11) | Our state includes alert features, so it needs function approximation (deep RL), a reasoned rather than fashionable choice |
 | Freitas et al. 2026 (Microsoft): incident ranking at scale | The score uses incident content only; no queue depth or analyst availability | That content-only approach is our supervised baseline; we test what workload adds to it |
@@ -90,14 +90,15 @@ A **baseline** is a simpler method the proposed one must beat for the result to 
 - **Status.** Proposed.
 
 ### D6. What does each outcome cost? (reward)
-- **Earlier work.** Shah et al. 2022 show the weighting decides which strategy looks best (see the table in §3). RADAMS takes its costs from analyst salary and attack loss, without a citation.
+- **Earlier work.** Shah et al. 2022 show that changing the weighting changes the results a lot (see the table in §3). RADAMS takes its costs from analyst salary and attack loss, without a citation.
 - **Choice.** Four costs: a missed attack (by severity), analyst time per escalation, delay while a real attack waits deferred, and a wasted escalation. Weights are swept; results are shown as a curve of missed attacks against analyst load for every method.
 - **Why.** No single price list is defensible, so we show the whole trade-off and let the reader see where each method sits.
 - **Status.** Proposed (WP1.3 details the values and the sweep).
 
 ### D7. Why the severity floor stays fixed
-- **Earlier work.** Rosbach et al. 2024: in a study of 28 pathology experts, time pressure did not increase over-reliance on AI advice but appeared to make the resulting errors more severe.
+- **Earlier work (context, not proof).** Rosbach et al. 2024: in a study of 28 pathology experts, time pressure did not increase over-reliance on AI advice but appeared to make the resulting errors more severe. It comes from medicine, not security.
 - **Choice.** High severity always goes to a person; false positives and low severity are closed by rule. Learning acts only on the medium band.
+- **Why.** The real reason is the imbalance in costs: an unneeded escalation costs minutes, a missed serious attack can cost far more, and a learned model can be wrong in surprising ways. The Rosbach study is supporting context only.
 - **Test.** Ablation A1 (let learning decide every severity).
 - **Status.** Settled (decision log, 3 December).
 

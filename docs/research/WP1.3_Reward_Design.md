@@ -9,13 +9,13 @@
 
 | Work | What is rewarded or charged | Where the numbers came from |
 |---|---|---|
-| Shah et al. 2018, 2020, 2022 | A weighted sum of normalised workload scores: waiting time (AvgTTA) and queue length or reserve capacity; weights w_a + w_q = 1 set by stakeholders (2022, p7) | Normal/threshold backlogs from their simulator; weights chosen by the authors. **No term for what an alert contained.** In 2022 the three weightings gave different winners (Figs. 8, 10) |
+| Shah et al. 2018, 2020, 2022 | A weighted sum of normalised workload scores: waiting time (AvgTTA) and queue length or reserve capacity; weights w_a + w_q = 1 set by stakeholders (2022, p7) | Normal/threshold backlogs from their simulator; weights chosen by the authors. **No term for what an alert contained.** In 2022 the three weightings gave quite different results: fewest alerts discarded under one, best waiting time under another (Figs. 8, 10) |
 | RADAMS (Huang & Zhu 2022) | Dollar rewards per alert outcome: dismissing a feint $80; identifying a real attack $500 (physical) / $100 (cyber); incomplete or no response −$300 (Table VII) | *"based on the salary of the SOC analysts and the estimated loss of the associated attacks"*, with **no citation** (Facts §4.1.8) |
 | Jalalvand et al. 2027 | Eq. (1) with constants q = 5, z = 1, f = 2, g = 4, h = 6, w = 8 (§4.3) | None given: *"These parameters are configurable and can be adapted to suit different problem contexts."* |
 | Tong et al. 2020 | Defender's loss from attacks that go uninvestigated under a fixed budget | Case-study specific |
 | SAC-AP / TD3-AP line | Not read (IEEE; requested via the supervisor) | — |
 
-**Lesson.** Every prior reward is either workload-only (Shah) or a price list without an empirical source (RADAMS, Jalalvand). The one paper that varied its weights saw the ranking change. So ARSS (a) charges for what an alert actually was, and (b) does not fix one price list: it sweeps.
+**Lesson.** Every prior reward is either workload-only (Shah) or a price list without an empirical source (RADAMS, Jalalvand). The one paper that varied its weights saw the results change a lot. So ARSS (a) charges for what an alert actually was, and (b) does not fix one price list: it sweeps.
 
 ## 2. The proposed cost function
 
