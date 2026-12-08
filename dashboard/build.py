@@ -343,6 +343,24 @@ for i, (prefix, title, when) in enumerate(C.DISCUSSIONS["recent"]):
     recent.append({"id": f"r{i + 1}", "title": title, "date": when, "html": md(body.strip()), "text": plain(body)[:600]})
 
 
+# ------------------------------------------------------------------ the full story (docs/ARSS_Project_Explained.md)
+story = {"lead": "", "chapters": []}
+_st = DOCS["story"]
+_head, _, _rest = _st.partition("\n## ")
+story["lead"] = md("\n".join(_head.splitlines()[1:]).strip())
+for i, chunk in enumerate(_rest.split("\n## ") if _rest else []):
+    title, _, body = chunk.partition("\n")
+    title = re.sub(r"^\d+\.\s*", "", title.strip())
+    parts = re.split(r"^### ", body, flags=re.M)
+    subs = [{"h": "", "html": md(parts[0].strip())}] if parts[0].strip() else []
+    for p in parts[1:]:
+        h, _, b = p.partition("\n")
+        subs.append({"h": h.strip(), "html": md(b.strip())})
+    story["chapters"].append({"id": f"ch-{i + 1}", "n": i + 1, "title": title, "subs": subs})
+if len(story["chapters"]) < 8:
+    errors.append(f"only {len(story['chapters'])} chapters found in the full story")
+
+
 # ------------------------------------------------------------------ checks
 for name in ("START", "OVERVIEW", "PROBLEM", "HOW", "DESIGN", "METHODS", "EVALUATION", "LITERATURE", "RISKS", "DISCUSSIONS", "ROADMAP"):
     walk(getattr(C, name), name)
@@ -412,7 +430,7 @@ cites = {k: {"ref": r, "page": pg, "note": note, "quotes": q, **cite_index.get(k
 
 data = {
     "built": date.today().isoformat(), "commit": commit, "repo": C.REPO, "team": C.TEAM, "docs": docs_meta, "nav": C.NAV,
-    "start": C.START, "overview": C.OVERVIEW, "problem": C.PROBLEM, "how": C.HOW, "design": C.DESIGN, "methods": C.METHODS, "evaluation": C.EVALUATION,
+    "start": C.START, "overview": C.OVERVIEW, "problem": C.PROBLEM, "how": C.HOW, "design": C.DESIGN, "story": story, "methods": C.METHODS, "evaluation": C.EVALUATION,
     "literature": C.LITERATURE, "risks": C.RISKS, "discussions": C.DISCUSSIONS, "documents": C.DOCUMENTS, "glossary": C.GLOSSARY,
     "roadmap": C.ROADMAP, "factsPage": C.FACTS_PAGE, "referencesPage": C.REFERENCES_PAGE, "refs": refs, "cites": cites,
     "milestones": milestones, "later": later, "board": board, "cards": cards, "papers": papers,

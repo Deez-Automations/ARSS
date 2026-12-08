@@ -855,3 +855,12 @@ main .dtrail .card + .card { margin-top: 0; }
 }
 
 @media (max-width: 1100px) { .ladder .rung, .ladder .rung:nth-child(n+4) { grid-column: auto; } }
+
+/* The full story */
+.toc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
+.toc a { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: var(--r-ctl); text-decoration: none; color: var(--text); }
+.toc a:hover { background: var(--raised); }
+.story-ch .card h3 { margin: 22px 0 8px; font-size: 18px; }
+.story-ch .card h3:first-child { margin-top: 0; }
+.story-ch .md p, .story-ch .md li { max-width: 78ch; }
+@media (max-width: 860px) { .toc { grid-template-columns: minmax(0, 1fr); } }

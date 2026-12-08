@@ -526,6 +526,21 @@
     return true;
   }
 
+  /* ================================================================ the full story */
+  function pageStory() {
+    var T = D.story;
+    var h = head("The full story", "The whole project in plain words, in the order we worked it out. Every technical term is explained where it first appears.");
+    h += '<section class="card"><div class="md">' + T.lead + "</div></section>";
+    h += '<section class="block">' + blockHead("Chapters") + '<ol class="toc">' + T.chapters.map(function (c) {
+      return '<li><a href="#/story" data-jump="' + c.id + '"><span class="story-n">' + c.n + "</span>" + esc(c.title) + "</a></li>";
+    }).join("") + "</ol></section>";
+    T.chapters.forEach(function (c) {
+      h += '<section class="block story-ch" id="' + c.id + '"><div class="step-h"><span class="step-n">' + c.n + "</span><h2>" + esc(c.title) + '</h2></div><div class="card">' +
+        c.subs.map(function (s) { return (s.h ? "<h3>" + esc(s.h) + "</h3>" : "") + '<div class="md">' + s.html + "</div>"; }).join("") + "</div></section>";
+    });
+    return h;
+  }
+
   /* ================================================================ why each choice */
   function pageDesign() {
     var G = D.design;
@@ -977,6 +992,7 @@
     D.overview.decisions.forEach(function (a) { add(a.note, a.t, "overview", "dec-" + a.id); });
     D.how.stages.forEach(function (s) { add(s.does, "Step " + s.n + ": " + s.name, "how", "stage-" + s.n); });
     D.design.decisions.forEach(function (d) { add(d.choice + " " + d.why, d.q, "design", null); });
+    D.story.chapters.forEach(function (c) { c.subs.forEach(function (s) { add(s.html.replace(/<[^>]+>/g, " "), c.title + (s.h ? ": " + s.h : ""), "story", null); }); });
     D.board.forEach(function (b) { add((D.cards[b.wp] || {}).text || "", "WP" + b.wp + " " + b.title, "roadmap", "wp-" + b.wp); });
     D.literature.papers.forEach(function (p) { add(p.role + " " + ((D.refs[p.key] || {}).apa || ""), p.short, "literature", "paper-" + p.key); });
     D.facts.forEach(function (s) { s.subs.forEach(function (sub) { sub.entries.forEach(function (e) { add(e.text, "Fact " + e.n + " · " + s.title, "facts", "fact-" + e.n); }); }); });
@@ -1032,6 +1048,7 @@
       case "overview": html = pageOverview(); break;
       case "problem": html = pageProblem(); break;
       case "how": html = pageHow(); break;
+      case "story": html = pageStory(); break;
       case "design": html = pageDesign(); break;
       case "methods": html = pageMethods(); break;
       case "evaluation": html = pageEvaluation(); break;
