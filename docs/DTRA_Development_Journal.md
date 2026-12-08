@@ -1723,3 +1723,25 @@ Seventeen slides in the format of the revised title-defence deck. It is written 
 - The team pointed out that the detector code (XGBoost + neural-network ensemble on CIC-IIoT 2025) is about a year old and predates four revisions of the research. Everything is built again.
 - Removed the claim that the alert-understanding part "already exists" from the README (Project Status, Evaluation Approach, Planned Technology), the dashboard (overview, pipeline step 2, risks, dataset decision) and WP1.4. WP1.4 task 6 is now "write the alert-understanding model requirements"; the model choice, any ablation and the calibration run move to M2.
 - Earlier journal entries and the design walkthrough describing that detector are left as history.
+
+### Later on December 8: research design written down, dashboard restructured around it
+- **Why:** supervisors could not read off the dashboard what exactly we solve, by which approach, with which baselines and why. A reviewer also asked that the problem statement and our work be normalised into short, consistent descriptions.
+- **New source document:** `docs/research/ARSS_Research_Design.md`. It holds the normalised problem/work/test sentences, three contributions, a table of what earlier experiments showed and what ARSS changes, a ten-step decision trail (earlier work, choice, why, test, what would change our mind, status), and four ablations. All seven quotes checked against the PDFs.
+- **Proposed decisions (Daniyal agreed; team sign-off pending; decision log row added):**
+  - medium alerts Escalate/Defer only; deferred alerts are re-decided; aged-out alerts are closed by a fixed rule and counted as misses;
+  - GUIDE as the main alert source, CIC-IIoT 2025 for generalisation;
+  - a workload-aware rule as an extra baseline;
+  - LinUCB as the bandit, DQN-family RL;
+  - costs swept and reported as a trade-off curve;
+  - IDoS defence and per-analyst routing as future work, keeping an alert-flood scenario;
+  - Splunk Free for the prototype.
+- **GUIDE verified from the paper** (arXiv:2407.09017v4, saved to `archive/papers/`): 1.6M alerts, 1M incidents graded TP/BP/FP by customer analysts, 6.1k organisations, CDLA-2.0 per the paper. Caveats: labels are per incident; the public files have no severity column; timestamps are noised for privacy, so timing must come from the simulator.
+- **Is the LinUCB choice locked?** The role (a one-step learner) is locked by the research question. LinUCB is a reasoned default (closed-form confidence, readable weights, Li et al. 2010), not proven best; it is replaced by a non-linear bandit only if a linear model clearly underfits.
+- **Dashboard:**
+  - new page "Why each choice";
+  - Start here rewritten in the normalised wording with a "How we got here" sequence;
+  - methods ladder now shows the baselines, whether each method sees the workload, and the proposed algorithms;
+  - the evaluation plan adds ablations and trade-off reporting;
+  - the overview decisions, risks, literature (GUIDE added) and glossary (baseline, LinUCB, DQN, trade-off curve, re-deciding) are updated;
+  - 9 new cited passages.
+- README: short "In short" block with the normalised sentences; extra baseline, proposed algorithms, ablations; dataset line now proposes GUIDE.
