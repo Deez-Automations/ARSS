@@ -344,7 +344,7 @@ for i, (prefix, title, when) in enumerate(C.DISCUSSIONS["recent"]):
 
 
 # ------------------------------------------------------------------ checks
-for name in ("START", "OVERVIEW", "PROBLEM", "HOW", "METHODS", "EVALUATION", "LITERATURE", "RISKS", "DISCUSSIONS", "ROADMAP"):
+for name in ("START", "OVERVIEW", "PROBLEM", "HOW", "DESIGN", "METHODS", "EVALUATION", "LITERATURE", "RISKS", "DISCUSSIONS", "ROADMAP"):
     walk(getattr(C, name), name)
 
 # every reader-facing citation must exist, and every page image must have been rendered
@@ -353,7 +353,7 @@ used = set()
 def collect(obj):
     if isinstance(obj, dict):
         for k, v in obj.items():
-            if k in ("cite", "why_cite", "gamma_cite"):
+            if k in ("cite", "why_cite", "gamma_cite", "tradeoff_cite"):
                 for c in ([v] if isinstance(v, str) else v):
                     used.add(c)
             else:
@@ -364,7 +364,7 @@ def collect(obj):
                 used.add(v)
             else:
                 collect(v)
-for name in ("START", "PROBLEM", "HOW", "METHODS", "LITERATURE", "RISKS", "GLOSSARY"):
+for name in ("START", "PROBLEM", "HOW", "DESIGN", "METHODS", "EVALUATION", "LITERATURE", "RISKS", "GLOSSARY"):
     collect(getattr(C, name))
 for c in sorted(used):
     if c.startswith("ref:"):
@@ -412,7 +412,7 @@ cites = {k: {"ref": r, "page": pg, "note": note, "quotes": q, **cite_index.get(k
 
 data = {
     "built": date.today().isoformat(), "commit": commit, "repo": C.REPO, "team": C.TEAM, "docs": docs_meta, "nav": C.NAV,
-    "start": C.START, "overview": C.OVERVIEW, "problem": C.PROBLEM, "how": C.HOW, "methods": C.METHODS, "evaluation": C.EVALUATION,
+    "start": C.START, "overview": C.OVERVIEW, "problem": C.PROBLEM, "how": C.HOW, "design": C.DESIGN, "methods": C.METHODS, "evaluation": C.EVALUATION,
     "literature": C.LITERATURE, "risks": C.RISKS, "discussions": C.DISCUSSIONS, "documents": C.DOCUMENTS, "glossary": C.GLOSSARY,
     "roadmap": C.ROADMAP, "factsPage": C.FACTS_PAGE, "referencesPage": C.REFERENCES_PAGE, "refs": refs, "cites": cites,
     "milestones": milestones, "later": later, "board": board, "cards": cards, "papers": papers,

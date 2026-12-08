@@ -162,6 +162,62 @@
   "top": 0.3987,
   "page": 1
  },
+ "shah22-managers": {
+  "img": "shah22-managers.png",
+  "w": 1191,
+  "h": 1582,
+  "top": 0.1527,
+  "page": 3
+ },
+ "shah22-myopic": {
+  "img": "shah22-myopic.png",
+  "w": 1191,
+  "h": 1582,
+  "top": 0.6356,
+  "page": 12
+ },
+ "shah22-tabular": {
+  "img": "shah22-tabular.png",
+  "w": 1191,
+  "h": 1582,
+  "top": 0.4244,
+  "page": 11
+ },
+ "shah22-weights": {
+  "img": "shah22-weights.png",
+  "w": 1191,
+  "h": 1582,
+  "top": 0.8163,
+  "page": 13
+ },
+ "guide-dataset": {
+  "img": "guide-dataset.png",
+  "w": 1224,
+  "h": 1584,
+  "top": 0.4352,
+  "page": 7
+ },
+ "guide-noise": {
+  "img": "guide-noise.png",
+  "w": 1224,
+  "h": 1584,
+  "top": 0.8155,
+  "page": 10
+ },
+ "li-closedform": {
+  "img": "li-closedform.png",
+  "w": 1224,
+  "h": 1584,
+  "top": 0.6972,
+  "page": 3
+ },
+ "li-iid": {
+  "img": "li-iid.png",
+  "w": 1224,
+  "h": 1584,
+  "top": 0.1082,
+  "page": 5
+ },
  "etcibasi-timestamps": {
   "img": "etcibasi-timestamps.png",
   "w": 1224,

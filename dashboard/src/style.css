@@ -162,7 +162,7 @@ button.wp:hover, a.wp:hover { border-color: var(--navy); }
 .tag { display: inline-flex; align-items: center; height: 22px; font-size: 12px; padding: 0 8px; border-radius: 6px; background: var(--maroon-tint); color: var(--maroon); white-space: nowrap; flex: none; }
 .lv { display: inline-flex; align-items: center; height: 22px; font-size: 12px; padding: 0 8px; border-radius: 6px; white-space: nowrap; flex: none; background: var(--raised); color: var(--text-2); }
 .lv-full { background: var(--green-tint); color: var(--green); }
-.lv-preview, .lv-inhand { background: var(--gold-tint); color: var(--gold-ink); }
+.lv-preview, .lv-inhand, .lv-sections { background: var(--gold-tint); color: var(--gold-ink); }
 .lv-requested { background: var(--maroon-tint); color: var(--maroon); }
 .ck { display: inline-block; font-size: 12px; padding: 0 6px; border-radius: 4px; background: var(--raised); color: var(--text-2); margin-right: 4px; }
 .ck.done { background: var(--green-tint); color: var(--green); }
@@ -355,7 +355,9 @@ h4.sub { font: 600 15px var(--sans); color: var(--text); margin: 28px 0 4px; dis
 .policies .k { font-size: 13px; color: var(--muted); }
 .policies .dark .k { color: var(--on-fill-2); }
 .policies h3 { margin: 4px 0 8px; }
-.ladder { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.ladder { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.ladder .rung { grid-column: span 2; }
+.ladder .rung:nth-child(n+4) { grid-column: span 3; }
 .rung { padding: 20px; border-radius: var(--r-card); background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); min-width: 0; }
 .rung .l { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--fill); color: var(--on-fill); font: 600 14px var(--sans); }
 .rung h3 { margin: 12px 0 12px; font-size: 19px; }
@@ -820,3 +822,36 @@ ol.plain li + li { margin-top: 6px; }
 @keyframes live { from { opacity: .35; } to { opacity: 1; } }
 tr.flash td { animation: flash 1.6s var(--ease); }
 @keyframes flash { from { background: var(--gold-tint); } to { background: transparent; } }
+
+/* Start here: how we got here */
+.story { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.story-step { display: flex; align-items: center; gap: 16px; padding: 14px 18px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: var(--shadow); text-decoration: none; color: var(--text); transition: border-color .2s var(--ease); }
+.story-step:hover { border-color: var(--line-2); }
+.story-step .chev { margin-left: auto; flex: none; color: var(--muted); }
+.story-n { display: inline-grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--fill); color: var(--on-fill); font: 600 14px var(--sans); }
+.story-t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.story-t b { font-weight: 600; color: var(--navy); }
+.story-t span { font-size: 14px; color: var(--text-2); }
+.story li + li { position: relative; }
+/* Why each choice */
+.summary .k { font-size: 13px; color: var(--muted); }
+dl.norm { margin: 12px 0 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px 20px; }
+dl.norm dt { font-weight: 600; color: var(--navy); }
+dl.norm dd { margin: 0; }
+.grid .card .pn { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--fill); color: var(--on-fill); font: 600 14px var(--sans); margin-bottom: 12px; }
+.grid .card h3 { margin-bottom: 8px; }
+.dtrail { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+main .dtrail .card + .card { margin-top: 0; }
+.dhead { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.dhead h3 { font-size: 18px; flex: 1 1 280px; }
+.dmeta { display: inline-flex; align-items: center; gap: 10px; }
+.dl-trail { margin: 16px 0 0; display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 10px 20px; font-size: 15px; }
+.dl-trail dt { font-size: 13px; color: var(--muted); padding-top: 2px; }
+.dl-trail dd { margin: 0; }
+.dl-trail dd.choice { font-weight: 600; color: var(--navy); }
+@media (max-width: 860px) {
+  dl.norm, .dl-trail { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .dl-trail dd { margin-bottom: 8px; }
+}
+
+@media (max-width: 1100px) { .ladder .rung, .ladder .rung:nth-child(n+4) { grid-column: auto; } }

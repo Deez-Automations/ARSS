@@ -43,13 +43,14 @@
   }
 
   /* ================================================================ references and citations */
-  var SHORT = { semperis: "Semperis (2025)" };
+  var SHORT = { semperis: "Semperis (2025)", splunkfree: "Splunk documentation" };
   D.literature.papers.forEach(function (p) { SHORT[p.key] = p.short; });
   var REF_NOTE = {
     lazaro: "We have read only the publisher's preview of this paper, so there is no page image yet.",
     shah20tpds: "We have requested the full text and have not read it yet, so there is no page image.",
     sutton: "A textbook, cited for the general idea rather than a single passage.",
-    firouzi: "The paper that describes the dataset; cited for the dataset itself."
+    firouzi: "The paper that describes the dataset; cited for the dataset itself.",
+    splunkfree: "Splunk's own documentation page: Splunk Free allows 500 MB a day, does not expire, and has no alerting and no authentication."
   };
   function refLink(key, label) {
     var r = D.refs[key];
@@ -233,7 +234,7 @@
     if (type === "dec") {
       x = D.overview.decisions.filter(function (a) { return a.id === key; })[0];
       if (!x) return null;
-      return { kicker: "Decision waiting", title: x.t, html: "<p>" + esc(x.note) + '.</p><p class="inline-wp">' + wpChip(x.wp) + "<span>" + esc(BOARD[x.wp] ? BOARD[x.wp].title : "Milestone " + x.wp) + "</span></p>" };
+      return { kicker: /^Proposed/.test(x.note) ? "Proposed, awaiting sign-off" : "Decision waiting", title: x.t, html: "<p>" + esc(x.note) + '.</p><p class="inline-wp">' + wpChip(x.wp) + "<span>" + esc(BOARD[x.wp] ? BOARD[x.wp].title : "Milestone " + x.wp) + "</span></p>" };
     }
     if (type === "wp") return wpContent(key);
     if (type === "stage") {
@@ -328,6 +329,9 @@
         return "<p>" + out + "</p>";
       }).join("") + "</div></section>";
     }).join("") + '<details class="rqbox"><summary>The research question, in full</summary><p>' + esc(S.rq) + "</p></details></article>";
+    if (S.story) h += '<section class="block">' + blockHead("How we got here", "Each step leads to the next") + '<ol class="story">' + S.story.map(function (st, i) {
+      return '<li><a class="story-step" href="#/' + st.go + '"><span class="story-n">' + (i + 1) + '</span><span class="story-t"><b>' + esc(st.h) + "</b><span>" + esc(st.t) + "</span></span>" + chev() + "</a></li>";
+    }).join("") + "</ol></section>";
     h += '<section class="block">' + blockHead("Where would you like to go next?") + '<div class="nextgrid">' + S.next.map(function (n) {
       return '<a class="nextcard" href="#/' + n[0] + '"><span class="nt">' + esc(n[1]) + '</span><span class="nd">' + esc(n[2]) + "</span>" + chev() + "</a>";
     }).join("") + "</div></section>";
@@ -485,7 +489,7 @@
       else body += '<div class="choose"><p>Your turn. In the study, this is the choice the four methods make and are compared on.</p><div class="acts">' +
         [["Escalate", "Send it to an analyst now"], ["Defer", "Keep it in the queue for later"]].map(function (a) {
           return '<button type="button" class="act' + (W.action === a[0] ? " on" : "") + '" data-act="' + a[0] + '" aria-pressed="' + (W.action === a[0]) + '"><b>' + a[0] + "</b><span>" + a[1] + "</span></button>";
-        }).join("") + '</div><p class="note">Whether ARSS may also close a medium alert is still being decided (WP1.5).</p></div>';
+        }).join("") + '</div><p class="note">Proposed: the learned part only escalates or defers. A deferred alert is decided again as the workload changes; one that waits too long is closed by a fixed rule.</p></div>';
     }
     if (W.step === 5) body += '<div class="outcome">' + esc(outcomeText()) + "</div>";
     h += '<div class="walk-body"><div class="walk-text">' + body + "</div>" + workloadPanel(W.state) + "</div>";
@@ -522,6 +526,31 @@
     return true;
   }
 
+  /* ================================================================ why each choice */
+  function pageDesign() {
+    var G = D.design;
+    var h = head("Why each choice", G.lead);
+    h += '<section class="card summary"><span class="k">In one minute</span><dl class="norm">' + G.summary.map(function (x) {
+      return "<dt>" + esc(x[0]) + "</dt><dd>" + esc(x[1]) + "</dd>";
+    }).join("") + "</dl></section>";
+    h += '<section class="block">' + blockHead("What we claim") + '<div class="grid g-3">' + G.claims.map(function (c, i) {
+      return '<div class="card"><span class="pn">' + (i + 1) + "</span><h3>" + esc(c.h) + "</h3><p>" + esc(c.t) + "</p></div>";
+    }).join("") + '</div><p class="note">' + esc(G.not_claimed) + "</p></section>";
+    h += '<section class="block">' + blockHead("What earlier experiments showed, and what we change") + '<div class="card"><div class="tblwrap"><table class="table"><thead><tr><th>Earlier work</th><th>What it showed or left open</th><th>What ARSS does instead</th></tr></thead><tbody>' +
+      G.improve.map(function (r) { return "<tr><td>" + esc(r.before) + cite(r.cite) + "</td><td>" + esc(r.showed) + "</td><td>" + esc(r.ours) + "</td></tr>"; }).join("") + "</tbody></table></div></div></section>";
+    h += '<section class="block">' + blockHead("Each decision, step by step", "Question, evidence, choice, test") + '<ol class="dtrail">' + G.decisions.map(function (d, i) {
+      var settled = /^Settled/.test(d.status);
+      return '<li class="card dstep" id="d-' + d.id + '"><div class="dhead"><span class="story-n">' + (i + 1) + "</span><h3>" + esc(d.q) + '</h3><span class="dmeta">' + statusHTML(settled ? "done" : "progress", d.status) + wpChip(d.wp) + "</span></div>" +
+        '<dl class="dl-trail"><dt>What earlier work showed</dt><dd>' + esc(d.earlier) + cite(d.cite) + "</dd>" +
+        '<dt>What we chose</dt><dd class="choice">' + esc(d.choice) + "</dd><dt>Why</dt><dd>" + esc(d.why) + "</dd>" +
+        "<dt>How we test it</dt><dd>" + esc(d.test) + "</dd><dt>What would change our mind</dt><dd>" + esc(d.change) + "</dd></dl></li>";
+    }).join("") + "</ol></section>";
+    h += '<section class="block">' + blockHead("How each part of the design earns its place") + '<div class="card"><div class="tblwrap"><table class="table"><thead><tr><th></th><th>Part removed</th><th>Experiment</th><th>Question it answers</th></tr></thead><tbody>' +
+      G.ablations.map(function (a) { return '<tr><td class="mono">' + esc(a[0]) + "</td><td>" + esc(a[1]) + "</td><td>" + esc(a[2]) + "</td><td>" + esc(a[3]) + "</td></tr>"; }).join("") +
+      '</tbody></table></div><p class="note">A part that makes no difference when removed is not a contribution, and we will say so.</p></div></section>';
+    return h;
+  }
+
   /* ================================================================ four methods */
   function step(n, title) { return '<div class="step-h"><span class="step-n">' + n + "</span><h2>" + esc(title) + "</h2></div>"; }
   function pageMethods() {
@@ -539,9 +568,10 @@
       '<p class="answer"><b>So which was right?</b> ' + esc(sc.answer) + "</p></section>" +
       '<div class="policies"><section class="card"><span class="k">A method that ignores workload</span><h3>Only looks at alert A</h3><p>' + esc(sc.blind) + "</p></section>" +
       '<section class="card dark"><span class="k">A method that watches workload (ARSS)</span><h3>Also sees how busy the team is</h3><p>' + esc(sc.aware) + "</p></section></div></section>";
-    h += '<section class="block">' + step(2, "Meet the four methods") + '<p class="sub-lead">' + esc(M.intro) + '</p><div class="ladder">' + M.ladder.map(function (r) {
+    h += '<section class="block">' + step(2, "Meet the methods") + '<p class="sub-lead">' + esc(M.intro) + '</p><div class="ladder">' + M.ladder.map(function (r) {
       return '<div class="rung"><span class="l">' + r.k + "</span><h3>" + esc(r.name) + cite(r.cite) + "</h3><dl><dt>How it decides</dt><dd>" + esc(r.decides) + "</dd><dt>How it learns</dt><dd>" + esc(r.learns) +
-        '</dd><dt class="why">Why we test it</dt><dd class="why">' + esc(r.why) + "</dd></dl></div>";
+        "</dd>" + (r.sees ? "<dt>Sees the workload?</dt><dd>" + esc(r.sees) + "</dd>" : "") + (r.algo ? "<dt>What we use</dt><dd>" + esc(r.algo) + "</dd>" : "") +
+        '<dt class="why">Why we test it</dt><dd class="why">' + esc(r.why) + "</dd></dl></div>";
     }).join("") + "</div></section>";
     h += '<section class="block">' + step(3, "Contextual bandit vs. sequential RL") + '<div class="card gfig"><div class="prose">' +
       M.cost.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + M.gamma.map(function (p, i) { return "<p>" + esc(p) + (i === 1 ? cite(M.gamma_cite) : "") + "</p>"; }).join("") +
@@ -549,8 +579,8 @@
       '<figure class="chart nogl"><div class="bars" id="bars" role="img" aria-label="How much a cost counts, by how many alerts later it arrives"></div><div class="bars-x"><span>now</span><span>+1</span><span>+2</span><span>+3</span><span>+4</span><span>+5</span></div>' +
       "<figcaption>How much a cost counts, depending on how many alerts later it arrives. 0.9 is just an example.</figcaption></figure></div>" +
       '<p class="callout">' + esc(M.simpler) + "</p></section>";
-    h += '<section class="block">' + step(4, "What we still need to decide") + '<div class="card"><ul class="ticks open">' + M.open.map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") +
-      '</ul><p class="inline-wp" style="margin-top:16px">' + wpChip("1.5") + "<span>These are settled in work package 1.5. Open it for the full list.</span></p></div></section>";
+    h += '<section class="block">' + step(4, "What we propose (awaiting team sign-off)") + '<div class="card"><ul class="ticks">' + M.open.map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") +
+      '</ul><p class="inline-wp" style="margin-top:16px">' + wpChip("1.5") + '<span>The reasons, and the paper behind each, are on <a href="#/design">Why each choice</a>.</span></p></div></section>';
     return h;
   }
   function drawBars(g) {
@@ -582,14 +612,15 @@
     h += '<section class="block">' + blockHead("The experiment") + '<div class="card"><div class="tblwrap"><div class="xgrid" style="--cols:' + E.profiles.length + '">' +
       '<div class="xc corner"></div>' + E.profiles.map(function (p) { return '<div class="xc ph">' + esc(p) + "</div>"; }).join("") +
       E.methods.map(function (m, i) {
-        return '<div class="xc mh"><span class="l">' + "ABCD"[i] + "</span>" + esc(m) + "</div>" + E.profiles.map(function () { return '<div class="xc cell" aria-label="many runs">× N</div>'; }).join("");
-      }).join("") + '</div></div><p class="note">' + esc(E.grid_note) + "</p></div></section>";
+        return '<div class="xc mh"><span class="l">' + esc((E.method_keys || "ABCDE")[i]) + "</span>" + esc(m) + "</div>" + E.profiles.map(function () { return '<div class="xc cell" aria-label="many runs">× N</div>'; }).join("");
+      }).join("") + '</div></div><p class="note">' + esc(E.grid_note) + "</p>" + (E.ablations_note ? '<p class="note"><b>Ablations.</b> ' + esc(E.ablations_note) + ' <a href="#/design">See which part each one tests</a>.</p>' : "") + "</div></section>";
     h += '<section class="block">' + blockHead("Ground rules") + '<div class="grid g-3">' + E.rules.map(function (p) {
       return '<div class="card"><h3>' + esc(p.h) + "</h3><p>" + esc(p.t) + "</p></div>";
     }).join("") + "</div></section>";
     h += '<section class="block">' + blockHead("What we measure") + '<div class="grid g-11"><div class="card"><h3>Did we stay safe?</h3><ul class="ticks">' +
       E.security.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul></div><div class="card"><h3>Did we save effort?</h3><ul class="ticks">' +
-      E.workload.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul></div></div><p class="callout">' + esc(E.metrics_note) + "</p></section>";
+      E.workload.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul></div></div><p class="callout">' + esc(E.metrics_note) + "</p>" +
+      (E.tradeoff_note ? '<p class="callout">' + esc(E.tradeoff_note) + cite(E.tradeoff_cite) + "</p>" : "") + "</section>";
     h += '<section class="block">' + blockHead("The statistics plan", wpChip("1.6")) + '<div class="card"><p class="sub-lead" style="margin-top:0">' + esc(E.stats_note) + '</p><ol class="plain">' +
       E.stats_tasks.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol></div></section>";
     return h;
@@ -945,6 +976,7 @@
     D.overview.attention.forEach(function (a) { add(a.t, a.title, "overview", "att-" + a.id); });
     D.overview.decisions.forEach(function (a) { add(a.note, a.t, "overview", "dec-" + a.id); });
     D.how.stages.forEach(function (s) { add(s.does, "Step " + s.n + ": " + s.name, "how", "stage-" + s.n); });
+    D.design.decisions.forEach(function (d) { add(d.choice + " " + d.why, d.q, "design", null); });
     D.board.forEach(function (b) { add((D.cards[b.wp] || {}).text || "", "WP" + b.wp + " " + b.title, "roadmap", "wp-" + b.wp); });
     D.literature.papers.forEach(function (p) { add(p.role + " " + ((D.refs[p.key] || {}).apa || ""), p.short, "literature", "paper-" + p.key); });
     D.facts.forEach(function (s) { s.subs.forEach(function (sub) { sub.entries.forEach(function (e) { add(e.text, "Fact " + e.n + " · " + s.title, "facts", "fact-" + e.n); }); }); });
@@ -1000,6 +1032,7 @@
       case "overview": html = pageOverview(); break;
       case "problem": html = pageProblem(); break;
       case "how": html = pageHow(); break;
+      case "design": html = pageDesign(); break;
       case "methods": html = pageMethods(); break;
       case "evaluation": html = pageEvaluation(); break;
       case "literature": html = pageLiterature(); break;
