@@ -15,9 +15,9 @@
   },
   {
    "wp": "1.3",
-   "status": "Not started",
-   "taken": "",
-   "kind": "todo"
+   "status": "In progress (draft cost function, alternatives and sweep plan written 2026-12-08; awaiting team sign-off)",
+   "taken": "Daniyal",
+   "kind": "progress"
   },
   {
    "wp": "1.4",
@@ -27,9 +27,9 @@
   },
   {
    "wp": "1.5",
-   "status": "Not started",
-   "taken": "",
-   "kind": "todo"
+   "status": "In progress (draft decision memo written 2026-12-08; awaiting team sign-off)",
+   "taken": "Daniyal",
+   "kind": "progress"
   },
   {
    "wp": "1.6",
