@@ -9,6 +9,13 @@
 
 ## Overview
 
+**In short.**
+- **Problem.** SOC triage decides what happens to an alert from the alert alone, so the same alert is handled the same way whether the team is idle or overloaded, and when alerts outnumber analysts, serious alerts wait or are dropped by ad-hoc rules.
+- **Our work.** ARSS is a triage layer that decides, for each medium-severity alert, whether it goes to an analyst now or waits, using both the alert's own evidence and the team's live workload, inside fixed safety rules that learning cannot override.
+- **How we test it.** We compare fixed rules, a supervised model, a contextual bandit and reinforcement learning on the same alerts and the same simulated workloads, and remove each part of the design in turn to show which parts matter.
+
+The reasoning behind every design choice, with the earlier work that informed it: [`docs/research/ARSS_Research_Design.md`](docs/research/ARSS_Research_Design.md).
+
 A Security Operations Center (SOC) receives alerts from detection tools and must decide, for each one, what happens next. Existing automation (SIEM correlation rules, SOAR playbooks and machine-learning risk scores) bases that decision on the properties of the alert itself. The same alert is handled the same way whether the team is fully staffed with an empty queue or running a reduced shift with a large backlog.
 
 ARSS adds the missing input. Detection tools and the SIEM already filter out most false positives before an alert reaches ARSS, so its job is deciding which real attacks need a person now. Every alert falls into one of four classes:
@@ -20,7 +27,7 @@ ARSS adds the missing input. Detection tools and the SIEM already filter out mos
 | **Medium-severity attack** | **Escalate** (send to an analyst now) or **Defer** (keep it in the queue for later), based on the alert's risk and the SOC's live workload | Learned triage policy |
 | **High-severity attack** | Sent straight to an analyst, whatever the workload | Fixed **severity floor** |
 
-Whether the triage policy may also close a medium-severity alert automatically is decided in work package WP1.5. ARSS does not perform enforcement actions such as blocking or isolation; those remain with existing tools and are invoked by an analyst.
+Proposed (2026-12-08, pending team sign-off): the learned policy never closes a medium-severity alert. Deferred alerts stay in the queue and are re-decided as the workload changes; one that waits past a time limit is closed by a fixed rule and logged, and counts as a miss if it was a real attack. ARSS does not perform enforcement actions such as blocking or isolation; those remain with existing tools and are invoked by an analyst.
 
 ## Motivation
 
@@ -73,10 +80,14 @@ No method is assumed best in advance. Four methods of increasing adaptivity are 
 | Contextual bandit | The action with the best immediate outcome | After every decision | Is per-decision learning enough? |
 | Sequential RL | Expected cumulative outcome | From sequences of decisions | Does accounting for later effects pay off? |
 
+An extra baseline, a **workload-aware rule** (a defer threshold that rises with the queue, as SOC managers do today), tests whether seeing the workload is enough without learning. Proposed algorithms: LinUCB for the bandit, a DQN-family method for RL.
+
+**Ablations.** Each part of the architecture is removed in turn: the severity floor, the workload input, the re-triage of deferred alerts, and planning ahead (bandit vs. RL).
+
 ## Evaluation Approach (planned)
 
 - **Environment.** No public dataset records SOC workload alongside alerts, so ARSS will be evaluated in a purpose-built discrete-event simulation of a SOC (alert arrivals, analyst shifts, queue dynamics). Each simulator parameter will be traced to a published source or labeled as an assumption. Workload profiles will be fixed before any method is tuned.
-- **Alert stream.** Generated from a labelled public dataset, chosen in work package WP1.4 against stated criteria (labels, closeness to real SIEM alerts, timestamps, size, licence, and whether an alert-understanding model can be trained on it). CIC-IIoT 2025 (685,671 records) is a candidate, not a final choice. The stream will preserve time order, so that no future information reaches an earlier decision.
+- **Alert stream.** Alert content from a labelled public dataset, chosen in work package WP1.4 against stated criteria (labels, closeness to real SIEM alerts, timestamps, size, licence, and whether an alert-understanding model can be trained on it). Proposed: Microsoft's GUIDE dataset (real SOC alerts and incidents graded by analysts) as the main source, with CIC-IIoT 2025 (685,671 network-flow records) to test generalisation. Alert timing comes from the simulator. The stream will preserve time order, so that no future information reaches an earlier decision.
 - **Metrics.** Security (high-severity alerts missed, attacks closed or deferred, review delay for deferred attacks) and workload (alerts escalated per analyst-hour, queue length and age, utilization) will be reported separately and jointly, so that no method can look successful by suppressing alerts.
 
 ## Related Work
