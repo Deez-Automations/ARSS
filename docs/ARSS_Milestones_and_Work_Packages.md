@@ -308,3 +308,19 @@ Save PDFs to `archive/papers/`, which is git-ignored: never redistribute publish
 | 2026-12-03 | Four alert classes. False positives and low-severity attacks are closed by a fixed rule, and low-severity attacks are logged; high-severity attacks go straight to an analyst (severity floor); the learned triage decides only for medium-severity attacks | Team | Detection tools and the SIEM already filter most false positives, so ARSS's job is deciding which real attacks need a human now. The action set for medium alerts (escalate or defer; whether auto-close stays) is settled in WP1.5. Affects WP1.3, WP1.4 task 4 and WP1.5. README, paper draft and progress-update deck updated 2026-12-04; the title-defence deck is left as presented |
 | 2026-12-08 | Research design proposed: medium alerts Escalate/Defer only (no learned close; aged-out deferrals closed by a fixed rule and counted as misses); GUIDE as the main alert source with CIC-IIoT 2025 for generalisation; extra baseline: workload-aware rule; LinUCB as the bandit; DQN-family RL; costs swept as a trade-off curve; four ablations; IDoS and per-analyst routing as future work (alert-flood profile kept); Splunk Free for the prototype | Daniyal (proposed); team sign-off pending | Full reasoning, evidence and tests per choice: `docs/research/ARSS_Research_Design.md`. Settles WP1.4 task 7 in favour of working from the alert. The earlier detector code is not reused |
 | | | | |
+
+---
+
+## 7. Proposed: technical prototypes before the SRS
+*Proposed 2026-12-08; awaiting team sign-off.* The SRS should rest on measured facts, not only on months of research and discussion. Five small prototypes produce those facts. They live in a `prototypes/` folder, are small enough to finish in days, and are not the final system. Each result is written up in `docs/research/` and cited by the SRS. Suggested owners follow the role split in the header.
+
+| # | Prototype | What it proves for the SRS | Needs | Suggested owner |
+|---|---|---|---|---|
+| P1 | Data audit of GUIDE: row counts, alerts per incident, label distribution, categories and attack techniques, time span, missing values | Data requirements; evidence for the severity mapping (WP1.4 task 4) | The GUIDE files | Haider, with Daud |
+| P2 | Alert-stream builder: time-ordered stream, temporal train/test split, an automated test that no future information leaks into training | Data-handling and leakage requirements (WP1.4 task 3, WP1.6) | P1 | Haider |
+| P3 | Minimal simulator: arrivals, analyst shifts, analyst and deferred queues, the four-class rules, baselines A and A+, with automated tests. Numbers are placeholders marked assumption until WP1.2 sources them | The design can be built; measured speed and size for the performance requirements | Nothing to install (standard library only) | Daud |
+| P4 | First alert-understanding model on GUIDE (a simple classifier) | First measured accuracy figure; whether the severity mapping is workable | P1, P2; standard data-science libraries, each verified against its official source before installing | Haider |
+| P5 | Splunk round trip: install Splunk Free locally, send it an alert, read it back through its search interface, write a decision event back | Integration requirements (WP1.7) | A download from Splunk's own site, verified first | Daud |
+
+**Done when:** each prototype has code in `prototypes/`, a short results note, and tests that pass; the SRS requirements that depend on it cite the note.
+
