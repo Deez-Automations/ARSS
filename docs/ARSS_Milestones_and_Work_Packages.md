@@ -52,14 +52,14 @@ M9 Paper + final report + defence
 
 | WP | Title | Milestone | Suggested owner | Assigned to | Status | Deliverable |
 |---|---|---|---|---|---|---|
-| 1.1 | Novelty lock: full-text reads of closest prior work | M1 | Daniyal | Daniyal | In progress (6/8: RADAMS, Jalalvand, Shah 2019, Ghadermazi, Tong, Shah TPDS 2020; also Shah 2018; Shah 2022 and Lázaro 2026 need library access) | `docs/research/WP1.1_Novelty_Lock.md` |
+| 1.1 | Novelty lock: full-text reads of closest prior work | M1 | Daniyal | Daniyal | In progress (7/8: RADAMS, Jalalvand, Shah 2019, Ghadermazi, Tong, Shah TPDS 2020, Shah 2022; also Shah 2018; Lázaro 2026 low priority; revised gap sentence awaits team sign-off) | `docs/research/WP1.1_Novelty_Lock.md` |
 | 1.2 | SOC simulation grounding: dig everything on building the simulated SOC | M1 | Daud | | Not started | `docs/research/WP1.2_SOC_Simulation_Grounding.md` |
 | 1.3 | Reward and outcome design | M1 | Daniyal | | Not started | `docs/research/WP1.3_Reward_Design.md` |
 | 1.4 | Alert stream, severity and risk specification | M1 | Haider | | Not started | `docs/research/WP1.4_Alert_Stream_Spec.md` |
 | 1.5 | Decision-method choices (label, bandit, RL algorithm) | M1 | Daniyal | | Not started | `docs/research/WP1.5_Method_Choices.md` |
 | 1.6 | Evaluation and statistics plan | M1 | Haider | | Not started | `docs/research/WP1.6_Evaluation_Plan.md` |
 | 1.7 | Splunk feasibility check | M1 | Daud | | Not started | `docs/research/WP1.7_Splunk_Feasibility.md` |
-| 1.8 | Paywalled paper retrieval (list in §5) | M1 | Whoever has campus access | Daniyal | In progress (8 in hand incl. TPDS 2020 and published TIFS 2019; still needed: Shah IJIS 2022 via SpringerLink/HEC, Lázaro 2026 from the authors; see §5) | PDFs in `archive/papers/` (git-ignored) |
+| 1.8 | Paywalled paper retrieval (list in §5) | M1 | Whoever has campus access | Daniyal | In progress (9 in hand incl. TPDS 2020, published TIFS 2019 and Shah IJIS 2022 (NSF public-access copy, 2026-12-08); still needed: Lázaro 2026 from the authors; see §5) | PDFs in `archive/papers/` (git-ignored) |
 | 1.9 | *Exploration:* per-analyst alert routing (the "conductor" idea) | M1 (exploratory, not core scope) | Unassigned | | Not started | `docs/research/WP1.9_Analyst_Routing_Exploration.md` |
 
 ---
@@ -145,23 +145,23 @@ M9 Paper + final report + defence
      - timestamps;
      - size;
      - licence;
-     - whether our detector can use it.
+     - whether an alert-understanding model can be trained and tested on it (there is no inherited detector; see task 6).
    - Record the choice and its reasons in §6.
 1. Document what `label3` and `label4` in CIC-IIoT 2025 contain (value counts, meaning) and whether they support severity tiers.
 2. Look at the timestamps: the time span, and the arrival pattern of attack vs. benign records.
 3. Write the **flow → alert conversion rules:** which records become alerts, de-duplication, timing, and the temporal train/test split.
 4. Propose a severity mapping per attack category, with a reason for each tier (ATT&CK tactic as context is allowed).
-5. Define the risk score r. Candidate: category impact × detector probability, mirroring Splunk risk-based alerting.
-6. **Run** the detector ablation (XGBoost alone vs. DNN alone vs. ensemble) and a calibration check (reliability diagram, Brier score) on a held-out set.
+5. Define the risk score r. Candidate: category impact × the alert-understanding model's probability, mirroring Splunk risk-based alerting.
+6. **Alert-understanding model requirements, not an ablation** (changed 2026-12-08). The detector code from an earlier project phase is about a year old and predates four revisions of the research; it is **not reused**, and nothing in ARSS assumes it. The alert-understanding model is built again once the dataset and the input contract (task 7) are fixed. M1 records only what that model must output (category, risk, confidence), the evaluation it must pass (held-out, time-ordered split; per-class recall; a calibration check with a reliability diagram and Brier score) and the candidate model families with reasons. The model choice itself, any ablation and the calibration run move to M2.
 7. **Define the Alert Understanding input contract** (added 2026-12-03, raised by the team).
-   - **The problem:** our detector is trained on raw flow features, which are the SIEM's *input*. A real SIEM sends us only its *output*, the alert. So "recompute a missing or doubtful severity" works only if ARSS can see the evidence behind the alert.
+   - **The problem:** a detector trained on raw flow features learns from the SIEM's *input*. A real SIEM sends us only its *output*, the alert. So "recompute a missing or doubtful severity" works only if ARSS can see the evidence behind the alert.
    - **Option A, alert-only:** estimate category, risk and confidence from the fields the alert itself carries. This needs an alert-level model, not the flow-level detector.
    - **Option B, alert plus evidence:** also fetch the raw events behind each alert. Check in WP1.7 whether Splunk lets us retrieve them.
    - **In the simulator the problem does not arise,** because we generate alerts from labeled records and hold the features. The question only matters for the prototype and for the claim in the paper.
    - Tagging where each value came from (provenance) and the calibration check need no SIEM inputs. They stay under either option.
    - Record the decision in §6. It also feeds the dataset choice in task 0: an alert-level source such as GUIDE fits Option A.
 
-**Deliverable:** the spec document plus the ablation and calibration results.
+**Deliverable:** the spec document, including the alert-understanding model requirements (task 6).
 
 **Done when:** someone else could regenerate the exact alert stream from the spec.
 
@@ -280,7 +280,7 @@ Save PDFs to `archive/papers/`, which is git-ignored: never redistribute publish
 
 | # | Paper | Where | Needed for |
 |---|---|---|---|
-| 0 | **Shah, Ganesan, Jajodia, Cam, "Maintaining the Level of Operational Effectiveness of a CSOC Under Adverse Conditions," Int. J. Inf. Secur. 21, 637–651 (2022), DOI 10.1007/s10207-021-00573-4** (added 2026-12-04) | SpringerLink (not open access) | **WP1.1, highest priority (novelty risk #1):** RL strategy for discarding alerts under overload. Abstract saved in `archive/papers/shah22_ijis_abstract.txt` |
+| 0 | **Shah, Ganesan, Jajodia, Cam, "Maintaining the Level of Operational Effectiveness of a CSOC Under Adverse Conditions," Int. J. Inf. Secur. 21, 637–651 (2022), DOI 10.1007/s10207-021-00573-4** (added 2026-12-04) | SpringerLink (not open access) | **WP1.1, highest priority (novelty risk #1):** RL strategy for discarding alerts under overload. **✅ Obtained 2026-12-08: publisher-typeset version from the NSF Public Access Repository (record 10334197); read in full, WP1.1 §9** |
 | 1 | Shah, Ganesan, Jajodia, Samarati, Cam, "Adaptive Alert Management for Balancing Optimal Performance among Distributed CSOCs Using Reinforcement Learning," IEEE TPDS, 2020 | IEEE Xplore | WP1.1 (novelty risk #2); WP1.2 (their simulation setup). **✅ Downloaded 2026-12-05 (published version)** |
 | 2 | Shah, Ganesan, Jajodia, Cam, "A Two-Step Approach to Optimal Selection of Alerts for Investigation in a CSOC," IEEE TIFS 14(7), 2019 | IEEE Xplore | WP1.1, WP1.2. **✅ Downloaded 2026-12-02 (accepted manuscript); published version 2026-12-05** |
 | 3 | Ghadermazi, Shah, Jajodia, "Machine Learning and Optimization Framework for Efficient Alert Management in a Cybersecurity Operations Center," ACM DTRAP 5(2), 2024 | ACM DL | WP1.1. **✅ Downloaded 2026-12-02** |

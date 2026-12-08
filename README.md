@@ -76,7 +76,7 @@ No method is assumed best in advance. Four methods of increasing adaptivity are 
 ## Evaluation Approach (planned)
 
 - **Environment.** No public dataset records SOC workload alongside alerts, so ARSS will be evaluated in a purpose-built discrete-event simulation of a SOC (alert arrivals, analyst shifts, queue dynamics). Each simulator parameter will be traced to a published source or labeled as an assumption. Workload profiles will be fixed before any method is tuned.
-- **Alert stream.** Generated from a labelled public dataset, chosen in work package WP1.4 against stated criteria (labels, closeness to real SIEM alerts, timestamps, size, licence, and whether our detector can use it). CIC-IIoT 2025 (685,671 records, of which the detector uses 71 numeric features) is a candidate, not a final choice. The stream will preserve time order, so that no future information reaches an earlier decision.
+- **Alert stream.** Generated from a labelled public dataset, chosen in work package WP1.4 against stated criteria (labels, closeness to real SIEM alerts, timestamps, size, licence, and whether an alert-understanding model can be trained on it). CIC-IIoT 2025 (685,671 records) is a candidate, not a final choice. The stream will preserve time order, so that no future information reaches an earlier decision.
 - **Metrics.** Security (high-severity alerts missed, attacks closed or deferred, review delay for deferred attacks) and workload (alerts escalated per analyst-hour, queue length and age, utilization) will be reported separately and jointly, so that no method can look successful by suppressing alerts.
 
 ## Related Work
@@ -127,9 +127,9 @@ The project is in **Milestone 1: Research and Design Resolution**. This mileston
 | M8 Experiments and statistical analysis | Planned |
 | M9 Paper, final report and defence | Planned |
 
-**Implemented so far:** the alert-understanding component from an earlier project phase, a two-stage detector (an XGBoost and neural-network ensemble for attack detection, followed by an attack-category classifier) trained on CIC-IIoT 2025. An ablation and a confidence-calibration check are scheduled under M1.
+**Implemented so far:** nothing of the final system. Code from earlier project phases (including a flow-level detector) predates the current research design and is not reused; every component is built again against the M1 specifications.
 
-**Not yet implemented:** the simulator, the severity floor, the four decision methods and the Splunk prototype.
+**Not yet implemented:** the alert-understanding model, the simulator, the severity floor, the four decision methods and the Splunk prototype.
 
 Full plan, work packages and assignments: [`docs/ARSS_Milestones_and_Work_Packages.md`](docs/ARSS_Milestones_and_Work_Packages.md).
 
@@ -151,7 +151,7 @@ tools/
 
 ## Planned Technology
 
-Python; a Gymnasium-compatible simulation environment; XGBoost and PyTorch for alert understanding; established libraries for contextual bandits and reinforcement learning; Splunk HTTP Event Collector for the prototype. Final algorithm and library choices are made in work package WP1.5.
+Python; a Gymnasium-compatible simulation environment; gradient-boosted trees and/or PyTorch as candidates for alert understanding (chosen in M2); established libraries for contextual bandits and reinforcement learning; Splunk HTTP Event Collector for the prototype. Final algorithm and library choices are made in work package WP1.5.
 
 ## Team
 
