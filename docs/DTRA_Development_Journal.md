@@ -1708,3 +1708,18 @@ Seventeen slides in the format of the revised title-defence deck. It is written 
 - Dashboard citation images now paint over IEEE "Authorized licensed use limited to …" download stamps, which name the licensing institution.
 - Next: TPDS figures/tables pass (stopped mid-run); Shah IJIS 2022 and Lázaro 2026 via the library.
 - TPDS 2020 figures/tables pass completed (WP1.1 §8): one sample run shown, no intervals reported; RL ends near the red line at all three sites but spends 0% of time in red; the paper's Fig. 13 caption mislabels Type 2 as Type 1. README related work now lists Shah 2018 and TPDS 2020.
+
+---
+
+## 📁 SESSION: December 8, 2026 — WP1.1: Shah et al. (2022) read in full; old detector no longer treated as current
+
+### Shah et al. (2022, IJIS), the deciding source
+- Not open access on SpringerLink, but its NSF Public Access Repository record (10334197) serves the publisher-typeset PDF (15 pages, pp. 637–651). Saved as `archive/papers/Shah2022_IJIS_Maintaining_LOE_CSOC.pdf`. Read in full: text, Table 3 by word position, Figures 1–10 by eye; 24 quotes checked against the PDF, 2 more (figure-image labels) checked on the rendered page.
+- **Finding:** the RL decides **how many** alerts to discard each hour; its state is (normalised AvgTTA, normalised queue length, hour). It never looks at an individual alert, and nothing measures what the discarded alerts contained. Evidence shown is one sample run; the 50-run results are asserted, not reported.
+- **For ARSS:** RL-based discarding under overload is now confirmed prior work and must be cited. ARSS's difference holds: a per-alert decision from the alert's evidence plus the live workload, scored on the attacks it lets through. Revised gap sentence at the end of WP1.1 §9, awaiting team sign-off. WP1.1 is now 7 of 8 (Lázaro 2026, low priority, still unread).
+- Facts §4.10, the milestones board (WP1.1, WP1.8, §5 row 0), the dashboard (literature level, novelty note, risk item, new cited passage `shah22-state`) updated.
+
+### Correction: the earlier detector is not part of ARSS
+- The team pointed out that the detector code (XGBoost + neural-network ensemble on CIC-IIoT 2025) is about a year old and predates four revisions of the research. Everything is built again.
+- Removed the claim that the alert-understanding part "already exists" from the README (Project Status, Evaluation Approach, Planned Technology), the dashboard (overview, pipeline step 2, risks, dataset decision) and WP1.4. WP1.4 task 6 is now "write the alert-understanding model requirements"; the model choice, any ablation and the calibration run move to M2.
+- Earlier journal entries and the design walkthrough describing that detector are left as history.
