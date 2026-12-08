@@ -1763,3 +1763,14 @@ Seventeen slides in the format of the revised title-defence deck. It is written 
   - Anchor: IBM's 2025 global average breach cost of $4.44M, verified on ibm.com. The BLS wage is marked unverified because bls.gov refuses automated access, and needs checking in a browser.
 - GUIDE download confirmed with the user: the Kaggle page the paper names (Microsoft account). Files go in `archive/data/guide/` (git-ignored).
 - Next: WP1.4 once GUIDE is on disk; WP1.2 and WP1.6 meanwhile.
+
+### Later on December 8: the whole project explained in plain words
+- **Why:** the team lead asked for a complete, chronological explanation that answers every "why" without buzzwords, so that anyone (including the lead alone) can explain the project: what each paper did, what a bandit and a DQN are, why Jalalvand is cited as 2027, and where each design choice came from.
+- **New:** `docs/ARSS_Project_Explained.md` (ten chapters: the setting, the problem, the market, each paper in plain words, the gap, our idea, escalate/defer and the waiting queue, how we test it, what if it fails, where we are). It is also a new dashboard page, "The full story", linked from Start here.
+- **Honest answers recorded in it:**
+  - Re-deciding waiting alerts and the 4-hour limit are our own design choices (written up 8 Dec), not copied from a paper. Only the 4 h figure is borrowed, from Shah's waiting limit.
+  - A deferral that always ended with a human would only reorder work and leave ARSS close to Shah 2019's solver, so waiting alerts expire by a fixed rule and every expired attack counts as a miss.
+  - Under heavy overload the learned part still influences which alerts expire. That is stated openly, along with how it is measured (the re-deciding ablation).
+  - The pathology study (Rosbach 2024) is a hint from another field, not proof. The real reason for the fixed severity rules is the imbalance in costs. The dashboard and design doc had overstated it and were corrected.
+  - "Changing the reward weights changed which strategy looked best" was too strong for Shah 2022; reworded to "changed the results a lot, and different weightings won on different measures" in the design doc, WP1.3 and the dashboard.
+- **Proposed technical work before the SRS** (milestones §7; five prototypes P1 to P5: GUIDE data audit, alert-stream builder, minimal simulator, first alert model, Splunk round trip). Awaiting team sign-off. P3 needs nothing installed; P4 needs data-science libraries and P5 a Splunk download, each to be verified first.
