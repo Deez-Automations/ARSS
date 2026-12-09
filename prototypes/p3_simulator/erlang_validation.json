@@ -1,0 +1,24 @@
+[
+ {
+  "rho": 0.78,
+  "erlang_c_min": 2.99,
+  "simulated_mean_min": 2.93,
+  "ci95_min": [
+   2.81,
+   3.05
+  ],
+  "theory_inside_ci": true,
+  "relative_difference": -0.02
+ },
+ {
+  "rho": 0.9,
+  "erlang_c_min": 10.96,
+  "simulated_mean_min": 10.64,
+  "ci95_min": [
+   9.75,
+   11.52
+  ],
+  "theory_inside_ci": true,
+  "relative_difference": -0.03
+ }
+]

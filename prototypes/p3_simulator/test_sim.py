@@ -79,5 +79,34 @@ class Rules(unittest.TestCase):
         self.assertLess(busy["medium_investigated_share"], calm["medium_investigated_share"])
 
 
+class QueueingTheory(unittest.TestCase):
+    """Validation against an exact result (WP1.2 question 8): with Poisson arrivals, exponential service and c analysts
+    all working one first-come queue, the mean wait before service is the Erlang C value Wq = C(c, a) / (c*mu - lam)."""
+
+    @staticmethod
+    def erlang_c_wait(lam, mu, c):
+        import math
+        a = lam / mu
+        rho = a / c
+        top = a ** c / math.factorial(c) / (1 - rho)
+        p_wait = top / (sum(a ** k / math.factorial(k) for k in range(c)) + top)
+        return p_wait / (c * mu - lam)
+
+    def test_mean_wait_matches_erlang_c(self):
+        lam, c, review, effort = 30.0, 8, 10.0, 0.8           # alerts/hour, analysts, mean review minutes, effort share
+        mu = 60.0 / (review / effort)                         # services per analyst-hour (busy time = review / effort)
+        prof = {"rate": lambda h: lam, "staff": lambda h: c}
+        mix = {"fp": 0.0, "low": 0.0, "med": 0.0, "high": 1.0}   # every alert goes straight to the analyst queue
+        waits = []
+        for seed in range(3):
+            r = simulate(always_escalate, prof, seed=seed, minutes=60 * DAY, class_mix=mix)
+            waits += [a.start - a.t for a in r.alerts if a.start >= 0 and a.t > 2 * DAY]   # skip a 2-day warm-up
+        sim_wq = sum(waits) / len(waits) / 60.0              # hours
+        theory = self.erlang_c_wait(lam, mu, c)
+        self.assertAlmostEqual(sim_wq, theory, delta=0.10 * theory,
+                               msg=f"simulated Wq {sim_wq * 60:.2f} min vs Erlang C {theory * 60:.2f} min")
+        print(f"  Erlang C check: simulated mean wait {sim_wq * 60:.2f} min, theory {theory * 60:.2f} min, rho {lam / (c * mu):.2f}")
+
+
 if __name__ == "__main__":
     unittest.main()
