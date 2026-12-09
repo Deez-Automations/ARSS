@@ -1850,3 +1850,11 @@ Seventeen slides in the format of the revised title-defence deck. It is written 
 - **Seeds:** the pilot needs very few (paired differences vary by about 2–3%), but P3 has no bursts or disruptions yet, so the plan is at least 30 seeds with a fixed re-estimation rule in M3.
 - **Leakage enforced in code:** P3 policies now receive an `AlertView` that refuses to show ground truth; new test; 13 tests pass; baseline results unchanged.
 - **Review caught one arithmetic slip:** the seeds needed for the 5-min margin are 1, not 3 (3 is for a 1-min margin). Corrected.
+
+### Later on December 9: WP1.7 and WP1.9 drafted; M1 consistency pass
+- **WP1.7** (`docs/research/WP1.7_Splunk_Feasibility.md`): every question answered from P5's working round trip.
+  - Risk-based alerting is an Enterprise Security feature (Splunk docs); ARSS does not need it, because it writes its own probability and severity as fields.
+  - Switching the trial to Free was **not** done without the lead's go-ahead (it may not be reversible and removes the login). Recorded as a test plan with a fallback (file monitoring), plus binding Splunk to localhost first.
+- **WP1.9** (`docs/research/WP1.9_Analyst_Routing_Exploration.md`): prior work assigns groups (sensors, clusters) to analysts once per shift or day, and commercial tools already route cases by load. GUIDE has no analyst identifiers, so per-analyst modelling could not be grounded. Recommendation: future work, with an optional least-busy tag in the demo after M6.
+- **Consistency pass:** "risk score" wording replaced where it described ARSS's own design (README design and methods table, dashboard step 2 and method A, glossary, plain-language story). WP1.4 separated "how likely it is real" from "how urgent it is".
+- **M1 state:** all nine WPs have a draft (WP1.1 at 7 of 8 sources; Lázaro low priority). Every M1 deliverable now awaits the team sign-off session.
