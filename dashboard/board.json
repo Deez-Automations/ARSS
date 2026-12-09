@@ -39,9 +39,9 @@
   },
   {
    "wp": "1.7",
-   "status": "Not started",
-   "taken": "",
-   "kind": "todo"
+   "status": "In progress (draft feasibility note written 2026-12-09 on P5's working round trip; HEC on the Free licence still to test; awaiting team sign-off)",
+   "taken": "Daniyal",
+   "kind": "progress"
   },
   {
    "wp": "1.8",
@@ -51,9 +51,9 @@
   },
   {
    "wp": "1.9",
-   "status": "Not started",
-   "taken": "",
-   "kind": "todo"
+   "status": "In progress (draft exploration note 2026-12-09: recommend future work; awaiting team sign-off)",
+   "taken": "Daniyal",
+   "kind": "progress"
   }
  ]
 }
