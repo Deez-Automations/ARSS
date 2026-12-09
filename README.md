@@ -53,7 +53,7 @@ The four methods are the experiment that answers the question, not a second rese
 Each alert passes through five stages:
 
 1. **Ingest.** Parse, de-duplicate and validate the alert, and normalize it into a common format (Splunk is the primary target platform).
-2. **Understand.** Estimate the alert's attack category, risk score and model confidence.
+2. **Understand.** Estimate two separate things: how likely the alert is a real attack (a calibrated probability), and how urgent it is (severity tier from its category, then its scope). WP1.4 showed these are different questions.
 3. **Fixed rules.** A high-severity alert is escalated immediately (the severity floor); a false positive or low-severity alert is closed, and low-severity attacks are logged. These alerts skip stage 4.
 4. **Triage decision.** For a medium-severity alert, read the alert together with the current SOC workload state and choose Escalate or Defer (whether Auto-Close is also allowed is settled in WP1.5).
 5. **Update.** Update the queue and workload state and log the outcome. The next alert is judged against the updated state.
@@ -75,7 +75,7 @@ No method is assumed best in advance. Four methods of increasing adaptivity are 
 
 | Method | Decides by | Learns | Question it isolates |
 |---|---|---|---|
-| Static threshold | Fixed cutoffs on the risk score | Never | Is learning needed at all? |
+| Static threshold | A fixed cutoff on the alert model's probability | Never | Is learning needed at all? |
 | Supervised classifier | Predicting the right action | Once, from labeled data | Is prediction from past examples enough? |
 | Contextual bandit | The action with the best immediate outcome | After every decision | Is per-decision learning enough? |
 | Sequential RL | Expected cumulative outcome | From sequences of decisions | Does accounting for later effects pay off? |
