@@ -33,9 +33,9 @@
   },
   {
    "wp": "1.6",
-   "status": "Not started",
-   "taken": "",
-   "kind": "todo"
+   "status": "In progress (draft protocol and leakage checklist written 2026-12-09; power pilot run; awaiting team sign-off)",
+   "taken": "Daniyal",
+   "kind": "progress"
   },
   {
    "wp": "1.7",
