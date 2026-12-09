@@ -15,7 +15,7 @@
 - **Decision step:** an alert arrival (event-driven), with the deferred queue re-offered at most once per simulated 5 minutes [ASSUMPTION; WP1.2 may change it].
 
 **Policy input (state), shared by methods C and D so they differ only in how they learn:**
-- *Alert part* (from WP1.4): category, MITRE tactic(s), detector/product group, the alert model's risk score and confidence, and, for a deferred alert, its age.
+- *Alert part* (from WP1.4, tasks 4–5): category, MITRE technique(s), detector, the alert model's calibrated P(true positive), the severity tier and the scope counts (alerts in the incident, impacted entities), and, for a deferred alert, its age. WP1.4 showed that "is it real?" and "how urgent is it?" are different questions, so they enter as separate inputs rather than one risk product.
 - *Workload part* (README, six signals): demand (arrival rate), capacity on shift, backlog (count and oldest age, for both queues), analysts online, utilisation, short-term trend.
 - Methods A and B see only the alert part (they are workload-blind by design); A+ sees the alert's risk and the backlog only.
 
@@ -44,7 +44,7 @@
 
 ## 4. Workload-aware static threshold (baseline A+)
 - **Choice.** Include it.
-- **Definition.** Escalate a medium alert if its risk score ≥ θ(b), where b is the analyst backlog. θ rises linearly from θ_low at the "normal" backlog to θ_high at the "threshold" backlog (the normal/threshold backlog pair is the construct used by Shah et al. 2018, 2020 and 2022; our values come from WP1.2). θ_low, θ_high are tuned on the training scenarios only, like every other method's settings.
+- **Definition.** Escalate a medium alert if its calibrated P(true positive) ≥ θ(b), where b is the analyst backlog (WP1.4 task 5: baselines threshold the probability, not a risk product). θ rises linearly from θ_low at the "normal" backlog to θ_high at the "threshold" backlog (the normal/threshold backlog pair is the construct used by Shah et al. 2018, 2020 and 2022; our values come from WP1.2). θ_low, θ_high are tuned on the training scenarios only, like every other method's settings.
 - **Reason.** It separates "seeing the workload" from "learning". Shah et al. 2022 describe threshold- and utilisation-based discarding as what SOC managers do today (p3), so this is the realistic practice to beat.
 
 ## 5. Adversarial hardening (IDoS)
