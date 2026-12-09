@@ -1,0 +1,70 @@
+{
+ "seeds": 20,
+ "days": 14,
+ "profiles": {
+  "nominal": {
+   "analyst hours": {
+    "baseline_mean": 210.25,
+    "mean_paired_difference": 146.3,
+    "sd_paired_difference": 3.924,
+    "sd_over_baseline": 0.0187,
+    "seeds_needed_for_difference_of": {
+     "5%": 2,
+     "10%": 1
+    }
+   },
+   "missed attacks": {
+    "baseline_mean": 605.95,
+    "mean_paired_difference": -504.4,
+    "sd_paired_difference": 17.212,
+    "sd_over_baseline": 0.0284,
+    "seeds_needed_for_difference_of": {
+     "5%": 4,
+     "10%": 1
+    }
+   },
+   "high-severity attack wait (min)": {
+    "baseline_mean": 0.18,
+    "mean_paired_difference": 0.3,
+    "sd_paired_difference": 0.114,
+    "sd_over_baseline": 0.6483,
+    "seeds_needed_for_difference_of": {
+     "5%": 2036,
+     "10%": 509
+    }
+   }
+  },
+  "holiday": {
+   "analyst hours": {
+    "baseline_mean": 210.06,
+    "mean_paired_difference": 108.11,
+    "sd_paired_difference": 3.708,
+    "sd_over_baseline": 0.0177,
+    "seeds_needed_for_difference_of": {
+     "5%": 2,
+     "10%": 1
+    }
+   },
+   "missed attacks": {
+    "baseline_mean": 605.95,
+    "mean_paired_difference": -405.5,
+    "sd_paired_difference": 19.165,
+    "sd_over_baseline": 0.0316,
+    "seeds_needed_for_difference_of": {
+     "5%": 5,
+     "10%": 2
+    }
+   },
+   "high-severity attack wait (min)": {
+    "baseline_mean": 2.22,
+    "mean_paired_difference": 0.78,
+    "sd_paired_difference": 0.496,
+    "sd_over_baseline": 0.2231,
+    "seeds_needed_for_difference_of": {
+     "5%": 242,
+     "10%": 61
+    }
+   }
+  }
+ }
+}
