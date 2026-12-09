@@ -48,6 +48,24 @@ class Alert:
     deferrals: int = 0
 
 
+class AlertView:
+    """What a policy may see about an alert (WP1.6 leakage checklist): never the ground truth (attack) or the outcome.
+    Reading any other attribute raises, so a policy cannot accidentally use what it would not have at decision time."""
+    __slots__ = ("_a",)
+    VISIBLE = ("id", "t", "cls", "risk", "review", "deferrals")
+
+    def __init__(self, alert):
+        object.__setattr__(self, "_a", alert)
+
+    def __getattr__(self, name):
+        if name in AlertView.VISIBLE:
+            return getattr(object.__getattribute__(self, "_a"), name)
+        raise AttributeError(f"policy may not read '{name}' at decision time")
+
+    def __setattr__(self, name, value):
+        raise AttributeError("policy may not modify the alert")
+
+
 @dataclass
 class State:
     """What a policy may see: the six workload signals of the README plus the two queues."""
@@ -152,7 +170,7 @@ def simulate(policy, profile, seed=0, **overrides):
                 a.outcome = "closed_rule"                      # fixed rule; low is also logged
             elif a.cls == "high":
                 escalate(a)                                    # severity floor
-            elif policy(a, state(now)) == "escalate":
+            elif policy(AlertView(a), state(now)) == "escalate":
                 escalate(a)
             else:
                 a.deferrals += 1
@@ -162,7 +180,7 @@ def simulate(policy, profile, seed=0, **overrides):
             for d in deferred:
                 if now - d.t > cfg["t_max"]:
                     d.outcome = "aged_out"                     # fixed, logged rule
-                elif policy(d, state(now)) == "escalate":
+                elif policy(AlertView(d), state(now)) == "escalate":
                     escalate(d)
                 else:
                     d.deferrals += 1

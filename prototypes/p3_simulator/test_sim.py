@@ -69,6 +69,17 @@ class Rules(unittest.TestCase):
         self.assertLessEqual(r.analyst_minutes / 60.0, budget_h + 1e-9)
         self.assertGreater(metrics(r)["pending_at_end"], 0)   # overload must leave alerts waiting, not vanish
 
+    def test_policy_cannot_see_ground_truth(self):
+        seen = []
+        def peeking(alert, state):
+            try:
+                seen.append(alert.attack)
+            except AttributeError:
+                seen.append("blocked")
+            return "escalate"
+        simulate(peeking, "calm", seed=12, minutes=DAY)
+        self.assertTrue(seen and all(x == "blocked" for x in seen))
+
     def test_attack_waits_are_never_negative(self):
         r = simulate(workload_aware(), "flood", seed=9, minutes=3 * DAY)
         self.assertTrue(all(a.start >= a.t for a in r.alerts if a.start >= 0))
