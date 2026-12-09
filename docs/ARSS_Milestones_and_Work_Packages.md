@@ -324,3 +324,6 @@ Save PDFs to `archive/papers/`, which is git-ignored: never redistribute publish
 
 **Done when:** each prototype has code in `prototypes/`, a short results note, and tests that pass; the SRS requirements that depend on it cite the note.
 
+**Progress:**
+- **P1 done 2026-12-09:** `prototypes/p1_guide_audit/RESULTS.md`. 2.38 million alerts in 1.03 million incidents; grades are per incident; category alone cannot give severity (e.g. 85.5% of Ransomware-category alerts graded benign positive); 88–90% of alerts in the final two weeks; a bonus file of expert queue rankings (9,980 incidents) for checking the severity mapping.
+
