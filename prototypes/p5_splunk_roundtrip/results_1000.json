@@ -1,0 +1,23 @@
+{
+ "splunk_version": "9.4.0",
+ "build": "6b4ebe426ca6",
+ "license": "Trial",
+ "run_id": "751fd71749f8",
+ "alerts_sent": 1000,
+ "alerts_found": 1000,
+ "decisions_written": 1000,
+ "decisions_found": 1000,
+ "alerts_joined_to_decisions": 1000,
+ "decisions": {
+  "defer": 557,
+  "escalate": 443
+ },
+ "seconds": {
+  "hec_send_alerts": 0.022,
+  "alerts_searchable_after": 1.3,
+  "search_read_back": 0.585,
+  "hec_send_decisions": 0.013,
+  "decisions_searchable_after": 1.27
+ },
+ "hec_events_per_second": 45599
+}
