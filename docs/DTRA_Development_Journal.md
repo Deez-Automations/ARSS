@@ -1831,3 +1831,14 @@ Seventeen slides in the format of the revised title-defence deck. It is written 
   - The thresholds are re-confirmed on validation before freezing.
 - **CIC-IIoT:** its labels support severity tiers, but the timestamps can't be used (every benign row on one day, apart from the attacks).
 - **WP1.5 memo aligned:** the baselines threshold the calibrated probability, and the state holds probability, tier and scope separately.
+
+### Later on December 9: WP1.2 drafted, simulator validated against queueing theory
+- **Spec:** `docs/research/WP1.2_SOC_Simulation_Grounding.md`. 20 parameters, each with a source and evidence level or an ASSUMPTION label; four profiles plus a SOC-size check; the simulator design; the validation plan. Awaiting sign-off.
+- **The question that settles the scale:** the papers count different "alerts" (raw IDS alerts, suspicious alerts, alerts after preprocessing). ARSS sits after the SIEM, which is GUIDE's level, so scale comes from GUIDE.
+- **Measured in GUIDE (5,676 organisations, 14 days):**
+  - alerts per organisation per day: median 0.71, 99th percentile 446;
+  - hourly variance ÷ mean: median 4.9;
+  - 62.2% of alerts belong to multi-alert incidents.
+  - Arrivals are about 5× burstier than Poisson, so the simulator generates incidents that bring groups of alerts, not a plain Poisson stream (unlike Shah and Jalalvand).
+- **Validation:** the simulator matches Erlang C inside the 95% interval at loads 0.78 and 0.90 (10 seeds × 60 days). Now a unit test (12 tests pass). Erlang C is kept as a correctness check, not the model, because real arrivals are burstier.
+- **Gaps recorded:** staffing by SOC size, the review-time distribution and the time-of-day profile have no source (ASSUMPTIONs with sensitivity); the 80% and 10,000/day roots are unverified.
