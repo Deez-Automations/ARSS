@@ -362,7 +362,7 @@ if len(story["chapters"]) < 8:
 
 
 # ------------------------------------------------------------------ checks
-for name in ("START", "OVERVIEW", "PROBLEM", "HOW", "DESIGN", "METHODS", "EVALUATION", "LITERATURE", "RISKS", "DISCUSSIONS", "ROADMAP"):
+for name in ("START", "OVERVIEW", "PROBLEM", "HOW", "DESIGN", "MEASURED", "METHODS", "EVALUATION", "LITERATURE", "RISKS", "DISCUSSIONS", "ROADMAP", "DOCUMENTS"):
     walk(getattr(C, name), name)
 
 # every reader-facing citation must exist, and every page image must have been rendered
@@ -382,7 +382,7 @@ def collect(obj):
                 used.add(v)
             else:
                 collect(v)
-for name in ("START", "PROBLEM", "HOW", "DESIGN", "METHODS", "EVALUATION", "LITERATURE", "RISKS", "GLOSSARY"):
+for name in ("START", "PROBLEM", "HOW", "DESIGN", "MEASURED", "METHODS", "EVALUATION", "LITERATURE", "RISKS", "GLOSSARY"):
     collect(getattr(C, name))
 for c in sorted(used):
     if c.startswith("ref:"):
@@ -430,7 +430,7 @@ cites = {k: {"ref": r, "page": pg, "note": note, "quotes": q, **cite_index.get(k
 
 data = {
     "built": date.today().isoformat(), "commit": commit, "repo": C.REPO, "team": C.TEAM, "docs": docs_meta, "nav": C.NAV,
-    "start": C.START, "overview": C.OVERVIEW, "problem": C.PROBLEM, "how": C.HOW, "design": C.DESIGN, "story": story, "methods": C.METHODS, "evaluation": C.EVALUATION,
+    "start": C.START, "overview": C.OVERVIEW, "problem": C.PROBLEM, "how": C.HOW, "design": C.DESIGN, "measured": C.MEASURED, "story": story, "methods": C.METHODS, "evaluation": C.EVALUATION,
     "literature": C.LITERATURE, "risks": C.RISKS, "discussions": C.DISCUSSIONS, "documents": C.DOCUMENTS, "glossary": C.GLOSSARY,
     "roadmap": C.ROADMAP, "factsPage": C.FACTS_PAGE, "referencesPage": C.REFERENCES_PAGE, "refs": refs, "cites": cites,
     "milestones": milestones, "later": later, "board": board, "cards": cards, "papers": papers,

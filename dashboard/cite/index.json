@@ -78,6 +78,13 @@
   "top": 0.2229,
   "page": 4
  },
+ "freitas-rubric": {
+  "img": "freitas-rubric.png",
+  "w": 1224,
+  "h": 1584,
+  "top": 0.1098,
+  "page": 6
+ },
  "rosbach-severity": {
   "img": "rosbach-severity.png",
   "w": 1224,

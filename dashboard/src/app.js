@@ -526,6 +526,20 @@
     return true;
   }
 
+  /* ================================================================ what we've measured */
+  function pageMeasured() {
+    var M = D.measured;
+    var h = head("What we've measured", M.lead);
+    h += '<div class="grid g-11 block first">' + M.items.map(function (it) {
+      var doc = D.docs[it.doc] || {};
+      return '<section class="card mcard"><div class="mhead"><span class="wp static">' + esc(it.tag) + "</span><h3>" + esc(it.h) + "</h3></div>" +
+        '<h4>What we found</h4><ul class="ticks">' + it.found.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" +
+        '<h4>What it changed</h4><p>' + esc(it.changed) + "</p>" +
+        (doc.url ? '<p class="note"><a href="' + esc(doc.url) + '" target="_blank" rel="noopener">Full results and code ' + ext() + "</a></p>" : "") + "</section>";
+    }).join("") + "</div>";
+    return h;
+  }
+
   /* ================================================================ the full story */
   function pageStory() {
     var T = D.story;
@@ -992,6 +1006,7 @@
     D.overview.decisions.forEach(function (a) { add(a.note, a.t, "overview", "dec-" + a.id); });
     D.how.stages.forEach(function (s) { add(s.does, "Step " + s.n + ": " + s.name, "how", "stage-" + s.n); });
     D.design.decisions.forEach(function (d) { add(d.choice + " " + d.why, d.q, "design", null); });
+    D.measured.items.forEach(function (it) { add(it.found.join(" ") + " " + it.changed, it.tag + ": " + it.h, "measured", null); });
     D.story.chapters.forEach(function (c) { c.subs.forEach(function (s) { add(s.html.replace(/<[^>]+>/g, " "), c.title + (s.h ? ": " + s.h : ""), "story", null); }); });
     D.board.forEach(function (b) { add((D.cards[b.wp] || {}).text || "", "WP" + b.wp + " " + b.title, "roadmap", "wp-" + b.wp); });
     D.literature.papers.forEach(function (p) { add(p.role + " " + ((D.refs[p.key] || {}).apa || ""), p.short, "literature", "paper-" + p.key); });
@@ -1049,6 +1064,7 @@
       case "problem": html = pageProblem(); break;
       case "how": html = pageHow(); break;
       case "story": html = pageStory(); break;
+      case "measured": html = pageMeasured(); break;
       case "design": html = pageDesign(); break;
       case "methods": html = pageMethods(); break;
       case "evaluation": html = pageEvaluation(); break;

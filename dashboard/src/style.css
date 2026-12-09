@@ -864,3 +864,9 @@ main .dtrail .card + .card { margin-top: 0; }
 .story-ch .card h3:first-child { margin-top: 0; }
 .story-ch .md p, .story-ch .md li { max-width: 78ch; }
 @media (max-width: 860px) { .toc { grid-template-columns: minmax(0, 1fr); } }
+
+/* What we've measured */
+.mcard h4 { margin: 14px 0 6px; font-size: 13px; color: var(--muted); font-weight: 600; }
+.mhead { display: flex; align-items: center; gap: 10px; }
+.mhead h3 { margin: 0; font-size: 18px; }
+.mcard p { margin: 0; }
