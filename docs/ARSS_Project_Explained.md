@@ -149,7 +149,7 @@ The hypothesis is written so it can fail. If the simple workload-aware rule matc
 ### Where we are
 We are in milestone 1 of 9, research before building. Done: the closest papers are read in full, the gap is stated, and every design choice has a written reason and a test (the decision memos for the cost function and the methods are drafted). Still to do in M1: the team signs off the choices, and the work on the simulator's numbers (WP1.2), the alert data and severity mapping (WP1.4), the statistics plan (WP1.6) and the Splunk check (WP1.7). Nothing of the final system is built, and code from earlier phases of the project is not reused.
 
-### Technical work before the SRS (proposed)
+### Technical work before the SRS (done 9 December)
 We have had months of reading and discussion. The SRS (Software Requirements Specification) should not rest only on that. Before we write it, we build small prototypes whose job is to produce **measured facts** that the requirements can state. Each one is real engineering, small enough to finish in days:
 - **P1. Data audit of GUIDE.** Load the files and report: how many rows, alerts per incident, how the three labels are distributed, which categories and attack techniques appear, the time span, how much is missing. Output: a script and a results table. It feeds the severity mapping and the data requirements.
 - **P2. Alert-stream builder.** Turn the raw rows into a time-ordered stream of alerts with features and labels, split into training and test by time (never randomly), with an automated check that no future information leaks into training. Feeds the data-handling requirements.
@@ -158,3 +158,12 @@ We have had months of reading and discussion. The SRS (Software Requirements Spe
 - **P5. A Splunk round trip.** Install Splunk Free locally, send it an alert, read it back through its interface, and write a decision event back. This settles the integration requirements. It needs a download from Splunk's own site, which we will verify first.
 
 Together, these show we are making real technical progress on the product, not only on the research.
+
+**What they found** (the dashboard's "What we've measured" page has the details):
+- **Real SOC data:** GUIDE holds 2.38 million alerts in 1.03 million incidents. A category that sounds severe is often graded benign, so severity cannot come from the category alone.
+- **A clean, time-ordered alert stream:** split by time and by incident, with leakage checks in code. A first version still let training reach into the test week, which is now fixed.
+- **A first alert model:** AUC 0.81, against 0.61 for the category alone. Its probabilities were badly off for one large group of alerts. Counting each incident once in training fixed most of that (calibration error 0.127 → 0.028).
+- **"Is it real?" is not "how urgent is it?":** against Microsoft's experts, our probability barely beat random at picking what to look at first, while impact tier then scope did about twice as well. So these became two separate inputs.
+- **Real arrivals are bursty:** about five times more clumped than a steady random stream, so the simulator will generate incidents that bring groups of alerts.
+- **A trustworthy simulator:** it matches the exact queueing-theory waiting time (Erlang C) at two loads, and a policy cannot read the right answer.
+- **Splunk works:** 1,000 of 1,000 alerts went in and their decisions came back, about 1.3 seconds from sending to searchable.

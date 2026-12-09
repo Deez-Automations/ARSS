@@ -142,6 +142,8 @@ The project is in **Milestone 1: Research and Design Resolution**. This mileston
 
 **Not yet implemented:** the alert-understanding model, the simulator, the severity floor, the four decision methods and the Splunk prototype.
 
+**Feasibility prototypes (M1, December 2026):** five small prototypes in [`prototypes/`](prototypes/) produced the measured facts the requirements will rest on. They cover an audit of the GUIDE data, a time-ordered alert stream with leakage checks, a first alert model, a simulator validated against queueing theory, and a working Splunk round trip. They are not the final system.
+
 Full plan, work packages and assignments: [`docs/ARSS_Milestones_and_Work_Packages.md`](docs/ARSS_Milestones_and_Work_Packages.md).
 
 ## Repository Structure

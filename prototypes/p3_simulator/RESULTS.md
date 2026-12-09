@@ -20,7 +20,7 @@
 
 Files: `sim.py` (simulator and metrics), `policies.py`, `test_sim.py`, `run.py`, `run_output.txt` (full table), `results.json`.
 
-## Tests (11, all passing)
+## Tests (13, all passing; two added 2026-12-09)
 `python -I -m unittest discover -s prototypes/p3_simulator -v` checks that:
 - runs are reproducible from a seed;
 - every alert is accounted for;
@@ -31,6 +31,8 @@ Files: `sim.py` (simulator and metrics), `policies.py`, `test_sim.py`, `run.py`,
 - no new alert is started beyond the analysts on shift;
 - **analyst time never exceeds what the shift can give**;
 - waits are never negative;
+- a policy cannot read the ground truth (policies receive an `AlertView` that refuses it; added for the WP1.6 leakage checklist);
+- the mean wait matches the exact Erlang C value (added for WP1.2 validation; see `validate_erlang.py`);
 - the workload-aware rule investigates a smaller share of medium alerts when understaffed.
 
 **A bug the tests caught.** The first full run showed one analyst doing 243 hours of review in a 168-hour week. The simulator kept working on the analyst queue after the week ended, so every queued alert was eventually "investigated". The clock now stops at the horizon, alerts still waiting are reported as pending, and the capacity test above guards it.
