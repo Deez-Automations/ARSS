@@ -57,7 +57,7 @@ M9 Paper + final report + defence
 | 1.3 | Reward and outcome design | M1 | Daniyal | Daniyal | In progress (draft cost function, alternatives and sweep plan written 2026-12-08; awaiting team sign-off) | `docs/research/WP1.3_Reward_Design.md` |
 | 1.4 | Alert stream, severity and risk specification | M1 | Haider | Daniyal | In progress (draft spec complete 2026-12-09 with evidence from P1, P2, P4 and the WP1.4 analysis; awaiting team sign-off) | `docs/research/WP1.4_Alert_Stream_Spec.md` |
 | 1.5 | Decision-method choices (label, bandit, RL algorithm) | M1 | Daniyal | Daniyal | In progress (draft decision memo written 2026-12-08; awaiting team sign-off) | `docs/research/WP1.5_Method_Choices.md` |
-| 1.6 | Evaluation and statistics plan | M1 | Haider | | Not started | `docs/research/WP1.6_Evaluation_Plan.md` |
+| 1.6 | Evaluation and statistics plan | M1 | Haider | Daniyal | In progress (draft protocol and leakage checklist written 2026-12-09; power pilot run; awaiting team sign-off) | `docs/research/WP1.6_Evaluation_Plan.md` |
 | 1.7 | Splunk feasibility check | M1 | Daud | | Not started | `docs/research/WP1.7_Splunk_Feasibility.md` |
 | 1.8 | Paywalled paper retrieval (list in §5) | M1 | Whoever has campus access | Daniyal | In progress (9 in hand incl. TPDS 2020, published TIFS 2019 and Shah IJIS 2022 (NSF public-access copy, 2026-12-08); still needed: Lázaro 2026 from the authors; see §5) | PDFs in `archive/papers/` (git-ignored) |
 | 1.9 | *Exploration:* per-analyst alert routing (the "conductor" idea) | M1 (exploratory, not core scope) | Unassigned | | Not started | `docs/research/WP1.9_Analyst_Routing_Exploration.md` |
