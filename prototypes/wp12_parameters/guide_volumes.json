@@ -1,0 +1,46 @@
+{
+ "window_utc": [
+  "2024-06-03 00:00:00+00:00",
+  "2024-06-17 00:00:00+00:00"
+ ],
+ "alerts_in_window": 2282280,
+ "organisations": 5676,
+ "alerts_per_day_per_org": {
+  "p50": 0.71,
+  "p75": 5.29,
+  "p90": 27.18,
+  "p99": 446.2,
+  "mean": 28.72,
+  "max": 24650.4
+ },
+ "incidents_per_day_per_org": {
+  "p50": 0.57,
+  "p75": 3.71,
+  "p90": 17.07,
+  "p99": 231.43,
+  "mean": 12.35,
+  "max": 2879.1
+ },
+ "organisations_by_size": {
+  "under 10 alerts/day": 4651,
+  "10-100": 793,
+  "100-1000": 211,
+  "1000 or more": 21
+ },
+ "hourly_for_orgs_with_at_least_1_alert_per_hour": {
+  "organisations": 616,
+  "index_of_dispersion": {
+   "p25": 2.9,
+   "median": 4.9,
+   "p75": 11.4
+  },
+  "busiest_hour_over_mean": {
+   "median": 7.2,
+   "p90": 16.1
+  },
+  "share_of_hours_with_no_alert": {
+   "median": 0.336
+  }
+ },
+ "share_of_alerts_in_multi_alert_incidents": 0.622
+}
