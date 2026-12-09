@@ -9,9 +9,9 @@
   },
   {
    "wp": "1.2",
-   "status": "Not started",
-   "taken": "",
-   "kind": "todo"
+   "status": "In progress (draft parameter table, profiles and simulator design written 2026-12-09; simulator validated against Erlang C; awaiting team sign-off)",
+   "taken": "Daniyal",
+   "kind": "progress"
   },
   {
    "wp": "1.3",
