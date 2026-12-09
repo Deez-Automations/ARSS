@@ -1,0 +1,182 @@
+{
+ "seeds": 5,
+ "rows": [
+  {
+   "profile": "calm",
+   "policy": "always_escalate",
+   "missed_attacks": 0,
+   "attacks_pending_at_end": 0.2,
+   "analyst_hours": 123.82,
+   "mean_attack_wait_min": 1.14,
+   "medium_investigated_share": 1.0,
+   "max_analyst_queue": 7.4,
+   "cost_J": 146.68
+  },
+  {
+   "profile": "calm",
+   "policy": "A_static(0.5)",
+   "missed_attacks": 92.6,
+   "attacks_pending_at_end": 2.4,
+   "analyst_hours": 89.48,
+   "mean_attack_wait_min": 0.6,
+   "medium_investigated_share": 0.51,
+   "max_analyst_queue": 4.4,
+   "cost_J": 92701.22
+  },
+  {
+   "profile": "calm",
+   "policy": "A+_workload(0.3-0.8)",
+   "missed_attacks": 13.8,
+   "attacks_pending_at_end": 1,
+   "analyst_hours": 105.92,
+   "mean_attack_wait_min": 0.8,
+   "medium_investigated_share": 0.75,
+   "max_analyst_queue": 4.8,
+   "cost_J": 13922.44
+  },
+  {
+   "profile": "calm",
+   "policy": "always_defer",
+   "missed_attacks": 516.4,
+   "attacks_pending_at_end": 11,
+   "analyst_hours": 54.3,
+   "mean_attack_wait_min": 0.22,
+   "medium_investigated_share": 0.0,
+   "max_analyst_queue": 1.8,
+   "cost_J": 516457.82
+  },
+  {
+   "profile": "normal",
+   "policy": "always_escalate",
+   "missed_attacks": 0,
+   "attacks_pending_at_end": 4.6,
+   "analyst_hours": 242.3,
+   "mean_attack_wait_min": 13.18,
+   "medium_investigated_share": 1.0,
+   "max_analyst_queue": 38.4,
+   "cost_J": 657.14
+  },
+  {
+   "profile": "normal",
+   "policy": "A_static(0.5)",
+   "missed_attacks": 184.2,
+   "attacks_pending_at_end": 5,
+   "analyst_hours": 175.74,
+   "mean_attack_wait_min": 3.26,
+   "medium_investigated_share": 0.5,
+   "max_analyst_queue": 11.8,
+   "cost_J": 184489.16
+  },
+  {
+   "profile": "normal",
+   "policy": "A+_workload(0.3-0.8)",
+   "missed_attacks": 30,
+   "attacks_pending_at_end": 1.8,
+   "analyst_hours": 208.36,
+   "mean_attack_wait_min": 5.82,
+   "medium_investigated_share": 0.75,
+   "max_analyst_queue": 12.6,
+   "cost_J": 30409.36
+  },
+  {
+   "profile": "normal",
+   "policy": "always_defer",
+   "missed_attacks": 999.4,
+   "attacks_pending_at_end": 24.2,
+   "analyst_hours": 107.82,
+   "mean_attack_wait_min": 0.88,
+   "medium_investigated_share": 0.0,
+   "max_analyst_queue": 3.6,
+   "cost_J": 999534.64
+  },
+  {
+   "profile": "holiday",
+   "policy": "always_escalate",
+   "missed_attacks": 0,
+   "attacks_pending_at_end": 823.6,
+   "analyst_hours": 134.24,
+   "mean_attack_wait_min": 1003.14,
+   "medium_investigated_share": 0.2,
+   "max_analyst_queue": 1631.4,
+   "cost_J": 14788.32
+  },
+  {
+   "profile": "holiday",
+   "policy": "A_static(0.5)",
+   "missed_attacks": 184.2,
+   "attacks_pending_at_end": 506,
+   "analyst_hours": 134.02,
+   "mean_attack_wait_min": 1067.32,
+   "medium_investigated_share": 0.2,
+   "max_analyst_queue": 620.8,
+   "cost_J": 202170.92
+  },
+  {
+   "profile": "holiday",
+   "policy": "A+_workload(0.3-0.8)",
+   "missed_attacks": 615,
+   "attacks_pending_at_end": 48.8,
+   "analyst_hours": 134.18,
+   "mean_attack_wait_min": 293.24,
+   "medium_investigated_share": 0.2,
+   "max_analyst_queue": 65.4,
+   "cost_J": 620792.58
+  },
+  {
+   "profile": "holiday",
+   "policy": "always_defer",
+   "missed_attacks": 999.4,
+   "attacks_pending_at_end": 27.8,
+   "analyst_hours": 107.32,
+   "mean_attack_wait_min": 44.4,
+   "medium_investigated_share": 0.0,
+   "max_analyst_queue": 19,
+   "cost_J": 1000863.46
+  },
+  {
+   "profile": "flood",
+   "policy": "always_escalate",
+   "missed_attacks": 0,
+   "attacks_pending_at_end": 1.8,
+   "analyst_hours": 266.16,
+   "mean_attack_wait_min": 163.76,
+   "medium_investigated_share": 1.0,
+   "max_analyst_queue": 340,
+   "cost_J": 5619.08
+  },
+  {
+   "profile": "flood",
+   "policy": "A_static(0.5)",
+   "missed_attacks": 203,
+   "attacks_pending_at_end": 5.6,
+   "analyst_hours": 192.48,
+   "mean_attack_wait_min": 70.46,
+   "medium_investigated_share": 0.5,
+   "max_analyst_queue": 186.6,
+   "cost_J": 205492.1
+  },
+  {
+   "profile": "flood",
+   "policy": "A+_workload(0.3-0.8)",
+   "missed_attacks": 137.6,
+   "attacks_pending_at_end": 2.4,
+   "analyst_hours": 215.7,
+   "mean_attack_wait_min": 29.02,
+   "medium_investigated_share": 0.66,
+   "max_analyst_queue": 91.2,
+   "cost_J": 139063.9
+  },
+  {
+   "profile": "flood",
+   "policy": "always_defer",
+   "missed_attacks": 1097.4,
+   "attacks_pending_at_end": 27,
+   "analyst_hours": 117.52,
+   "mean_attack_wait_min": 18.5,
+   "medium_investigated_share": 0.0,
+   "max_analyst_queue": 43,
+   "cost_J": 1098136.34
+  }
+ ],
+ "seconds_per_week": 0.79
+}

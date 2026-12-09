@@ -1,0 +1,20 @@
+5 seeds x 7 simulated days per cell; placeholder parameters [ASSUMPTION]
+profile  policy                        missed_attacks  attacks_pendin   analyst_hours  mean_attack_wa  medium_investi  max_analyst_qu          cost_J
+calm     always_escalate                            0             0.2          123.82            1.14             1.0             7.4          146.68
+calm     A_static(0.5)                           92.6             2.4           89.48             0.6            0.51             4.4        92701.22
+calm     A+_workload(0.3-0.8)                    13.8               1          105.92             0.8            0.75             4.8        13922.44
+calm     always_defer                           516.4              11            54.3            0.22             0.0             1.8       516457.82
+normal   always_escalate                            0             4.6           242.3           13.18             1.0            38.4          657.14
+normal   A_static(0.5)                          184.2               5          175.74            3.26             0.5            11.8       184489.16
+normal   A+_workload(0.3-0.8)                      30             1.8          208.36            5.82            0.75            12.6        30409.36
+normal   always_defer                           999.4            24.2          107.82            0.88             0.0             3.6       999534.64
+holiday  always_escalate                            0           823.6          134.24         1003.14             0.2          1631.4        14788.32
+holiday  A_static(0.5)                          184.2             506          134.02         1067.32             0.2           620.8       202170.92
+holiday  A+_workload(0.3-0.8)                     615            48.8          134.18          293.24             0.2            65.4       620792.58
+holiday  always_defer                           999.4            27.8          107.32            44.4             0.0              19      1000863.46
+flood    always_escalate                            0             1.8          266.16          163.76             1.0             340         5619.08
+flood    A_static(0.5)                            203             5.6          192.48           70.46             0.5           186.6        205492.1
+flood    A+_workload(0.3-0.8)                   137.6             2.4           215.7           29.02            0.66            91.2        139063.9
+flood    always_defer                          1097.4              27          117.52            18.5             0.0              43      1098136.34
+
+speed: 0.79 s per simulated week; 20,608 alerts/s; 35,712 events/s
