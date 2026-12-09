@@ -1,0 +1,52 @@
+{
+ "evidence_rows": 13664829,
+ "alerts": 2339506,
+ "alerts_dropped_no_grade": 44082,
+ "incidents": 1010328,
+ "guide_incidents_in_both_official_files": 0,
+ "alerts_with_more_than_one_category": 0,
+ "cutoff": "2024-06-10 07:34:53+00:00",
+ "train_share_target": 0.7,
+ "by_split": {
+  "excluded_after_cutoff": {
+   "alerts": 147354,
+   "incidents": 2703,
+   "time_min": "2024-06-10 07:34:53+00:00",
+   "time_max": "2024-06-17 13:37:33+00:00",
+   "grade_alerts": {
+    "TruePositive": 103317,
+    "BenignPositive": 30756,
+    "FalsePositive": 13281
+   }
+  },
+  "test": {
+   "alerts": 701852,
+   "incidents": 470866,
+   "time_min": "2024-06-10 07:34:53+00:00",
+   "time_max": "2024-06-17 14:45:38+00:00",
+   "grade_alerts": {
+    "BenignPositive": 320076,
+    "FalsePositive": 211482,
+    "TruePositive": 170294
+   }
+  },
+  "train": {
+   "alerts": 1490300,
+   "incidents": 539462,
+   "time_min": "2023-11-20 16:32:22+00:00",
+   "time_max": "2024-06-10 07:34:52+00:00",
+   "grade_alerts": {
+    "TruePositive": 808166,
+    "BenignPositive": 461987,
+    "FalsePositive": 220147
+   }
+  }
+ },
+ "leakage_checks": {
+  "incidents_on_both_sides": 0,
+  "train_alerts_after_cutoff": 0,
+  "test_alerts_before_cutoff": 0,
+  "excluded_after_cutoff": 147354
+ },
+ "seconds": 885
+}
