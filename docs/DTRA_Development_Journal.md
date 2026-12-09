@@ -1819,3 +1819,15 @@ Seventeen slides in the format of the revised title-defence deck. It is written 
   - The script creates the `arss` index, enables HEC and creates a token, sends real GUIDE test alerts (without grades), reads them back, writes decisions back and joins them: 1,000 of 1,000.
   - Alerts are searchable about 1.3 s after sending. HEC on the Free licence and binding Splunk to localhost are still to do.
 - With P1 and P3 done earlier today, all five proposed prototypes have code, tests or checks, and a results note. The SRS can now cite measured facts.
+
+### Later on December 9: WP1.4 drafted, with three learnings
+- **Spec:** `docs/research/WP1.4_Alert_Stream_Spec.md`, all tasks 0–7, awaiting sign-off. Analysis: `prototypes/wp14_severity/`.
+- **Reviewing as the supervisor would caught my own claim.** P4 said alert types had "switched meaning" over time. The daily data shows the incident-level true-positive share is steady (about 15–33%). The alert-level shift comes from long-running, many-alert incidents in the first part of the snapshot. P2 and P4 notes corrected.
+- **The fix:** count each incident once in training. ECE 0.127 → 0.028, AUC 0.812 → 0.846. Recalibration on the last 48 h adds little. Recorded as a model requirement.
+- **"Is it real?" ≠ "how urgent is it?".** Against Microsoft's expert top-20 picks (499 organisations), our true-positive probability barely beats random (P@10 13.1 vs. 7.3). Impact tier then scope, pre-specified, reaches 36.9. Severity now means urgency (tier and scope) and is a separate input from P(true positive). The four-class rule uses both: High = high-impact and P ≥ 0.5 (736/day, 83% real, against 4,012/day and 25% with category alone).
+- **Honesty notes:**
+  - The paper's baselines were only partly reproduced (different candidate sets), so we compare only between our own orderings.
+  - The expert labels were used once.
+  - The thresholds are re-confirmed on validation before freezing.
+- **CIC-IIoT:** its labels support severity tiers, but the timestamps can't be used (every benign row on one day, apart from the attacks).
+- **WP1.5 memo aligned:** the baselines threshold the calibrated probability, and the state holds probability, tier and scope separately.
