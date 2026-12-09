@@ -21,9 +21,9 @@
   },
   {
    "wp": "1.4",
-   "status": "Not started",
-   "taken": "",
-   "kind": "todo"
+   "status": "In progress (draft spec complete 2026-12-09 with evidence from P1, P2, P4 and the WP1.4 analysis; awaiting team sign-off)",
+   "taken": "Daniyal",
+   "kind": "progress"
   },
   {
    "wp": "1.5",
