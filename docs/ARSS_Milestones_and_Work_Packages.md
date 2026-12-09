@@ -326,4 +326,6 @@ Save PDFs to `archive/papers/`, which is git-ignored: never redistribute publish
 
 **Progress:**
 - **P1 done 2026-12-09:** `prototypes/p1_guide_audit/RESULTS.md`. 2.38 million alerts in 1.03 million incidents; grades are per incident; category alone cannot give severity (e.g. 85.5% of Ransomware-category alerts graded benign positive); 88–90% of alerts in the final two weeks; a bonus file of expert queue rankings (9,980 incidents) for checking the severity mapping.
+- **P3 working 2026-12-09:** `prototypes/p3_simulator/RESULTS.md`. Implements the WP1.5 rules and WP1.3 costs with baselines A and A+; 11 automated tests pass; about 0.8 s per simulated week. Parameters are placeholders until WP1.2 sources them.
+- **P5 under way:** the official Splunk Enterprise 9.4.0 Windows installer is being downloaded from Splunk's own server (download.splunk.com, no account needed), with Splunk's SHA-512 checksum file for verification.
 
