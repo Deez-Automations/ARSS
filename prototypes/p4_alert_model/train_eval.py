@@ -54,7 +54,7 @@ def mitre_matrix(train, test):
 
 
 def numeric(df):
-    x = df[NUM].to_numpy(dtype=np.float64)
+    x = df[NUM].to_numpy(dtype=np.float64, copy=True)   # pandas 3 may return a read-only view; we modify x below
     x[:, :2] = np.log1p(x[:, :2])
     x[:, 4:] = np.log1p(x[:, 4:])
     return x

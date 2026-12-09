@@ -1,0 +1,267 @@
+{
+ "part1_calibration": [
+  {
+   "model": "M1 per-alert",
+   "roc_auc": 0.8117,
+   "average_precision": 0.6331,
+   "brier": 0.1756,
+   "ece_alerts": 0.1267,
+   "ece_incident_weighted": 0.1692,
+   "mean_predicted": 0.3388,
+   "observed_tp_rate": 0.2426,
+   "converged": true,
+   "seconds": 61
+  },
+  {
+   "model": "M2 incident-balanced",
+   "roc_auc": 0.8455,
+   "average_precision": 0.6872,
+   "brier": 0.1241,
+   "ece_alerts": 0.0284,
+   "ece_incident_weighted": 0.0308,
+   "mean_predicted": 0.22,
+   "observed_tp_rate": 0.2426,
+   "converged": true,
+   "seconds": 65
+  },
+  {
+   "model": "M3 incident-balanced + isotonic on last 48 h",
+   "roc_auc": 0.8451,
+   "average_precision": 0.6672,
+   "brier": 0.1212,
+   "ece_alerts": 0.0242,
+   "ece_incident_weighted": 0.0406,
+   "mean_predicted": 0.2359,
+   "observed_tp_rate": 0.2426,
+   "converged": true,
+   "seconds": 50,
+   "recalibration_alerts": 292756
+  }
+ ],
+ "chosen_for_part2": "M3 incident-balanced + isotonic on last 48 h",
+ "part2_severity_classes": [
+  {
+   "fp_cutoff": 0.05,
+   "high_needs_probability": 0.0,
+   "days": 7.3,
+   "classes": {
+    "false_positive": {
+     "alerts": 169153,
+     "per_day": 23174,
+     "tp_rate": 0.008,
+     "share_of_all_tp": 0.008
+    },
+    "high": {
+     "alerts": 29285,
+     "per_day": 4012,
+     "tp_rate": 0.25,
+     "share_of_all_tp": 0.043
+    },
+    "low": {
+     "alerts": 6049,
+     "per_day": 829,
+     "tp_rate": 0.118,
+     "share_of_all_tp": 0.004
+    },
+    "medium": {
+     "alerts": 497365,
+     "per_day": 68140,
+     "tp_rate": 0.323,
+     "share_of_all_tp": 0.945
+    }
+   }
+  },
+  {
+   "fp_cutoff": 0.05,
+   "high_needs_probability": 0.5,
+   "days": 7.3,
+   "classes": {
+    "false_positive": {
+     "alerts": 169153,
+     "per_day": 23174,
+     "tp_rate": 0.008,
+     "share_of_all_tp": 0.008
+    },
+    "high": {
+     "alerts": 5373,
+     "per_day": 736,
+     "tp_rate": 0.828,
+     "share_of_all_tp": 0.026
+    },
+    "low": {
+     "alerts": 6049,
+     "per_day": 829,
+     "tp_rate": 0.118,
+     "share_of_all_tp": 0.004
+    },
+    "medium": {
+     "alerts": 521277,
+     "per_day": 71416,
+     "tp_rate": 0.314,
+     "share_of_all_tp": 0.961
+    }
+   }
+  },
+  {
+   "fp_cutoff": 0.1,
+   "high_needs_probability": 0.0,
+   "days": 7.3,
+   "classes": {
+    "false_positive": {
+     "alerts": 209949,
+     "per_day": 28764,
+     "tp_rate": 0.022,
+     "share_of_all_tp": 0.027
+    },
+    "high": {
+     "alerts": 12617,
+     "per_day": 1729,
+     "tp_rate": 0.495,
+     "share_of_all_tp": 0.037
+    },
+    "low": {
+     "alerts": 2532,
+     "per_day": 347,
+     "tp_rate": 0.23,
+     "share_of_all_tp": 0.003
+    },
+    "medium": {
+     "alerts": 476754,
+     "per_day": 65317,
+     "tp_rate": 0.333,
+     "share_of_all_tp": 0.933
+    }
+   }
+  },
+  {
+   "fp_cutoff": 0.1,
+   "high_needs_probability": 0.5,
+   "days": 7.3,
+   "classes": {
+    "false_positive": {
+     "alerts": 209949,
+     "per_day": 28764,
+     "tp_rate": 0.022,
+     "share_of_all_tp": 0.027
+    },
+    "high": {
+     "alerts": 5373,
+     "per_day": 736,
+     "tp_rate": 0.828,
+     "share_of_all_tp": 0.026
+    },
+    "low": {
+     "alerts": 2532,
+     "per_day": 347,
+     "tp_rate": 0.23,
+     "share_of_all_tp": 0.003
+    },
+    "medium": {
+     "alerts": 483998,
+     "per_day": 66309,
+     "tp_rate": 0.332,
+     "share_of_all_tp": 0.943
+    }
+   }
+  }
+ ],
+ "part3_expert_rankings": {
+  "organisations": 499,
+  "incidents_ranked_by_experts": 9980,
+  "queue_size_median": 162,
+  "queue_size_min": 50,
+  "model_converged": true,
+  "precision_at_k_percent": {
+   "random": {
+    "P@5": 3.7,
+    "P@10": 7.3,
+    "P@20": 14.6
+   },
+   "alert count": {
+    "P@5": 22.9,
+    "P@10": 25.9,
+    "P@20": 30.7
+   },
+   "max severity tier": {
+    "P@5": 18.9,
+    "P@10": 22.8,
+    "P@20": 28.0
+   },
+   "max probability": {
+    "P@5": 11.1,
+    "P@10": 13.1,
+    "P@20": 18.2
+   },
+   "max risk (impact x probability)": {
+    "P@5": 14.2,
+    "P@10": 16.0,
+    "P@20": 20.8
+   },
+   "sum of risk": {
+    "P@5": 18.8,
+    "P@10": 21.9,
+    "P@20": 26.7
+   },
+   "S5 tier, then alert count": {
+    "P@5": 33.9,
+    "P@10": 36.9,
+    "P@20": 40.8
+   },
+   "S6 tier, then impacted entities": {
+    "P@5": 31.6,
+    "P@10": 36.7,
+    "P@20": 43.7
+   },
+   "impacted entities alone": {
+    "P@5": 19.9,
+    "P@10": 26.0,
+    "P@20": 35.2
+   }
+  },
+  "paper_table2_guide": {
+   "random": {
+    "P@5": 5.4,
+    "P@10": 10.9,
+    "P@20": 21.7
+   },
+   "alert count": {
+    "P@5": 20.3,
+    "P@10": 28.1,
+    "P@20": 38.9
+   },
+   "BM25 + cap": {
+    "P@5": 97.8,
+    "P@10": 98.9,
+    "P@20": 99.8
+   }
+  }
+ },
+ "tier_table": {
+  "Impact": "high",
+  "Ransomware": "high",
+  "Exfiltration": "high",
+  "LateralMovement": "high",
+  "CredentialAccess": "high",
+  "CredentialStealing": "high",
+  "PrivilegeEscalation": "high",
+  "InitialAccess": "medium",
+  "Execution": "medium",
+  "Persistence": "medium",
+  "DefenseEvasion": "medium",
+  "CommandAndControl": "medium",
+  "Collection": "medium",
+  "Malware": "medium",
+  "Exploit": "medium",
+  "WebExploit": "medium",
+  "Weaponization": "medium",
+  "SuspiciousActivity": "medium",
+  "Discovery": "low",
+  "UnwantedSoftware": "low"
+ },
+ "impact": {
+  "low": 1.0,
+  "medium": 2.0,
+  "high": 3.0
+ },
+ "seconds": 265
+}
