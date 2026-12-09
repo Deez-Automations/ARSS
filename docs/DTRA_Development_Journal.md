@@ -1774,3 +1774,28 @@ Seventeen slides in the format of the revised title-defence deck. It is written 
   - The pathology study (Rosbach 2024) is a hint from another field, not proof. The real reason for the fixed severity rules is the imbalance in costs. The dashboard and design doc had overstated it and were corrected.
   - "Changing the reward weights changed which strategy looked best" was too strong for Shah 2022; reworded to "changed the results a lot, and different weightings won on different measures" in the design doc, WP1.3 and the dashboard.
 - **Proposed technical work before the SRS** (milestones §7; five prototypes P1 to P5: GUIDE data audit, alert-stream builder, minimal simulator, first alert model, Splunk round trip). Awaiting team sign-off. P3 needs nothing installed; P4 needs data-science libraries and P5 a Splunk download, each to be verified first.
+
+---
+
+## 📁 SESSION: December 9, 2026 — First technical prototypes: GUIDE audit (P1) and a working simulator (P3)
+
+### P1: GUIDE data audit (`prototypes/p1_guide_audit/`)
+- Standard library only, a single pass over 3.5 GB (about 13 minutes over the network share).
+- **Scale:** 13.66M evidence rows, 2.38M alerts (counted as distinct OrgId + IncidentId + AlertId), 1.03M incidents.
+- **Labels:** grades are per incident, and 87.6% of train incidents hold a single alert.
+- **Timing:** 88–90% of alerts fall in the final two weeks (4–17 June 2024). This confirms that timing must come from the simulator.
+- **Category is not severity:** 85.5% of Ransomware-category alerts were graded benign positive, and only 5.5% of Exfiltration alerts true positive. A candidate mapping is recorded for WP1.4, not decided.
+- **Bonus:** the release includes expert queue rankings for 9,980 test incidents in 499 organisations, an independent check for the severity mapping.
+
+### P3: minimal simulator (`prototypes/p3_simulator/`)
+- **Rules implemented:** the WP1.5 rules (four classes, escalate/defer, re-offer every 5 min, 4 h expiry) and the WP1.3 costs.
+- **Policies:** baselines A and A+, plus always-escalate and always-defer.
+- **Profiles:** calm, normal, holiday and flood. All numbers are placeholders marked [ASSUMPTION].
+- **Tests:** 11 automated tests pass. The capacity test caught a real bug: work continued after the simulated week ended (one analyst "doing" 243 h of review in 168 h). Fixed; the clock now stops at the horizon and waiting alerts are reported as pending.
+- **Lesson for the metrics:** on the understaffed profile, always-escalate "misses" nothing yet leaves about 824 attacks waiting at the end of the week, with an average wait of about 17 hours. Misses must always be reported alongside waits and pending attacks, as WP1.3/WP1.6 already plan.
+- **Speed:** about 0.8 s per simulated week (an SRS performance fact).
+
+### P5 started: Splunk without a splunk.com account
+- Splunk's official `docker-splunk` repository (github.com/splunk/docker-splunk) pins version 9.4.0, build 6b4ebe426ca6, and builds its download URLs on download.splunk.com.
+- The Windows installer (801 MB) and its `.sha512` file are reachable there without logging in, so we download from Splunk's own server and verify the checksum and Windows signature before anyone installs.
+- No third-party mirror is used.
