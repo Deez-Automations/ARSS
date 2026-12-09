@@ -1858,3 +1858,16 @@ Seventeen slides in the format of the revised title-defence deck. It is written 
 - **WP1.9** (`docs/research/WP1.9_Analyst_Routing_Exploration.md`): prior work assigns groups (sensors, clusters) to analysts once per shift or day, and commercial tools already route cases by load. GUIDE has no analyst identifiers, so per-analyst modelling could not be grounded. Recommendation: future work, with an optional least-busy tag in the demo after M6.
 - **Consistency pass:** "risk score" wording replaced where it described ARSS's own design (README design and methods table, dashboard step 2 and method A, glossary, plain-language story). WP1.4 separated "how likely it is real" from "how urgent it is".
 - **M1 state:** all nine WPs have a draft (WP1.1 at 7 of 8 sources; Lázaro low priority). Every M1 deliverable now awaits the team sign-off session.
+
+### Later on December 9: dashboard brought up to date with M1's drafts
+- **New page "What we've measured":** eight cards (P1–P5, WP1.2, WP1.4, WP1.6), each listing what was found, what it changed, and a link to the full results and code.
+- **"Why each choice":** four new decisions with their evidence and tests: severity as urgency, separate from "is it real?" (citing the experts' rubric, Freitas et al. 2026 p6); counting each incident once; bursty incident arrivals; how "better" is judged.
+- **Evaluation page:** now shows WP1.6's decided protocol (matched security, 5-min margin, 12 Holm-corrected comparisons, at least 30 paired seeds), the profile names, and new ground rules (Erlang C check, measured burstiness, ground truth hidden from policies).
+- **Risks:** input, dataset, simulator, Splunk and leakage updated to their current state; a new risk on miscalibrated probabilities, fixed in the prototype.
+- **Elsewhere:**
+  - overview: three new decisions waiting (RQ wording, severity, the Splunk Free switch);
+  - "How ARSS works" open items, Start here, glossary (five terms) and the documents list;
+  - README: a prototypes paragraph;
+  - the full story: chapter 10 now reports the results.
+- **Consistency fix:** the P3 note now says 13 tests, not 11.
+- **Build:** 109 source checks (up from 83) and 34 citations; all 17 pages render without errors.
