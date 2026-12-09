@@ -1799,3 +1799,7 @@ Seventeen slides in the format of the revised title-defence deck. It is written 
 - Splunk's official `docker-splunk` repository (github.com/splunk/docker-splunk) pins version 9.4.0, build 6b4ebe426ca6, and builds its download URLs on download.splunk.com.
 - The Windows installer (801 MB) and its `.sha512` file are reachable there without logging in, so we download from Splunk's own server and verify the checksum and Windows signature before anyone installs.
 - No third-party mirror is used.
+- **Splunk installer verified (P5), 9 Dec.** `archive/installers/splunk-9.4.0-6b4ebe426ca6-windows-x64.msi`, 801,480,704 bytes.
+  - **Checksum:** the SHA-512 matches Splunk's published `.sha512` file exactly.
+  - **Signature:** signed by Splunk Inc. (certificate issued by DigiCert). Windows reports the certificate as outside its validity period (2024-03-19 to 2026-08-01) and the file carries no timestamp. That is an expiry warning, not a tampering result, which would show as a hash mismatch.
+  - **Not installed yet:** the team installs it.
