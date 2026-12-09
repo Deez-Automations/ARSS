@@ -1842,3 +1842,11 @@ Seventeen slides in the format of the revised title-defence deck. It is written 
   - Arrivals are about 5× burstier than Poisson, so the simulator generates incidents that bring groups of alerts, not a plain Poisson stream (unlike Shah and Jalalvand).
 - **Validation:** the simulator matches Erlang C inside the 95% interval at loads 0.78 and 0.90 (10 seeds × 60 days). Now a unit test (12 tests pass). Erlang C is kept as a correctness check, not the model, because real arrivals are burstier.
 - **Gaps recorded:** staffing by SOC size, the review-time distribution and the time-of-day profile have no source (ASSUMPTIONs with sensitivity); the 80% and 10,000/day roots are unverified.
+
+### Later on December 9: WP1.6 drafted
+- **Protocol:** `docs/research/WP1.6_Evaluation_Plan.md`. A paired design with common random numbers; 12 confirmatory hypotheses ({A+, C, D} × {A, B} × {holiday, flood}), each an intersection-union test; Holm at 0.05; everything else exploratory.
+- **The pilot changed the design** (`prototypes/wp16_power/`). At default settings, A and A+ sit at different points of the trade-off (A+: about 108–146 more analyst hours, about 405–504 fewer misses), so single-setting comparisons are meaningless. The primary endpoint is analyst hours **at matched security**, read off each method's trade-off curve.
+- **Wording point for the team:** under the severity floor, high-severity alerts cannot be missed, only delayed. H1's safety side is therefore measured as missed attacks plus the waiting time of high-severity attacks (non-inferiority margin δ = 5 min, an absolute margin because those waits are 0.2–2 min). New RQ wording proposed.
+- **Seeds:** the pilot needs very few (paired differences vary by about 2–3%), but P3 has no bursts or disruptions yet, so the plan is at least 30 seeds with a fixed re-estimation rule in M3.
+- **Leakage enforced in code:** P3 policies now receive an `AlertView` that refuses to show ground truth; new test; 13 tests pass; baseline results unchanged.
+- **Review caught one arithmetic slip:** the seeds needed for the 5-min margin are 1, not 3 (3 is for a 1-min margin). Corrected.
