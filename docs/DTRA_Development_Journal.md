@@ -1803,3 +1803,19 @@ Seventeen slides in the format of the revised title-defence deck. It is written 
   - **Checksum:** the SHA-512 matches Splunk's published `.sha512` file exactly.
   - **Signature:** signed by Splunk Inc. (certificate issued by DigiCert). Windows reports the certificate as outside its validity period (2024-03-19 to 2026-08-01) and the file carries no timestamp. That is an expiry warning, not a tampering result, which would show as a hash mismatch.
   - **Not installed yet:** the team installs it.
+
+### Later on December 9: all five prototypes run (P2, P4, P5 added)
+- **Packages:** installed with the team lead's approval into a separate environment (`C:\Users\DEEZ\.venvs\arss`, outside the repo). Exactly the 10 pinned wheels from PyPI's official host; pins in `prototypes/requirements.txt`.
+- **P2, alert stream:**
+  - One row per alert, 2,339,506 graded alerts. GUIDE's official split is not by time, so we pool both files and split by time and by incident at 2024-06-10 07:34 UTC.
+  - The first run let training reach into the test week through the later alerts of long-running incidents (147,354 alerts). These are now excluded, and a test guards it.
+  - The true-positive share falls from 54.2% to 24.3% across the cutoff.
+- **P4, first alert model:**
+  - Logistic regression reaches ROC-AUC 0.811, against 0.614 for a category-only lookup. Gradient boosting reaches 0.792.
+  - Calibration fails for a large group of alerts (79,496 scored 0.7–0.8; 14.7% observed true positive), consistent with the change over time. The alert model must be recalibrated on recent data; this is recorded as an SRS requirement and a WP1.6 point.
+  - Logistic regression hit its iteration limit; noted as a limitation.
+- **P5, Splunk round trip:**
+  - Splunk Enterprise 9.4.0, Trial licence, installed by the team lead; credentials saved outside the repo at the lead's request.
+  - The script creates the `arss` index, enables HEC and creates a token, sends real GUIDE test alerts (without grades), reads them back, writes decisions back and joins them: 1,000 of 1,000.
+  - Alerts are searchable about 1.3 s after sending. HEC on the Free licence and binding Splunk to localhost are still to do.
+- With P1 and P3 done earlier today, all five proposed prototypes have code, tests or checks, and a results note. The SRS can now cite measured facts.
