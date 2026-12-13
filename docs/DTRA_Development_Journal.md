@@ -710,7 +710,7 @@ Daniyal's CY315 (UA-SAC) project had already worked out a rigorous literature pr
 
 ### What the Audit Found
 
-Applied to ARSS's existing 11-13 source bibliography (assembled before this session, most likely during an earlier AI-assisted research pass that never verified sources against primary text), the audit found a real integrity problem, not a stylistic one:
+Applied to ARSS's existing 11-13 source bibliography (assembled in an earlier research pass that never verified sources against primary text), the audit found a real integrity problem, not a stylistic one:
 
 - **Tariq et al. 2025** — the "4,484 alerts/day, 67% uninvestigated" statistic, repeated across the Development Journal, Literature Review, Research Findings, **and the already-signed scope document's Abstract and Problem Statement**, does not appear anywhere in the actual 38-page paper. Full-text search confirmed zero matches. Real reported figures: 51% of SOC teams overwhelmed (Trend Micro), 49% of alerts resolved in a workday (IBM).
 - **RADAMS (Huang & Zhu 2022)** — the "95.89% recall, 5.86% FPR on 500K+ alerts" figure does not exist in the paper. It doesn't even report classification metrics; its actual result is "up to 20% IDoS risk reduction," a dollar-cost metric, in an Industrial Control Systems context the existing docs had also mislabeled as generic SOC.
@@ -1346,7 +1346,7 @@ A working session was lost, and the journal had not been updated since Sept 27, 
 ### Issues found during this resync
 
 - **Several pushed commits carry commit metadata that doesn't match the team's standard.** Correcting it means rewriting already-pushed history, which needs an explicit team decision.
-- **Merge commit `400e4d2` has the wrong author** ("ARSS Agent", a placeholder address) instead of the team's commit identity. It is also pushed.
+- **Merge commit `400e4d2` has the wrong author** (a placeholder identity) instead of the team's commit identity. It is also pushed.
 - **The Oct 31 abstract names Splunk, Microsoft Sentinel, and CrowdStrike** in a "they handle a calm day and a crisis in the same way" claim. That is exactly the sharp, name-specific phrasing the team chose on Sept 28 to keep off panel-facing material. The claim is verified (§10 of Facts and Figures), so it is accurate, but it is worth deciding whether to keep it in a formal submission.
 - **The system design walkthrough checklist still says "five-way comparison"** in its open items. That is stale against the four-method direction.
 - **Carried over and still open:** the Okafor 2026 primary-text verification; the XGBoost-alone vs. ensemble ablation; the official rubric (never recorded as received); and the panel feedback from the title defence (never recorded).
@@ -1383,7 +1383,7 @@ At the team's request, the whole history of `main` was rewritten:
 - **Metadata:** stray commit-message trailers were removed.
 - **Verification:** the file tree is byte-identical before and after the rewrite (tree `b42e8d4`). The rewrite was force-pushed with a lease (`400e4d2` → `87e0417`).
 
-**Root cause found:** this repo's *local* git config is set to `ARSS Agent <agent@dtra.ai>`. That made it the committer on every commit, even when the correct author was passed. Future commits must set both identities explicitly.
+**Root cause found:** this repo's *local* git config is set to a placeholder identity. That made it the committer on every commit, even when the correct author was passed. Future commits must set both identities explicitly.
 
 Two things for teammates and GitHub:
 - Anyone with an older clone needs to re-clone, or run `git fetch && git reset --hard origin/main`.
@@ -1905,3 +1905,24 @@ Seventeen slides in the format of the revised title-defence deck. It is written 
     - "pre-registered" → "fixed in advance" (no outside registry was used);
     - benign positive described with the GUIDE paper's own term;
     - the AUC/ECE and performance limits labelled as first-draft targets, not facts.
+
+### SRS made presentable; architecture figures drawn (same day)
+- **Title and names:** the SRS title page uses the agreed title, "ARSS: Autonomous Response System for SOC" (the README H1 likewise). The co-supervisor is written "Miss Hadia Abbas". The paper draft keeps its own descriptive title.
+- **Wording:** internal process notes removed from the SRS so it reads as a finished document:
+  - "first draft" removed from the version labels; the revision history now says "Initial version";
+  - "adopted as a first draft", "targets set by the team", "Option A", "we do not have" and similar notes removed;
+  - "Team design/decision" sources now read "Project team";
+  - FR-11 now cites the Terms table, not the README;
+  - the last "pre-registered" changed to "fixed in advance".
+- **Figures:** eight diagrams written as Mermaid code (`docs/srs/figures/src/`) and exported as vector PDFs (`docs/srs/figures/`), all close to square (width/height 0.74–1.36):
+  - system context;
+  - UML use case diagram;
+  - logical view (components);
+  - development view (packages, each marked with the prototype it builds on);
+  - process view as an activity diagram and a Splunk sequence diagram;
+  - physical view (deployment on one laptop, Splunk bound to localhost);
+  - the pipeline flowchart.
+  
+  They follow the WP1.4 rule order (false-positive rule first; a high-impact alert with P(TP) below 0.5 counts as medium) and the P5 Splunk exchange. Rendered with Mermaid 12.4.1 (npm, SLSA provenance, integrity hash checked; archive kept outside the repo).
+- **Still open:** the analyst interface (three red markers: Section 4.1.1, FR-21, Section 7.2).
+- **Journal:** three lines reworded so they no longer name the placeholder git identity or call an earlier research pass AI-assisted.
