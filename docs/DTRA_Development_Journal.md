@@ -1933,3 +1933,11 @@ Seventeen slides in the format of the revised title-defence deck. It is written 
   - Lines are thicker (1.5 px, 3 px for the learned policy), and the activity diagram uses proper UML decision nodes with the conditions on the arrows.
   - The use case diagram gained a 5-minute timer actor for UC-03 and dropped the include/extend arrows. The logical view now shows only the decision pipeline; the experiment components appear in the context and development views.
   - Figures now float (`!htbp`) instead of being fixed in place.
+- **Standard notation:** a shape audit found several shapes that broke their standard meaning, all now replaced:
+  - queues were drawn as ISO 5807 "predefined process" boxes and are now plain rectangles;
+  - people were drawn as terminator pills and are now rectangles;
+  - Splunk was a cylinder and is now a rectangle; cylinders remain only for stored data (local disk);
+  - the activity diagram used rectangles and a text pill; it now uses UML (filled start circle, rounded actions, decision diamonds);
+  - the decorative step numbers were removed from the sequence diagram.
+  
+  UML package folders, actors and use-case ellipses were already standard. The thick and dashed borders are the only added conventions; each caption defines them, and Section 7.1 now states the notation.
