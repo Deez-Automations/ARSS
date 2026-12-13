@@ -1,6 +1,6 @@
 # WP1.5 — Decision-Method Choices: Decision Memo
 
-**Status:** Draft 2026-12-08 (Daniyal). Awaiting team sign-off (Daud, Haider); on sign-off, the decision log (§6 of the milestones file) is updated.
+**Status:** Draft 2026-12-08 (Daniyal). **Adopted as the first draft on 2026-12-13 by the team lead**; the team may revise it in review.
 **Format:** one entry per choice: options, choice, reason, what would make us change it. The evidence behind each reason is in `ARSS_Research_Design.md` §4 (decision trail) and the WP1.1 cards; it is not repeated in full here.
 **Scope:** fixes what gets built in M4–M6. Numbers that belong to the simulator (arrival rates, review times, staffing) are set in WP1.2; costs are set in WP1.3.
 
@@ -67,12 +67,12 @@
 Candidates are named only when they are installed (M4), and each is verified then against its official repository and registry record, per the project's supply-chain rule. No package is chosen in this memo.
 
 ## Sign-off checklist for the team session
-- [ ] §0 action set, re-decision and `T_max` = 4 h
-- [ ] §0 state: alert part + workload part, shared by C and D
-- [ ] 1. Outcome-derived label (GUIDE grade)
-- [ ] 2. LinUCB, online in the simulator
-- [ ] 3. DQN family online; CQL offline as stretch; γ fixed before tuning
-- [ ] 4. Workload-aware rule as baseline A+
-- [ ] 5. IDoS future work, flood scenario kept
-- [ ] 6. Supervised + defer threshold as baseline B
-- [ ] 7. Hybrid: hypothesis only
+- [x] §0 action set, re-decision and `T_max` = 4 h
+- [x] §0 state: alert part + workload part, shared by C and D
+- [x] 1. Outcome-derived label (GUIDE grade)
+- [x] 2. LinUCB, online in the simulator
+- [x] 3. DQN family online; CQL offline as stretch; γ fixed before tuning
+- [x] 4. Workload-aware rule as baseline A+
+- [x] 5. IDoS future work, flood scenario kept
+- [x] 6. Supervised + defer threshold as baseline B
+- [x] 7. Hybrid: hypothesis only

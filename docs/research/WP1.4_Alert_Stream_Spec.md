@@ -1,6 +1,6 @@
 # WP1.4 — Alert Stream, Severity and Risk Specification
 
-**Status:** Draft 2026-12-09 (Daniyal). Awaiting team sign-off (owner on the board: Haider).
+**Status:** Draft 2026-12-09 (Daniyal). **Adopted as the first draft on 2026-12-13 by the team lead**; the team may revise it in review.
 **Done when:** someone else could regenerate the exact alert stream from this document. Every step below names the script that does it and the numbers it produced; scripts and results are in `prototypes/`.
 **Evidence base:**
 - P1, the GUIDE audit;
@@ -147,9 +147,9 @@ The four classes use both:
 - One split and one seed per model; this is a specification with evidence, not the study's evaluation.
 
 ## Sign-off checklist
-- [ ] Task 0: GUIDE for content and ground truth; simulator for timing; CIC-IIoT for generalisation only
-- [ ] Task 3: alert stream rules and the temporal split (P2)
-- [ ] Task 4: two questions (real / urgent); four-class rule; tier table; thresholds to re-confirm on validation
-- [ ] Task 5: no single risk product; separate inputs; misses weighted by tier
-- [ ] Task 6: incident-balanced training; calibration reported with every model; readable model first
-- [ ] Task 7: Option A, the alert alone
+- [x] Task 0: GUIDE for content and ground truth; simulator for timing; CIC-IIoT for generalisation only
+- [x] Task 3: alert stream rules and the temporal split (P2)
+- [x] Task 4: two questions (real / urgent); four-class rule; tier table; thresholds to re-confirm on validation
+- [x] Task 5: no single risk product; separate inputs; misses weighted by tier
+- [x] Task 6: incident-balanced training; calibration reported with every model; readable model first
+- [x] Task 7: Option A, the alert alone

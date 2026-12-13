@@ -1,6 +1,6 @@
 # WP1.9 — Exploration: Per-Analyst Alert Routing (the "conductor" idea)
 
-**Status:** Draft 2026-12-09 (Daniyal). Exploratory; it does not change the research question or H1. Awaiting team sign-off.
+**Status:** Draft 2026-12-09 (Daniyal). **Adopted as the first draft on 2026-12-13 by the team lead**; the team may revise it in review.
 **Deliverable:** a recommendation: (a) future work, (b) a post-M6 add-on, or (c) an extra experiment.
 
 ## 1. What prior work models for assignment (question 1)

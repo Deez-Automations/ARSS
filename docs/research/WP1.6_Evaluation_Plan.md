@@ -1,6 +1,6 @@
 # WP1.6 — Evaluation and Statistics Protocol
 
-**Status:** Draft 2026-12-09 (Daniyal). Awaiting team sign-off (owner on the board: Haider).
+**Status:** Draft 2026-12-09 (Daniyal). **Adopted as the first draft on 2026-12-13 by the team lead**; the team may revise it in review.
 **Done when:** the protocol could be handed to an outside reviewer. Everything here is fixed **before** any evaluation run; changes after that point are reported as deviations.
 **Depends on:** WP1.2 (profiles), WP1.3 (costs and sweep), WP1.4 (alert stream and classes), WP1.5 (methods and state). Evidence for the choices below: `prototypes/wp16_power/power_pilot.json`.
 
@@ -28,7 +28,7 @@
 1. **Missed attacks:** true-positive medium alerts that expire unreviewed after `T_max`, weighted by severity tier.
 2. **Waiting time of high-severity attacks:** time from arrival until an analyst starts.
 
-**Proposed wording, for sign-off:** "...without a statistically significant increase in missed attacks or in the waiting time of high-severity attacks..."
+**Adopted wording (2026-12-13):** "...without a statistically significant increase in missed attacks or in the waiting time of high-severity attacks..."
 
 **Primary workload endpoint: analyst hours at matched security.** Comparing methods at one fixed setting is meaningless. In the pilot, at their default settings, A+ used about 108–146 more analyst hours than A and missed about 405–504 fewer attacks: they simply sit at different points of the trade-off. So for each method and seed:
 1. Sweep its operating parameter: the cost weight λ_miss for C and D (WP1.3 grid), the threshold for A, A+ and B, over a grid fixed in advance.
@@ -115,9 +115,9 @@ What a method may see when it decides, and how each rule is enforced:
 - This addresses the weaknesses found in the closest papers: single sample runs, intervals mentioned but not reported, one seed (WP1.1 §§4, 6, 8, 9).
 
 ## Sign-off checklist
-- [ ] Paired design with common random numbers; seed ranges
-- [ ] H1 safety measured as missed attacks plus high-severity waiting; proposed RQ wording
-- [ ] Primary endpoint: analyst hours at matched security
-- [ ] 12 confirmatory hypotheses, intersection-union, Holm at 0.05; margin δ = 5 min
-- [ ] At least 30 seeds, with the M3 re-estimation rule
-- [ ] Metric set and the leakage checklist
+- [x] Paired design with common random numbers; seed ranges
+- [x] H1 safety measured as missed attacks plus high-severity waiting; proposed RQ wording
+- [x] Primary endpoint: analyst hours at matched security
+- [x] 12 confirmatory hypotheses, intersection-union, Holm at 0.05; margin δ = 5 min
+- [x] At least 30 seeds, with the M3 re-estimation rule
+- [x] Metric set and the leakage checklist

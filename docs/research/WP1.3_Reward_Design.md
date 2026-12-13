@@ -1,6 +1,6 @@
 # WP1.3 — Reward and Outcome Design: Cost Function and Sweep Plan
 
-**Status:** Draft 2026-12-08 (Daniyal). Awaiting team sign-off.
+**Status:** Draft 2026-12-08 (Daniyal). **Adopted as the first draft on 2026-12-13 by the team lead**; the team may revise it in review.
 **Depends on:** WP1.5 memo (`WP1.5_Method_Choices.md`) §0 (actions Escalate/Defer, re-decision, `T_max`). Simulator quantities (review time per alert, staffing) come from WP1.2 and appear here only as symbols.
 
 ---
@@ -65,8 +65,8 @@ For each medium alert *i*, with ground truth y_i ∈ {attack, benign} (WP1.5 §1
 - **Alt 4 (rejected): a fixed dollar price list** in the style of RADAMS. Rejected because the values would be uncited and a single list invites "you picked the prices".
 
 ## 6. Sign-off checklist
-- [ ] Units: analyst-hours; four terms; λ_fp off in main runs
-- [ ] Defer scoring (Q3) and the always-defer guard (Q5)
-- [ ] Sweep grid (§4) and main figure
-- [ ] Alt 2 used as a second reading of the same runs
-- [ ] BLS wage confirmed by a person in a browser before any citation
+- [x] Units: analyst-hours; four terms; λ_fp off in main runs
+- [x] Defer scoring (Q3) and the always-defer guard (Q5)
+- [x] Sweep grid (§4) and main figure
+- [x] Alt 2 used as a second reading of the same runs
+- [x] BLS wage confirmed by a person in a browser before any citation

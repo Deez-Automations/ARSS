@@ -1,6 +1,6 @@
 # WP1.2 — SOC Simulation Grounding: Parameters, Profiles and Simulator Design
 
-**Status:** Draft 2026-12-09 (Daniyal). Awaiting team sign-off (owner on the board: Daud).
+**Status:** Draft 2026-12-09 (Daniyal). **Adopted as the first draft on 2026-12-13 by the team lead**; the team may revise it in review.
 **Done when:** every simulator parameter has a source or an explicit [ASSUMPTION] label, and the profile set is ready to be frozen in M3.
 **Evidence used:**
 - The cards in `WP1.1_Novelty_Lock.md`, all read in full with page references: Shah et al. 2018, 2019, 2020, 2022; Jalalvand et al. 2027; Ghadermazi et al. 2024; RADAMS; Tong et al. 2020.
@@ -127,10 +127,10 @@ Each profile is also run at the medium-SOC size (100/day, staffing scaled to the
 - Retrieval candidates for the validation method: Sargent's verification-and-validation tutorial (Journal of Simulation, Taylor & Francis, reachable through HEC), so that §6 cites a methods source and not only our own check.
 
 ## Sign-off checklist
-- [ ] Scale from GUIDE (row 1) and the "which alert" reasoning (§1)
-- [ ] Incident-level, bursty arrival model (rows 2–3)
-- [ ] Review times and staffing (rows 6–13)
-- [ ] Disruption catalogue and flood (rows 14–16)
-- [ ] Four profiles plus the size check (§4)
-- [ ] Event loop wrapped in Gymnasium (§5)
-- [ ] Validation plan (§6)
+- [x] Scale from GUIDE (row 1) and the "which alert" reasoning (§1)
+- [x] Incident-level, bursty arrival model (rows 2–3)
+- [x] Review times and staffing (rows 6–13)
+- [x] Disruption catalogue and flood (rows 14–16)
+- [x] Four profiles plus the size check (§4)
+- [x] Event loop wrapped in Gymnasium (§5)
+- [x] Validation plan (§6)

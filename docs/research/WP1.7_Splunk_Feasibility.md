@@ -1,6 +1,6 @@
 # WP1.7 — Splunk Feasibility Note and Round-Trip Plan
 
-**Status:** Draft 2026-12-09 (Daniyal). Awaiting team sign-off (owner on the board: Daud).
+**Status:** Draft 2026-12-09 (Daniyal). **Adopted as the first draft on 2026-12-13 by the team lead**; the team may revise it in review.
 **Done when:** the team knows exactly which Splunk setup the demo will use.
 **Evidence:**
 - **P5:** a working round trip on a local Splunk (`prototypes/p5_splunk_roundtrip/RESULTS.md`).

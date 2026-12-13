@@ -17,9 +17,9 @@
 ## 1. Milestone map
 
 ```
-M1 Research & design resolution  ◄── CURRENT
+M1 Research & design resolution  (done: first draft, 2026-12-13)
    │  (feeds SRS content and paper §III–§VI)
-   ├──► M2 SRS report + presentation (week 13/14; on hold until the team says go)
+   ├──► M2 SRS report + presentation (week 13/14)  ◄── CURRENT
    ▼
 M3 Simulator v1 (built, tested, profiles frozen)
    ▼
@@ -36,9 +36,9 @@ M9 Paper + final report + defence
 
 | # | Milestone | Exit criteria (all must hold) | Status |
 |---|---|---|---|
-| **M1** | Research & design resolution | Novelty wording final; simulator parameters sourced; reward designed; alert-stream spec written; RL/bandit/label choices decided; evaluation plan written | **CURRENT** |
-| M2 | SRS report + presentation | SRS doc complete per template (justified N/A sections); slides with project background; presented | On hold (team decision 2026-12-01) |
-| M3 | Simulator v1 | Gymnasium env runs end to end on the CIC-IIoT alert stream; invariant tests pass; sanity check vs. queueing theory passes; workload profiles **frozen** | Not started |
+| **M1** | Research & design resolution | Novelty wording final; simulator parameters sourced; reward designed; alert-stream spec written; RL/bandit/label choices decided; evaluation plan written | Done (first draft adopted 2026-12-13) |
+| M2 | SRS report + presentation | SRS doc complete per template (justified N/A sections); slides with project background; presented | **CURRENT** (SRS first draft started 2026-12-13, in LaTeX) |
+| M3 | Simulator v1 | Gymnasium env runs end to end on the GUIDE alert stream (WP1.4); invariant tests pass; sanity check vs. queueing theory passes; workload profiles **frozen** | Not started |
 | M4 | Baselines | Static threshold (+ workload-aware variant, if chosen) and supervised classifier run on all profiles, with outcomes logged | Not started |
 | M5 | Contextual bandit | Chosen bandit runs on all profiles; online vs. offline protocol as decided in M1 | Not started |
 | M6 | Sequential RL | Chosen algorithm trained within a fixed time box; if it fails to converge, that is documented as a result | Not started |
@@ -52,15 +52,15 @@ M9 Paper + final report + defence
 
 | WP | Title | Milestone | Suggested owner | Assigned to | Status | Deliverable |
 |---|---|---|---|---|---|---|
-| 1.1 | Novelty lock: full-text reads of closest prior work | M1 | Daniyal | Daniyal | In progress (7/8: RADAMS, Jalalvand, Shah 2019, Ghadermazi, Tong, Shah TPDS 2020, Shah 2022; also Shah 2018; Lázaro 2026 low priority; revised gap sentence awaits team sign-off) | `docs/research/WP1.1_Novelty_Lock.md` |
-| 1.2 | SOC simulation grounding: dig everything on building the simulated SOC | M1 | Daud | Daniyal | In progress (draft parameter table, profiles and simulator design written 2026-12-09; simulator validated against Erlang C; awaiting team sign-off) | `docs/research/WP1.2_SOC_Simulation_Grounding.md` |
-| 1.3 | Reward and outcome design | M1 | Daniyal | Daniyal | In progress (draft cost function, alternatives and sweep plan written 2026-12-08; awaiting team sign-off) | `docs/research/WP1.3_Reward_Design.md` |
-| 1.4 | Alert stream, severity and risk specification | M1 | Haider | Daniyal | In progress (draft spec complete 2026-12-09 with evidence from P1, P2, P4 and the WP1.4 analysis; awaiting team sign-off) | `docs/research/WP1.4_Alert_Stream_Spec.md` |
-| 1.5 | Decision-method choices (label, bandit, RL algorithm) | M1 | Daniyal | Daniyal | In progress (draft decision memo written 2026-12-08; awaiting team sign-off) | `docs/research/WP1.5_Method_Choices.md` |
-| 1.6 | Evaluation and statistics plan | M1 | Haider | Daniyal | In progress (draft protocol and leakage checklist written 2026-12-09; power pilot run; awaiting team sign-off) | `docs/research/WP1.6_Evaluation_Plan.md` |
-| 1.7 | Splunk feasibility check | M1 | Daud | Daniyal | In progress (draft feasibility note written 2026-12-09 on P5's working round trip; HEC on the Free licence still to test; awaiting team sign-off) | `docs/research/WP1.7_Splunk_Feasibility.md` |
+| 1.1 | Novelty lock: full-text reads of closest prior work | M1 | Daniyal | Daniyal | Done (first draft adopted 2026-12-13: 7 of the 8 listed sources read in full, plus 2 extras; gap sentence adopted; Lázaro 2026 still unread, low priority) | `docs/research/WP1.1_Novelty_Lock.md` |
+| 1.2 | SOC simulation grounding: dig everything on building the simulated SOC | M1 | Daud | Daniyal | Done (first draft adopted 2026-12-13: parameter table, profiles and simulator design; simulator validated against Erlang C) | `docs/research/WP1.2_SOC_Simulation_Grounding.md` |
+| 1.3 | Reward and outcome design | M1 | Daniyal | Daniyal | Done (first draft adopted 2026-12-13: cost function, alternatives and sweep plan) | `docs/research/WP1.3_Reward_Design.md` |
+| 1.4 | Alert stream, severity and risk specification | M1 | Haider | Daniyal | Done (first draft adopted 2026-12-13: alert stream, severity and model requirements) | `docs/research/WP1.4_Alert_Stream_Spec.md` |
+| 1.5 | Decision-method choices (label, bandit, RL algorithm) | M1 | Daniyal | Daniyal | Done (first draft adopted 2026-12-13: decision memo) | `docs/research/WP1.5_Method_Choices.md` |
+| 1.6 | Evaluation and statistics plan | M1 | Haider | Daniyal | Done (first draft adopted 2026-12-13: evaluation protocol and leakage checklist; research question reworded) | `docs/research/WP1.6_Evaluation_Plan.md` |
+| 1.7 | Splunk feasibility check | M1 | Daud | Daniyal | Done (first draft adopted 2026-12-13; HEC on the Free licence still to test before the trial ends) | `docs/research/WP1.7_Splunk_Feasibility.md` |
 | 1.8 | Paywalled paper retrieval (list in §5) | M1 | Whoever has campus access | Daniyal | In progress (9 in hand incl. TPDS 2020, published TIFS 2019 and Shah IJIS 2022 (NSF public-access copy, 2026-12-08); still needed: Lázaro 2026 from the authors; see §5) | PDFs in `archive/papers/` (git-ignored) |
-| 1.9 | *Exploration:* per-analyst alert routing (the "conductor" idea) | M1 (exploratory, not core scope) | Unassigned | Daniyal | In progress (draft exploration note 2026-12-09: recommend future work; awaiting team sign-off) | `docs/research/WP1.9_Analyst_Routing_Exploration.md` |
+| 1.9 | *Exploration:* per-analyst alert routing (the "conductor" idea) | M1 (exploratory, not core scope) | Unassigned | Daniyal | Done (first draft adopted 2026-12-13: recommend future work) | `docs/research/WP1.9_Analyst_Routing_Exploration.md` |
 
 ---
 
@@ -307,6 +307,8 @@ Save PDFs to `archive/papers/`, which is git-ignored: never redistribute publish
 | 2026-12-03 | Per-analyst alert routing ("conductor") recorded as an exploration item (WP1.9), outside core scope | Team | Prior work exists (commercial least-busy routing; GMU and Ghadermazi assignment research); risks include profile gaming and bias |
 | 2026-12-03 | Four alert classes. False positives and low-severity attacks are closed by a fixed rule, and low-severity attacks are logged; high-severity attacks go straight to an analyst (severity floor); the learned triage decides only for medium-severity attacks | Team | Detection tools and the SIEM already filter most false positives, so ARSS's job is deciding which real attacks need a human now. The action set for medium alerts (escalate or defer; whether auto-close stays) is settled in WP1.5. Affects WP1.3, WP1.4 task 4 and WP1.5. README, paper draft and progress-update deck updated 2026-12-04; the title-defence deck is left as presented |
 | 2026-12-08 | Research design proposed: medium alerts Escalate/Defer only (no learned close; aged-out deferrals closed by a fixed rule and counted as misses); GUIDE as the main alert source with CIC-IIoT 2025 for generalisation; extra baseline: workload-aware rule; LinUCB as the bandit; DQN-family RL; costs swept as a trade-off curve; four ablations; IDoS and per-analyst routing as future work (alert-flood profile kept); Splunk Free for the prototype | Daniyal (proposed); team sign-off pending | Full reasoning, evidence and tests per choice: `docs/research/ARSS_Research_Design.md`. Settles WP1.4 task 7 in favour of working from the alert. The earlier detector code is not reused |
+| 2026-12-13 | M1 first-draft decisions adopted: everything proposed in the M1 work packages that the prototypes and analyses supported (dataset, alert stream and split, severity as urgency separate from the true-positive probability, incident-balanced training, four-class rule, escalate/defer with re-decision and 4 h expiry, methods and baselines, costs and sweep, simulator parameters and profiles, evaluation protocol, Splunk setup, routing as future work). Research question reworded: "...without a statistically significant increase in missed attacks or in the waiting time of high-severity attacks..." | Daniyal (team lead) | Recorded as decided for the first SRS draft; the team may revise in review. Supersedes the "proposed" status of the 2026-12-08 row |
+| 2026-12-13 | SRS drafting started, in LaTeX for Overleaf (`docs/srs/`, kept local until submission like the paper draft) | Daniyal (team lead) | Lifts the 2026-12-01 hold |
 | | | | |
 
 ---

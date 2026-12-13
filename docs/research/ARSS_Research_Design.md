@@ -1,6 +1,6 @@
 # ARSS Research Design: Problem, Contributions and the Reasoning Behind Each Choice
 
-**Status:** Proposed 2026-12-08. Agreed by Daniyal; team sign-off pending (Daud, Haider). Items marked *Settled* were decided earlier and are recorded in the decision log of `docs/ARSS_Milestones_and_Work_Packages.md`.
+**Status:** Proposed 2026-12-08; adopted as the first draft on 2026-12-13 by the team lead (the team may revise in review). Items marked *Settled* were decided earlier and are recorded in the decision log of `docs/ARSS_Milestones_and_Work_Packages.md`.
 **Purpose:** one place that states the problem and our work in a fixed, short form, and shows for every design choice what earlier work taught us, what we chose, why, and how the experiment will test it. The panel asked that model and algorithm choices be reasoned, not black boxes; a reviewer asked that the problem statement and our work be normalised into short descriptions used consistently everywhere.
 
 ---
@@ -15,7 +15,7 @@ These sentences are the standard wording. README, dashboard, SRS and paper reuse
 
 **How we test it (one sentence).** We compare fixed rules, a supervised model, a contextual bandit and reinforcement learning on the same alerts and the same simulated workloads, and remove each part of the design in turn to show which parts matter.
 
-**Research question.** To what extent can a triage policy that observes the SOC's live workload reduce analyst review burden during high-load periods, without a statistically significant increase in missed high-severity alerts, compared with workload-blind triage?
+**Research question.** To what extent can a triage policy that observes the SOC's live workload reduce analyst review burden during high-load periods, without a statistically significant increase in missed high-severity alerts, compared with workload-blind triage? *(Wording before 2026-12-13; the adopted wording replaces "missed high-severity alerts" with "missed attacks or ... the waiting time of high-severity attacks", see WP1.6 §2.)*
 
 ---
 
@@ -55,7 +55,7 @@ Each entry: the question, what earlier work showed, our choice, why, how the exp
 - **Why.** Closing stays fixed and auditable; the learned part can only change *when* a person sees an alert. This also keeps us clear of Shah et al. 2022's contribution (RL discarding) and makes the re-decision loop the distinct mechanism.
 - **Test.** Ablation A3 (no re-triage). The miss count includes aged-out attacks.
 - **Would change if.** Shah et al. 2019's carry-over turns out to be a full re-decision of each carried alert; their text is inconsistent on this (WP1.1 §4), so the re-triage claim is checked against it before the paper says "new".
-- **Status.** Proposed.
+- **Status.** Decided (first draft, 2026-12-13).
 
 ### D2. Where do alerts come from? (dataset)
 - **Earlier work.** GUIDE (Freitas et al. 2024, Microsoft) is real SOC data: *"GUIDE includes over 13M pieces of evidence across 33 entity types, encompassing 1.6M alerts and 1M incidents over a two-week period. Each incident is annotated with a ground-truth triage label by customer security analysts"* (p7), labels true positive, benign positive and false positive, telemetry across 6.1k organisations, released under CDLA-2.0 according to the paper (p2). CIC-IIoT 2025 is network flows, not alerts.
@@ -64,14 +64,14 @@ Each entry: the question, what earlier work showed, our choice, why, how the exp
 - **Caveats to handle in WP1.4.** Triage labels are per incident, not per alert; the public column list (Table 4, p10) has no severity column, so severity is mapped from Category, MITRE technique and the incident grade (WP1.4 task 4); the licence is confirmed on the Kaggle page at download.
 - **Test.** Main results on GUIDE content; generalisation check on CIC-IIoT 2025.
 - **Would change if.** The Kaggle licence or fields do not match the paper, or the severity mapping cannot be made defensible.
-- **Status.** Proposed; download pending (Kaggle account).
+- **Status.** Decided (first draft, 2026-12-13); data downloaded 2026-12-08.
 
 ### D3. What is a baseline here, and which ones?
 A **baseline** is a simpler method the proposed one must beat for the result to mean anything. We use three, each removing one ingredient:
 - **B1. Static threshold** (fixed, ignores workload): is anything beyond a hand-set cut-off needed?
 - **B2. Workload-aware rule** (fixed, watches workload): a defer threshold that rises with the queue, the way managers act today. Shah et al. 2022 describe threshold- and utilisation-based strategies as *"currently being used by CSOC managers"* (p3); Shah et al. 2020 take their rule-based baseline from SOC managers. Question: once you can see the workload, is a simple rule enough? This is the baseline the learned methods most need to beat.
 - **B3. Supervised classifier with a defer threshold** (learned from labels, ignores workload): mirrors content-only scoring in industry (Freitas et al. 2026). Supervised learning can only learn from labels, and the label says what the alert *is*, not what the right action is under a given load; so this method is workload-blind by construction. Question: does learning from alert content alone help?
-- **Status.** B1 and B3 Settled (part of the four methods since 7 October); B2 Proposed.
+- **Status.** B1 and B3 settled (part of the four methods since 7 October); B2 decided (first draft, 2026-12-13).
 
 ### D4. The one-step learner: which contextual bandit?
 - **Earlier work.** Li et al. 2010 introduced LinUCB and showed that the confidence bound *"can be computed efficiently in closed form when the payoff model is linear"* (p3). Their offline evaluation of bandits from logs assumes *"that the individual events are i.i.d."* (p5).
@@ -79,7 +79,7 @@ A **baseline** is a simpler method the proposed one must beat for the result to 
 - **Why.** (1) It fills a fixed role in the ladder: a learner that uses outcomes but looks only one step ahead. That role is the decision; LinUCB is a reasonable default instance of it. (2) Its model is linear, so each feature's weight can be read: the panel's "not a black box" request. (3) Closed form makes it cheap and repeatable across many seeds. (4) The i.i.d. assumption is exactly what our persistent backlog breaks; the gap between the bandit and RL measures how much that matters.
 - **Is the reason strong enough to lock?** The *role* is locked by the research question. The specific algorithm is a reasoned default, not proven best: no paper we read compares bandit algorithms on SOC triage.
 - **Would change if.** A quick check shows a linear model clearly underfits the medium-alert features (then a non-linear bandit replaces it, same role).
-- **Status.** Proposed.
+- **Status.** Decided (first draft, 2026-12-13).
 
 ### D5. The planning learner: which reinforcement learning?
 - **Earlier work.** Shah et al. 2022 compared a one-step optimiser with RL that plans ahead: the one-step version *"discarded more alerts than the other strategies"* (p12), while the planning versions discarded fewer (Fig. 10). Their RL used a lookup table that worked only because the state was a few normalised numbers.
@@ -87,13 +87,13 @@ A **baseline** is a simpler method the proposed one must beat for the result to 
 - **Why.** Actions are discrete (Escalate, Defer), which DQN handles directly. Our state includes the alert's features, so a table does not scale; a neural approximator does. Online training is possible because we own the simulator. The offline variant would show that a real SOC could train without letting an agent experiment on live alerts.
 - **Test.** Bandit vs. RL on identical scenarios answers "does planning ahead pay off?" (SQ1).
 - **Would change if.** DQN does not converge within the time box (M6); then the result is reported as such, and a policy-gradient method (PPO) is the fallback.
-- **Status.** Proposed.
+- **Status.** Decided (first draft, 2026-12-13).
 
 ### D6. What does each outcome cost? (reward)
 - **Earlier work.** Shah et al. 2022 show that changing the weighting changes the results a lot (see the table in §3). RADAMS takes its costs from analyst salary and attack loss, without a citation.
 - **Choice.** Four costs: a missed attack (by severity), analyst time per escalation, delay while a real attack waits deferred, and a wasted escalation. Weights are swept; results are shown as a curve of missed attacks against analyst load for every method.
 - **Why.** No single price list is defensible, so we show the whole trade-off and let the reader see where each method sits.
-- **Status.** Proposed (WP1.3 details the values and the sweep).
+- **Status.** Decided (first draft, 2026-12-13); details in WP1.3.
 
 ### D7. Why the severity floor stays fixed
 - **Earlier work (context, not proof).** Rosbach et al. 2024: in a study of 28 pathology experts, time pressure did not increase over-reliance on AI advice but appeared to make the resulting errors more severe. It comes from medicine, not security.
@@ -105,16 +105,16 @@ A **baseline** is a simpler method the proposed one must beat for the result to 
 ### D8. Deliberate alert floods (IDoS)
 - **Earlier work.** RADAMS studies attackers who flood a SOC with cheap feints to hide a real attack.
 - **Choice.** Formal adversarial hardening is future work; an **alert-flood workload profile** is included in the scenarios as a stress test.
-- **Status.** Proposed.
+- **Status.** Decided (first draft, 2026-12-13).
 
 ### D9. Splunk
 - **Facts.** Splunk Free indexes 500 MB a day, does not expire, and has no alerting and no authentication (Splunk's "About Splunk Free" page). Our integration needs neither: ARSS pulls alerts through the search API and writes decisions back as events (HTTP Event Collector if Free allows it, otherwise a file Splunk monitors). Without authentication, the instance stays on localhost. A 60-day Enterprise trial is kept for the final demonstration if a full feature set is needed.
 - **Why it is enough.** The prototype demonstrates the alert-in, decision-out contract; the experiments run in the simulator.
-- **Status.** Proposed (WP1.7 confirms HEC on Free).
+- **Status.** Decided (first draft, 2026-12-13); HEC on Free still to test (WP1.7).
 
 ### D10. Per-analyst routing
 - **Choice.** Future work (WP1.9 records it as an exploration only).
-- **Status.** Proposed.
+- **Status.** Decided (first draft, 2026-12-13).
 
 ---
 
