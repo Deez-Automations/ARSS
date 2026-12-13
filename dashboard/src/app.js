@@ -242,7 +242,7 @@
       if (!x) return null;
       return { kicker: "Step " + x.n + " of 5 · " + statusHTML(x.built ? "done" : "todo", x.built ? "Built" : "Not built"), title: x.name,
         html: "<p>" + esc(x.does) + '</p><dl class="io"><dt>Takes in</dt><dd>' + esc(x.in) + "</dd><dt>Gives out</dt><dd>" + esc(x.out) + "</dd><dt>Status</dt><dd>" + esc(x.status) + "</dd></dl>" +
-          '<h4>Still to work out</h4><ul class="qlist">' + x.open.map(function (o) { return "<li>" + wpChip(o[0]) + "<span>" + esc(o[1]) + "</span></li>"; }).join("") + "</ul>" +
+          '<h4>Decisions and open points</h4><ul class="qlist">' + x.open.map(function (o) { return "<li>" + wpChip(o[0]) + "<span>" + esc(o[1]) + "</span></li>"; }).join("") + "</ul>" +
           (x.why ? "<h4>Why these rules stay fixed</h4><p>" + esc(x.why) + " " + popCite(x.why_cite) + "</p>" : "") };
     }
     if (type === "paper") {
@@ -490,7 +490,7 @@
       else body += '<div class="choose"><p>Your turn. In the study, this is the choice the four methods make and are compared on.</p><div class="acts">' +
         [["Escalate", "Send it to an analyst now"], ["Defer", "Keep it in the queue for later"]].map(function (a) {
           return '<button type="button" class="act' + (W.action === a[0] ? " on" : "") + '" data-act="' + a[0] + '" aria-pressed="' + (W.action === a[0]) + '"><b>' + a[0] + "</b><span>" + a[1] + "</span></button>";
-        }).join("") + '</div><p class="note">Proposed: the learned part only escalates or defers. A deferred alert is decided again as the workload changes; one that waits too long is closed by a fixed rule.</p></div>';
+        }).join("") + '</div><p class="note">Decided: the learned part only escalates or defers. A deferred alert is decided again as the workload changes; one that waits too long is closed by a fixed rule.</p></div>';
     }
     if (W.step === 5) body += '<div class="outcome">' + esc(outcomeText()) + "</div>";
     h += '<div class="walk-body"><div class="walk-text">' + body + "</div>" + workloadPanel(W.state) + "</div>";
@@ -609,7 +609,7 @@
       '<figure class="chart nogl"><div class="bars" id="bars" role="img" aria-label="How much a cost counts, by how many alerts later it arrives"></div><div class="bars-x"><span>now</span><span>+1</span><span>+2</span><span>+3</span><span>+4</span><span>+5</span></div>' +
       "<figcaption>How much a cost counts, depending on how many alerts later it arrives. 0.9 is just an example.</figcaption></figure></div>" +
       '<p class="callout">' + esc(M.simpler) + "</p></section>";
-    h += '<section class="block">' + step(4, "What we propose (awaiting team sign-off)") + '<div class="card"><ul class="ticks">' + M.open.map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") +
+    h += '<section class="block">' + step(4, "What we decided") + '<div class="card"><ul class="ticks">' + M.open.map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") +
       '</ul><p class="inline-wp" style="margin-top:16px">' + wpChip("1.5") + '<span>The reasons, and the paper behind each, are on <a href="#/design">Why each choice</a>.</span></p></div></section>';
     return h;
   }

@@ -1946,3 +1946,10 @@ Seventeen slides in the format of the revised title-defence deck. It is written 
   - the 4-hour limit is counted from the alert's arrival (the code's `now - d.t > t_max`; WP1.5 says "older than T_max"); the activity guard, the T_max glossary entry and FR-10 now say so;
   - the physical-view caption claimed Splunk accepts local connections only. Splunk currently listens on 0.0.0.0 (ports 8000, 8088, 8089), so the caption now states requirement NFR-SEC4 instead (bind before any switch to Free);
   - the sequence caption notes that the alert source in the demonstration is the P5 replay script.
+
+### Dashboard brought up to date (same day)
+- **M2 status:** the start page and overview now say the SRS is written (every template section, 21 functional requirements, measured non-functional requirements, eight UML figures), with the analyst interface the one open item. Two decisions are waiting: the analyst interface (proposed: a Splunk dashboard) and the supervisor's review of the SRS. The Splunk Free decision now notes that Splunk still accepts connections from the network.
+- **Wording:** "first draft", "adopted", "Proposed:" and "awaiting team sign-off" removed from decided items. The stage lists are headed "Decisions and open points", and the costs text now says prices are in analyst-hours (WP1.3 is decided).
+- **Corrected fact:** the platform review covered 13 commercial and open-source platforms, not "13+ commercial"; fixed in the Facts doc (§1.3, now listing all 13), the full story and the Problem page.
+- **Milestones doc:** M2 status updated; two decision-log rows added (SRS complete except the interface; interface proposed); the prototype section is no longer marked "awaiting sign-off"; P3 entry updated to 13 tests and the Erlang C check.
+- **Build:** 104 source checks and 34 citations; seven pages checked in the browser with no errors.

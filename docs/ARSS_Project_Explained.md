@@ -28,7 +28,7 @@ The tools that raise alerts do their job. The trouble starts afterwards, when th
 
 ## 3. What tools on the market do
 
-We checked more than 13 commercial SOC platforms (including Splunk, Microsoft Sentinel, CrowdStrike, IBM QRadar, Elastic and Google SecOps) against their own technical documentation. None of them lets the team's current workload change what happens to an alert. Microsoft's own incident-ranking system, described in a 2026 paper, builds its score from what is inside each incident only. Queue length and analyst availability play no part.
+We checked 13 commercial and open-source SOC platforms (including Splunk, Microsoft Sentinel, CrowdStrike, IBM QRadar, Elastic and Google SecOps) against their own technical documentation. None of them lets the team's current workload change what happens to an alert. Microsoft's own incident-ranking system, described in a 2026 paper, builds its score from what is inside each incident only. Queue length and analyst availability play no part.
 
 ## 4. What researchers have already done
 

@@ -10,7 +10,7 @@
 1.2. Teams resolve only **49%** of alerts assigned to them in a workday. **Source: IBM / Morning Consult (2023), "Global Security Operations Center Study Results"**, as cited by Tariq et al. (ref [86]). Verbatim in Tariq: *"IBM reported that teams were only able to resolve 49% of alerts assigned to them in a workday."*
 — Both figures are **industry surveys cited by Tariq et al., not Tariq's own findings**. Cite the original reports, with Tariq as the review that brings them together. **Correct title (verified 2026-12-02 against the PDF in `archive/`):** S. Tariq, M. Baruwal Chhetri, S. Nepal, C. Paris, "Alert Fatigue in Security Operations Centres: Research Challenges and Opportunities," *ACM Computing Surveys* 57(9), Article 224, April 2025, 38 pp., DOI 10.1145/3723158. The scope document's "Alert Fatigue in SOCs" title is wrong.
 
-1.3. **13+** major commercial SOC platforms checked directly against their own technical documentation — none let current team workload change what happens to an alert. (Splunk, Microsoft Sentinel, CrowdStrike, IBM QRadar, Elastic, Google SecOps, and others, from the project's earlier product-teardown research.)
+1.3. **13** commercial and open-source SOC platforms checked directly against their own technical documentation — none let current team workload change what happens to an alert. (Splunk, Microsoft Sentinel, IBM QRadar, Cortex XSOAR, Google SecOps, CrowdStrike, Elastic Security, Wazuh, TheHive with Cortex, Security Onion, Graylog, OSSIM/AlienVault and Shuffle, from the project's earlier product-teardown research; list in the Development Journal.)
 
 ---
 
