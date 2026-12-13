@@ -1894,3 +1894,14 @@ Seventeen slides in the format of the revised title-defence deck. It is written 
   - the 4+1 views as text, with tables of use cases and components.
 - **Marked as red TODOs:** the user interface (not yet decided; FR-21 kept as "New"), the six figures (to be drawn by the team, each with a specification), names, registration numbers and signatures.
 - **Checks:** no TeX installation locally, so it was checked structurally (braces, environments, references, citation keys, special characters); compile in Overleaf. The bibliography holds 22 verified entries, 20 cited.
+- **SRS accuracy audit (same day).**
+  - All 113 numbers in `docs/srs/main.tex` were searched for in the verified sources (results files, WP docs, Facts, the WP1.1 cards, README). Every one was found, except a LaTeX setting and the team's own targets.
+  - Every qualitative claim was re-checked against its record. The Semperis figures match the press release verbatim. The CIC-IIoT 2025 citation was confirmed on the official UNB CIC page ("DataSense: CIC IIoT dataset 2025").
+  - **Corrected:**
+    - "more than 13 platforms" → 13 commercial and open-source platforms;
+    - "least-busy" → XSOAR's `less-busy-user` assignment mode;
+    - risk-based alerting no longer called "paid" (the source says only that it is part of Enterprise Security);
+    - the Ganesan papers worded as their abstracts allow;
+    - "pre-registered" → "fixed in advance" (no outside registry was used);
+    - benign positive described with the GUIDE paper's own term;
+    - the AUC/ECE and performance limits labelled as first-draft targets, not facts.
