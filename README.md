@@ -175,7 +175,7 @@ Python; a Gymnasium-compatible simulation environment; gradient-boosted trees an
 | Syed Muhammad Daud | 2023677 |
 
 **Supervisor:** Dr. Muhammad Fawad Khan
-**Co-Supervisor:** Ms. Hadia Abbas
+**Co-Supervisor:** Miss Hadia Abbas
 
 BS Cybersecurity, Faculty of Computer Science and Engineering, Ghulam Ishaq Khan Institute of Engineering Sciences and Technology (GIKI).
 
