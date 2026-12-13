@@ -27,7 +27,7 @@ ARSS adds the missing input. Detection tools and the SIEM already filter out mos
 | **Medium-severity attack** | **Escalate** (send to an analyst now) or **Defer** (keep it in the queue for later), based on the alert's risk and the SOC's live workload | Learned triage policy |
 | **High-severity attack** | Sent straight to an analyst, whatever the workload | Fixed **severity floor** |
 
-Proposed (2026-12-08, pending team sign-off): the learned policy never closes a medium-severity alert. Deferred alerts stay in the queue and are re-decided as the workload changes; one that waits past a time limit is closed by a fixed rule and logged, and counts as a miss if it was a real attack. ARSS does not perform enforcement actions such as blocking or isolation; those remain with existing tools and are invoked by an analyst.
+Decided (first draft, 2026-12-13): the learned policy never closes a medium-severity alert. Deferred alerts stay in the queue and are re-decided as the workload changes; one that waits past a time limit is closed by a fixed rule and logged, and counts as a miss if it was a real attack. ARSS does not perform enforcement actions such as blocking or isolation; those remain with existing tools and are invoked by an analyst.
 
 ## Motivation
 
@@ -37,14 +37,14 @@ Prior research has brought analyst capacity into alert handling in several ways,
 
 ## Research Question
 
-**RQ.** To what extent can a triage policy that observes the SOC's live workload reduce analyst review burden during high-load periods, without a statistically significant increase in missed high-severity alerts, compared with workload-blind triage?
+**RQ.** To what extent can a triage policy that observes the SOC's live workload reduce analyst review burden during high-load periods, without a statistically significant increase in missed attacks or in the waiting time of high-severity attacks, compared with workload-blind triage?
 
 - **SQ1. How much adaptivity is needed?** Compare a fixed rule, a supervised classifier, a contextual bandit and sequential reinforcement learning under the same conditions.
 - **SQ2. Does it hold across workload levels?** Repeat the comparison under calm, normal and understaffed (for example, holiday) workload profiles in the simulated SOC.
 
 The four methods are the experiment that answers the question, not a second research aim.
 
-**Hypothesis (H1).** A workload-adaptive triage policy reduces analyst review burden during high-load periods without a statistically significant increase in missed high-severity alerts, relative to workload-blind baselines. The hypothesis is stated so that it can be rejected. A result in which a simpler method performs as well as a more complex one is a valid answer to SQ1.
+**Hypothesis (H1).** A workload-adaptive triage policy reduces analyst review burden during high-load periods without a statistically significant increase in missed attacks or in the waiting time of high-severity attacks, relative to workload-blind baselines. (Reworded 2026-12-13: under the severity floor, high-severity alerts always reach an analyst, so they can be delayed but not missed.) The hypothesis is stated so that it can be rejected. A result in which a simpler method performs as well as a more complex one is a valid answer to SQ1.
 
 ## System Design
 
@@ -80,14 +80,14 @@ No method is assumed best in advance. Four methods of increasing adaptivity are 
 | Contextual bandit | The action with the best immediate outcome | After every decision | Is per-decision learning enough? |
 | Sequential RL | Expected cumulative outcome | From sequences of decisions | Does accounting for later effects pay off? |
 
-An extra baseline, a **workload-aware rule** (a defer threshold that rises with the queue, as SOC managers do today), tests whether seeing the workload is enough without learning. Proposed algorithms: LinUCB for the bandit, a DQN-family method for RL.
+An extra baseline, a **workload-aware rule** (a defer threshold that rises with the queue, as SOC managers do today), tests whether seeing the workload is enough without learning. Chosen algorithms (first draft): LinUCB for the bandit, a DQN-family method for RL.
 
 **Ablations.** Each part of the architecture is removed in turn: the severity floor, the workload input, the re-triage of deferred alerts, and planning ahead (bandit vs. RL).
 
 ## Evaluation Approach (planned)
 
 - **Environment.** No public dataset records SOC workload alongside alerts, so ARSS will be evaluated in a purpose-built discrete-event simulation of a SOC (alert arrivals, analyst shifts, queue dynamics). Each simulator parameter will be traced to a published source or labeled as an assumption. Workload profiles will be fixed before any method is tuned.
-- **Alert stream.** Alert content from a labelled public dataset, chosen in work package WP1.4 against stated criteria (labels, closeness to real SIEM alerts, timestamps, size, licence, and whether an alert-understanding model can be trained on it). Proposed: Microsoft's GUIDE dataset (real SOC alerts and incidents graded by analysts) as the main source, with CIC-IIoT 2025 (685,671 network-flow records) to test generalisation. Alert timing comes from the simulator. The stream will preserve time order, so that no future information reaches an earlier decision.
+- **Alert stream.** Alert content from a labelled public dataset, chosen in work package WP1.4 against stated criteria (labels, closeness to real SIEM alerts, timestamps, size, licence, and whether an alert-understanding model can be trained on it). Microsoft's GUIDE dataset (real SOC alerts and incidents graded by analysts) is the main source, with CIC-IIoT 2025 (685,671 network-flow records) to test generalisation. Alert timing comes from the simulator. The stream will preserve time order, so that no future information reaches an earlier decision.
 - **Metrics.** Security (high-severity alerts missed, attacks closed or deferred, review delay for deferred attacks) and workload (alerts escalated per analyst-hour, queue length and age, utilization) will be reported separately and jointly, so that no method can look successful by suppressing alerts.
 
 ## Related Work

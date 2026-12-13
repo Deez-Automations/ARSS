@@ -1,6 +1,6 @@
 # ARSS explained from zero
 
-This is the whole project in the order we worked it out. Read it top to bottom and every "why" is answered where it comes up. No background in security or machine learning is assumed; each technical word is explained the first time it appears. Everything marked *proposed* is awaiting the team's sign-off.
+This is the whole project in the order we worked it out. Read it top to bottom and every "why" is answered where it comes up. No background in security or machine learning is assumed; each technical word is explained the first time it appears. The design choices were adopted as a first draft on 13 December 2026; the team may still revise them in review.
 
 ## 1. The setting: what a SOC is and what an alert is
 
