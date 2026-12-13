@@ -46,8 +46,15 @@ def dashboard(label, desc, rows):
 
 
 A = f"index=arss sourcetype=arss:alert {RUN}"
-DEC = f"index=arss sourcetype=arss:decision {RUN}"
-WL = f"index=arss sourcetype=arss:workload {RUN}"
+DEC_ALL = f"index=arss sourcetype=arss:decision {RUN}"
+WL_ALL = f"index=arss sourcetype=arss:workload {RUN}"
+DEC = f"{DEC_ALL} policy=\"A+\""
+WL = f"{WL_ALL} policy=\"A+\""
+TRUTH = f"[search index=arss sourcetype=arss:truth {RUN} earliest=-24h | table alert_key true_positive]"
+LATEST = f"{DEC_ALL} | stats latest(decision) as decision by policy alert_key | join type=left alert_key {TRUTH} | eval tp=tonumber(true_positive)"
+OUTCOME = ("| eval outcome=case(tp==1 AND decision==\"escalate\",\"real attack: sent to an analyst\", "
+           "tp==1 AND decision==\"defer\",\"real attack: still waiting\", tp==1,\"real attack: closed (\".decision.\")\", "
+           "decision==\"escalate\",\"not an attack: sent to an analyst\", true(),\"not an attack: kept from the analysts\")")
 
 SIEM = dashboard(
     "SIEM: live alert feed",
@@ -63,8 +70,9 @@ SIEM = dashboard(
 
 CONSOLE = dashboard(
     "ARSS: triage console (demo)",
-    "What ARSS decided for each alert, and why. Triage policy in this demo: baseline A+, the workload-aware rule; "
-    "the learned methods (contextual bandit, reinforcement learning) replace it in milestones 4 to 6.",
+    "What ARSS decided for each alert, and why. The panels show policy A+, the workload-aware rule; the last section compares it "
+    "with policy A, the workload-blind rule, on the same alerts. The learned methods (contextual bandit, reinforcement learning) "
+    "replace these rules in milestones 4 to 6.",
     [
         [html("<p><b>Pipeline per alert:</b> 2 Understand: the trained alert model gives P(TP), how likely the alert is real; "
               "the category gives the severity tier. 3 Severity rules: P(TP) &lt; 0.05 closed; high tier and P(TP) &#8805; 0.5 straight to an analyst; "
@@ -85,21 +93,35 @@ CONSOLE = dashboard(
                f"{DEC} | head 20 | eval \"P(TP)\"=p_tp | table _time seq kind category \"P(TP)\" tier class analyst_queue threshold decision reason", 20)],
         [html("<p><b>Evaluation against the analysts' grades.</b> The grades come from GUIDE and are sent to Splunk separately; "
               "the ARSS engine never reads them. They are used here only to score the decisions.</p>")],
-        [table("Outcome of every alert so far",
-               f"index=arss (sourcetype=arss:decision OR sourcetype=arss:truth) {RUN} "
-               "| stats latest(decision) as decision max(true_positive) as tp by alert_key | where isnotnull(decision) AND isnotnull(tp) "
-               "| eval outcome=case(tp==1 AND decision==\"escalate\",\"real attack: sent to an analyst\", "
-               "tp==1 AND decision==\"defer\",\"real attack: still waiting\", tp==1,\"real attack: closed (\".decision.\")\", "
-               "decision==\"escalate\",\"not an attack: sent to an analyst\", true(),\"not an attack: kept from the analysts\") "
-               "| stats count by outcome | sort outcome", 8),
+        [table("Outcome of every alert so far (A+)", f"{LATEST} | where policy=\"A+\" AND isnotnull(tp) {OUTCOME} | stats count by outcome | sort outcome", 8),
          single("Escalations that were real attacks (%)",
-                f"index=arss (sourcetype=arss:decision OR sourcetype=arss:truth) {RUN} "
-                "| stats latest(decision) as decision max(true_positive) as tp by alert_key | where decision==\"escalate\" "
-                "| stats avg(tp) as p | eval p=round(100*p,1) | table p"),
+                f"{LATEST} | where policy=\"A+\" AND decision==\"escalate\" | stats avg(tp) as p | eval p=round(100*p,1) | table p"),
          single("Real attacks sent to an analyst (%)",
-                f"index=arss (sourcetype=arss:decision OR sourcetype=arss:truth) {RUN} "
-                "| stats latest(decision) as decision max(true_positive) as tp by alert_key | where tp==1 AND isnotnull(decision) "
-                "| eval sent=if(decision==\"escalate\",1,0) | stats avg(sent) as p | eval p=round(100*p,1) | table p")],
+                f"{LATEST} | where policy=\"A+\" AND tp==1 | eval sent=if(decision==\"escalate\",1,0) | stats avg(sent) as p | eval p=round(100*p,1) | table p")],
+        # ---------------------------------------------------------------- comparison
+        [html("<h2>Comparison: A+ (workload-aware) vs A (workload-blind)</h2>"
+              "<p>Both policies decide <b>the same alerts</b>, each in its own copy of the SOC with the same single analyst, because a decision changes "
+              "how busy the analyst is. <b>A+</b> raises its threshold as the analyst's backlog grows (0.30 to 0.80); <b>A</b> always uses 0.50. "
+              "The severity rules are the same for both, so they differ only on medium alerts. Scored against the analysts' grades, which neither policy reads.</p>"
+              "<p><b>How to read it:</b> neither rule wins outright. A+ sends more alerts, so it catches more real attacks but uses more of the analyst's time; "
+              "A sends fewer, so it is cheaper but misses more. They sit at different points of the same trade-off. The study therefore compares methods "
+              "at matched security (the same missed attacks, then fewer analyst hours; WP1.6), and the learned methods aim to beat both.</p>")],
+        [table("Side by side",
+               f"{LATEST} | stats count as alerts sum(eval(if(decision==\"escalate\",1,0))) as \"sent to the analyst\" "
+               "sum(eval(if(decision==\"escalate\" AND tp==1,1,0))) as \"real attacks sent\" "
+               "sum(eval(if(tp==1 AND decision!=\"escalate\",1,0))) as \"real attacks not sent\" "
+               "sum(eval(if(tp==0 AND decision==\"escalate\",1,0))) as \"non-attacks sent (wasted reviews)\" by policy "
+               "| eval \"escalations that were real (%)\"=round(100*'real attacks sent'/'sent to the analyst',1) "
+               f"| join type=left policy [search {WL_ALL} earliest=-60m | stats latest(analyst_minutes) as \"analyst minutes used\" max(max_backlog) as \"largest backlog\" by policy]", 2)],
+        [chart("Analyst's backlog: A+ vs A", f"{WL_ALL} | timechart span=5s max(analyst_queue) by policy", "line"),
+         chart("Defer threshold: A+ vs A", f"{WL_ALL} | timechart span=5s max(threshold) by policy", "line")],
+        [chart("Alerts sent to the analyst so far: A+ vs A",
+               f"{DEC_ALL} decision=escalate | timechart span=5s count by policy | rename \"A+\" as Aplus | accum Aplus | accum A | rename Aplus as \"A+\"", "line"),
+         chart("Outcomes by policy", f"{LATEST} | where isnotnull(tp) {OUTCOME} | chart count over policy by outcome", "bar",
+               '<option name="charting.chart.stackMode">stacked</option>')],
+        [table("Where A and A+ decided differently (latest 20)",
+               f"{DEC_ALL} kind=first | stats values(eval(policy.\": \".decision)) as decisions dc(decision) as n latest(p_tp) as \"P(TP)\" "
+               "latest(category) as category by seq alert_key | where n>1 | sort - seq | head 20 | table seq category \"P(TP)\" decisions", 20)],
     ])
 
 
