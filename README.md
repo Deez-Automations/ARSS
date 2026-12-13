@@ -1,4 +1,4 @@
-# ARSS: Workload-Adaptive Alert Triage for Security Operations Centers
+# ARSS: Autonomous Response System for SOC
 
 **ARSS (Autonomous Response System for SOC)** is a senior design research project at the Ghulam Ishaq Khan Institute (GIKI). It studies whether a triage system that takes the security team's current workload into account can reduce analyst burden during high-load periods without missing more serious threats.
 
