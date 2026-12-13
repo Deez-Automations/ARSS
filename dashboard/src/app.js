@@ -341,6 +341,7 @@
   /* ================================================================ progress dashboard */
   function pageOverview() {
     var O = D.overview, m1 = D.milestones.filter(function (m) { return m.code === "M1"; })[0];
+    var cur = D.milestones.filter(function (m) { return /^current/i.test(m.status); })[0] || m1;
     var counts = { progress: 0, todo: 0, done: 0, hold: 0 };
     D.board.forEach(function (b) { counts[b.kind]++; });
     var total = D.board.length;
@@ -352,7 +353,7 @@
     }
     var h = head("Progress dashboard", O.lead);
     h += '<div class="tiles">' +
-      '<section class="tile"><span class="tk">Current milestone</span><span class="tv">M1 <small>of 9</small></span><span class="ts">' + esc(m1.name) + "</span>" +
+      '<section class="tile"><span class="tk">Current milestone</span><span class="tv">' + esc(cur.code) + ' <small>of 9</small></span><span class="ts">' + esc(cur.name) + "</span>" +
       '<div class="mini">' + D.milestones.map(function (m) { return '<i class="' + (/^current/i.test(m.status) ? "cur" : "") + '" title="' + esc(m.code + " " + m.name) + '"></i>'; }).join("") + "</div></section>" +
       '<section class="tile"><span class="tk">Work packages in M1</span><span class="tv">' + counts.progress + " <small>in progress</small></span>" +
       bar([["done", counts.done, "Done"], ["progress", counts.progress, "In progress"], ["todo", counts.todo, "Open"]]) +

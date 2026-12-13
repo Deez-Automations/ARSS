@@ -56,3 +56,5 @@ docs/internal/
 
 # Paper manuscript: unpublished until submission (shared via Overleaf instead)
 docs/paper/
+# SRS draft (LaTeX for Overleaf): kept local until submission, like the paper draft
+docs/srs/

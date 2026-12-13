@@ -73,7 +73,7 @@ START = {
             ("No public dataset records alerts together with how busy the SOC was, so the workload comes from a simulated SOC with every number sourced or marked as an assumption. The alerts themselves come from real SOC data.",)],
          "src": [S("design", "§1", "remove each part of the design in turn to show which parts matter"), S("readme", "Evaluation Approach", "No public dataset records SOC workload alongside alerts")]},
         {"h": "Where we are", "p": [
-            ("Milestone 1 of 9 is drafted: all nine work packages have a written deliverable, and five small prototypes have produced measured facts from real SOC data, a validated simulator and a working Splunk round trip (see What we've measured). The team signs the choices off before we write the requirements.",),
+            ("Milestone 1 is done as a first draft: all nine work packages have a written deliverable, adopted on 13 December, and five small prototypes have produced measured facts from real SOC data, a validated simulator and a working Splunk round trip (see What we've measured). We are now writing the requirements (the SRS, milestone 2).",),
             ("The prototypes are not the final system, and code from earlier phases of the project is not reused.",)],
          "src": [S("readme", "Project Status", "Not yet implemented: the alert-understanding model, the simulator, the severity floor, the four decision methods and the Splunk prototype"),
                  S("ms", "§7", "Five small prototypes produce those facts")]},
@@ -85,10 +85,10 @@ START = {
         {"h": "We designed each part from that evidence", "t": "Every choice (actions, dataset, baselines, algorithms, costs) has a reason and the paper behind it.", "go": "design"},
         {"h": "We planned how to prove each part matters", "t": "Baselines that each remove one ingredient, and experiments that remove each part of the architecture.", "go": "evaluation"},
         {"h": "We built small prototypes and measured", "t": "Real SOC data audited, a time-ordered alert stream, a first alert model, a simulator checked against queueing theory, and a working Splunk round trip. Some findings changed the design.", "go": "measured"},
-        {"h": "Next: team sign-off, then the requirements", "t": "The choices are proposed; the team approves them before the SRS.", "go": "overview"},
+        {"h": "Now: writing the requirements", "t": "The design was adopted as a first draft on 13 December; the SRS is being written from it.", "go": "overview"},
     ],
-    "rq": "To what extent can a triage policy that observes the SOC's live workload reduce analyst review burden during high-load periods, without a statistically significant increase in missed high-severity alerts, compared with workload-blind triage?",
-    "rq_src": S("deck", 5, "To what extent can a triage policy that observes the SOC"),
+    "rq": "To what extent can a triage policy that observes the SOC's live workload reduce analyst review burden during high-load periods, without a statistically significant increase in missed attacks or in the waiting time of high-severity attacks, compared with workload-blind triage?",
+    "rq_src": [S("deck", 5, "To what extent can a triage policy that observes the SOC"), S("readme", "Research Question", "or in the waiting time of high-severity attacks, compared with workload-blind triage")],
     "next": [
         ("story", "Read the full story", "The whole project in plain words, in the order we worked it out"),
         ("measured", "See what we've measured", "Results from the five prototypes and the analyses, and what they changed"),
@@ -115,36 +115,12 @@ OVERVIEW = {
     },
     "attention": [],
     "decisions": [
-        {"id": "dataset", "t": "Which dataset supplies the alerts", "wp": "1.4",
-         "note": "Proposed: Microsoft's GUIDE (real SOC alerts graded by analysts) as the main source, CIC-IIoT 2025 to check that results carry over; timing from the simulator. Awaiting team sign-off; reasons on the Why each choice page",
-         "src": S("design", "D2", "GUIDE as the main source of alert *content*")},
-        {"id": "input", "t": "What ARSS receives from a real SIEM", "wp": "1.4",
-         "note": "Proposed: work from the alert alone, which GUIDE makes possible. Awaiting team sign-off",
-         "src": S("design", "D2", "this settles WP1.4 task 7 in favour of working from the alert")},
-        {"id": "medium", "t": "What ARSS may do with a medium-severity alert", "wp": "1.5",
-         "note": "Proposed: escalate or defer only; waiting alerts are decided again as the workload changes, and one that times out is closed by a fixed rule and counted as a miss if it was an attack. Awaiting team sign-off",
-         "src": S("design", "D1", "Escalate or Defer only. The learned policy never closes an alert")},
-        {"id": "reward", "t": "What each outcome costs", "wp": "1.3",
-         "note": "Proposed: four costs, with the weights swept and the results shown as a trade-off curve. Values still to be set in WP1.3",
-         "src": S("design", "D6", "Weights are swept; results are shown as a curve of missed attacks against analyst load")},
-        {"id": "methods", "t": "Which algorithms and baselines", "wp": "1.5",
-         "note": "Proposed: LinUCB for the bandit, a DQN-family method for RL trained in the simulator, and an extra baseline that watches the workload. Awaiting team sign-off",
-         "src": S("design", "D4", "LinUCB")},
-        {"id": "rq", "t": "Reword the safety side of the research question", "wp": "1.6",
-         "note": "Under the severity floor, high-severity alerts always reach a person, so they can be delayed but not missed. Proposed: '...without a statistically significant increase in missed attacks or in the waiting time of high-severity attacks...'. Awaiting team sign-off",
-         "src": S("wp16", "§2", "without a statistically significant increase in missed attacks or in the waiting time of high-severity attacks")},
-        {"id": "severity", "t": "Severity as urgency, kept apart from 'is it real?'", "wp": "1.4",
-         "note": "Proposed from the expert-ranking check: a calibrated probability says whether an alert is real; an impact tier and scope say how urgent it is. High = high-impact category and probability of at least 0.5. Awaiting team sign-off",
-         "src": S("wp14", "Task 4", "Severity: two questions, not one")},
         {"id": "splunkfree", "t": "When to switch Splunk to the Free licence", "wp": "1.7",
          "note": "Needs the team lead's go-ahead: the switch may not be reversible and removes the login. Bind Splunk to this laptop first, then re-run the round trip on Free, before the trial ends (about 7 February 2027)",
          "src": S("wp17", "Still to do", "Bind Splunk to this laptop only")},
-        {"id": "tech", "t": "Technical prototypes before the SRS", "wp": "M2",
-         "note": "Done: all five ran, with results on the 'What we've measured' page. The team signs off the approach together with the work packages",
-         "src": S("ms", "§7", "Five small prototypes produce those facts")},
-        {"id": "srs", "t": "When to start writing the SRS", "wp": "M2",
-         "note": "On hold by team decision on 1 December; the presentation is in week 13 or 14",
-         "src": S("ms", "Decision log", "No SRS drafting until the team says go")},
+        {"id": "srsreview", "t": "Review the SRS first draft as a team", "wp": "M2",
+         "note": "The M1 decisions were adopted as a first draft on 13 December and the SRS is being written from them. The team reviews the draft and may revise any decision; changes go into the decision log",
+         "src": S("ms", "Decision log", "SRS drafting started, in LaTeX for Overleaf")},
     ],
 }
 
@@ -234,7 +210,7 @@ HOW = {
 }
 
 # ================================================================ Why each choice (research design)
-PROPOSED = "Proposed 8 Dec, awaiting team sign-off"
+PROPOSED = "Decided 13 Dec (first draft)"
 DESIGN = {
     "lead": "Every design choice, in the order we made it: what earlier work showed, what we chose, why, and how the experiment will test it. Nothing here is a black box.",
     "summary": [
@@ -476,8 +452,8 @@ METHODS = {
 EVALUATION = {
     "lead": "How we will run the comparison, and how we will judge it. The protocol is drafted (WP1.6) and fixed before any evaluation run.",
     "bet": "A method that watches the team's workload can cut the analysts' load at busy times without missing more serious attacks than a method that ignores the workload.",
-    "bet_note": "We wrote the bet so that it can fail. If a simple rule turns out just as good, that is a valid answer too. Because high-severity alerts always reach a person, 'missed high-severity alerts' is measured as missed attacks plus how long high-severity attacks wait; a reworded hypothesis is proposed for sign-off.",
-    "h1": "A workload-adaptive triage policy reduces analyst review burden during high-load periods without a statistically significant increase in missed high-severity alerts, relative to workload-blind baselines.",
+    "bet_note": "We wrote the bet so that it can fail. If a simple rule turns out just as good, that is a valid answer too. Because high-severity alerts always reach a person, 'missed high-severity alerts' is measured as missed attacks plus how long high-severity attacks wait; the hypothesis was reworded accordingly on 13 December.",
+    "h1": "A workload-adaptive triage policy reduces analyst review burden during high-load periods without a statistically significant increase in missed attacks or in the waiting time of high-severity attacks, relative to workload-blind baselines.",
     "h1_src": S("readme", "Research Questions", "The hypothesis is stated so that it can be rejected"),
     "methods": ["Static threshold", "Workload-aware rule", "Supervised classifier", "Contextual bandit", "Sequential RL"],
     "method_keys": ["A", "A+", "B", "C", "D"],
@@ -596,7 +572,7 @@ RISKS = {
     "items": [
         {"id": "novelty", "phase": "now", "q": "What if someone already built this?",
          "worry": "The closest paper, Shah et al. (2022), already uses reinforcement learning to discard alerts under overload. Read in full: it decides only how many alerts to drop per hour, from the workload alone, so our per-alert decision still differs, but we can no longer claim to be first to drop alerts with RL.",
-         "plan": "Use the revised gap sentence (WP1.1 §9) and cite Shah et al. (2022) as the prior work on discarding. One low-priority paper (Lázaro 2026) is still unread.", "wp": "1.1", "status": "Gap sentence awaiting team sign-off", "cite": ["shah22-state", "shah20-state"],
+         "plan": "Use the revised gap sentence (WP1.1 §9) and cite Shah et al. (2022) as the prior work on discarding. One low-priority paper (Lázaro 2026) is still unread.", "wp": "1.1", "status": "Gap sentence adopted (first draft)", "cite": ["shah22-state", "shah20-state"],
          "src": [S("ms", "WP1.1", "RADAMS and Shah TPDS 2020 could each shrink it."), S("nov", "§9", "learned how many alerts to discard per hour from the backlog alone")]},
         {"id": "input", "phase": "now", "q": "What if a real SIEM doesn't give us enough to work with?",
          "worry": "A model trained on raw network data would not work on a real SIEM, which sends only the finished alert.",
@@ -628,7 +604,7 @@ RISKS = {
          "src": [S("ms", "WP1.7", "Does risk-based alerting need Splunk Enterprise Security (paid)?"), S("design", "D9", "Our integration needs neither")]},
         {"id": "idos", "phase": "build", "q": "What if an attacker floods the queue on purpose?",
          "worry": "Attackers can send many cheap fake attacks to exhaust the team and hide a real one among them. A system that reacts to workload is a natural target.",
-         "plan": "Full defence is future work; every method runs on an alert-flood scenario as a stress test.", "wp": "1.5", "status": "Proposed, awaiting sign-off", "cite": "radams-idos",
+         "plan": "Full defence is future work; every method runs on an alert-flood scenario as a stress test.", "wp": "1.5", "status": "Decided (first draft)", "cite": "radams-idos",
          "src": S("ms", "WP1.5", "Adversarial hardening (IDoS): in scope, or future work?")},
         {"id": "hacking", "phase": "test", "q": "What if a method cheats by closing everything?",
          "worry": "If missing an attack is priced too low, a method can learn that closing alerts is the easiest way to reduce work.",
