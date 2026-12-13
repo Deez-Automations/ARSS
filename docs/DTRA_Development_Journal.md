@@ -1941,3 +1941,8 @@ Seventeen slides in the format of the revised title-defence deck. It is written 
   - the decorative step numbers were removed from the sequence diagram.
   
   UML package folders, actors and use-case ellipses were already standard. The thick and dashed borders are the only added conventions; each caption defines them, and Section 7.1 now states the notation.
+- **Process view checked against the code** (`wp14_severity/analysis.py`, `p3_simulator/sim.py`, `p5_splunk_roundtrip/roundtrip.py`, WP1.5 §0). Corrected:
+  - the "medium" branch also takes high-tier alerts with P(TP) below 0.5, so the activity and pipeline figures now say "otherwise (medium)";
+  - the 4-hour limit is counted from the alert's arrival (the code's `now - d.t > t_max`; WP1.5 says "older than T_max"); the activity guard, the T_max glossary entry and FR-10 now say so;
+  - the physical-view caption claimed Splunk accepts local connections only. Splunk currently listens on 0.0.0.0 (ports 8000, 8088, 8089), so the caption now states requirement NFR-SEC4 instead (bind before any switch to Free);
+  - the sequence caption notes that the alert source in the demonstration is the P5 replay script.
