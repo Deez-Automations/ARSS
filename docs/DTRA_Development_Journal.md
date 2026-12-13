@@ -1871,3 +1871,26 @@ Seventeen slides in the format of the revised title-defence deck. It is written 
   - the full story: chapter 10 now reports the results.
 - **Consistency fix:** the P3 note now says 13 tests, not 11.
 - **Build:** 109 source checks (up from 83) and 34 citations; all 17 pages render without errors.
+
+---
+
+## 📁 SESSION: December 13, 2026 — M1 adopted as a first draft; SRS first draft written in LaTeX
+
+### M1 decisions adopted
+- The team lead adopted every M1 decision that the prototypes and analyses supported as the first draft: dataset, alert stream and split, severity as urgency, incident-balanced training, the four-class rule, escalate/defer with re-decision and 4 h expiry, methods and baselines, costs and sweep, simulator parameters and profiles, the evaluation protocol, the Splunk setup, routing as future work.
+- **Research question reworded** (safety side): "...without a statistically significant increase in missed attacks or in the waiting time of high-severity attacks...". The README, dashboard, research design and WP1.6 updated.
+- Milestones: M1 done (first draft); **M2 (SRS) current**. M3's exit criterion corrected from the CIC-IIoT stream to the GUIDE stream. WP1.1–1.7 and 1.9 marked done (first draft); WP1.8 stays in progress (Lázaro).
+- Dashboard: decisions shown as adopted; the current-milestone tile now reads the plan instead of a hard-coded "M1"; open decisions reduced to the Splunk Free switch and the team's review of the SRS draft.
+
+### SRS first draft (`docs/srs/`, local only like the paper draft; `ARSS_SRS_overleaf.zip` for upload)
+- **Format:** LaTeX for Overleaf (pdfLaTeX, natbib/unsrtnat), following `admin/templates/SRS Template.docx` section by section: title page, revision history, approval, contents, sections 1–7.
+- **Written in full:**
+  - introduction and scope, with a 26-term table;
+  - overview (perspective, functions F1–F8, users, constraints, assumptions and dependencies);
+  - state of the art (themed, critical, with a comparison table and the gap);
+  - external interfaces (hardware N/A with justification);
+  - 21 functional requirements, each in the template's 13-row traceability table, traced to WPs and prototypes;
+  - non-functional requirements with measured evidence (performance, safety, security, quality attributes);
+  - the 4+1 views as text, with tables of use cases and components.
+- **Marked as red TODOs:** the user interface (not yet decided; FR-21 kept as "New"), the six figures (to be drawn by the team, each with a specification), names, registration numbers and signatures.
+- **Checks:** no TeX installation locally, so it was checked structurally (braces, environments, references, citation keys, special characters); compile in Overleaf. The bibliography holds 22 verified entries, 20 cited.
