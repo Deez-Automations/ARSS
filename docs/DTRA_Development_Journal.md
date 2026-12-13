@@ -1927,3 +1927,9 @@ Seventeen slides in the format of the revised title-defence deck. It is written 
 - **Still open:** the analyst interface (three red markers: Section 4.1.1, FR-21, Section 7.2).
 - **Journal:** three lines reworded so they no longer name the placeholder git identity or call an earlier research pass AI-assisted.
 - **Follow-up:** all eight figures are now black and white only (white fill, black lines and text). Meaning is carried by line style: dashed for experiment parts and new packages, a thick border for the learned policy. A scan of every element confirmed no colour remains. The literature review (Section 3.1) is now one table (work, what it does, sees live workload, per alert, what it leaves open), grouped by theme, followed by the synthesis.
+- **Figure legibility (Sir Salman's figure rules, playbook A5):**
+  - The figures had been drawn large and shrunk to the page, so their text printed at about 4-6 pt. Every figure is now included at one fixed scale (80%), so all diagram text prints at the same size, about 9 pt.
+  - Each diagram was redrawn to fit the text width at that scale: fewer words per box, no small sub-text, and line meanings moved into self-contained captions.
+  - Lines are thicker (1.5 px, 3 px for the learned policy), and the activity diagram uses proper UML decision nodes with the conditions on the arrows.
+  - The use case diagram gained a 5-minute timer actor for UC-03 and dropped the include/extend arrows. The logical view now shows only the decision pipeline; the experiment components appear in the context and development views.
+  - Figures now float (`!htbp`) instead of being fixed in place.
