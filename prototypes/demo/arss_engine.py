@@ -95,7 +95,7 @@ class World:
         if dec == "escalate":
             (self.high if cls == "high" else self.med).append(a["alert_key"])
         elif dec == "defer":
-            self.deferred.append({"key": a["alert_key"], "t": t, "p": p, "seq": a["seq"]})
+            self.deferred.append({"key": a["alert_key"], "t": t, "p": p, "seq": a["seq"], "category": a.get("category", "")})
         self.counts[dec] += 1
         self.max_backlog = max(self.max_backlog, self.backlog())
         return cls, dec, thr, b, why
@@ -121,9 +121,22 @@ class World:
         return out
 
 
+def retry(fn, *args, tries=8):
+    """Splunk can briefly refuse a request (for example HTTP 503 when too many searches run at once, such as a dashboard
+    refreshing all its panels). Wait and try again instead of stopping the demo."""
+    for i in range(tries):
+        try:
+            return fn(*args)
+        except (AssertionError, OSError) as e:
+            if i == tries - 1:
+                raise
+            print(f"  {D}Splunk busy ({str(e)[:60]}); retrying in {1 + i} s{R}", flush=True)
+            time.sleep(1 + i)
+
+
 def find_run(started):
     while True:
-        rows = sp.oneshot("search index=arss sourcetype=arss:alert run_id=demo-* earliest=-15m | head 1 | table run_id run_start")
+        rows = retry(sp.oneshot, "search index=arss sourcetype=arss:alert run_id=demo-* earliest=-15m | head 1 | table run_id run_start")
         if rows and float(rows[0]["run_start"]) >= started - 5:
             return rows[0]["run_id"], float(rows[0]["run_start"])
         time.sleep(1.5)
@@ -148,7 +161,7 @@ def main():
                 "event": {"run_id": run_id, "policy": w.name, "kind": kind, **d}}
 
     while True:
-        rows = sp.oneshot(f"search index=arss sourcetype=arss:alert run_id={run_id} earliest=-30m "
+        rows = retry(sp.oneshot, f"search index=arss sourcetype=arss:alert run_id={run_id} earliest=-30m "
                           f"| eval s=tonumber(seq) | where s>{last_seq} | sort 0 s "
                           f"| table seq alert_key t_sim phase category detector title mitre {' '.join(NUM)}")
         now = time.time() - start
@@ -161,7 +174,7 @@ def main():
             df["mitre"] = df["mitre"].fillna("")
             df["p"] = iso.predict(model.predict(df))
             for r in df.to_dict("records"):
-                a = {"alert_key": r["alert_key"], "seq": int(r["seq"]), "p": float(r["p"]), "tier": TIER.get(r["category"], "medium")}
+                a = {"alert_key": r["alert_key"], "seq": int(r["seq"]), "p": float(r["p"]), "tier": TIER.get(r["category"], "medium"), "category": r["category"]}
                 t, res = float(r["t_sim"]), {}
                 for w in worlds:
                     cls, dec, thr, b, why = w.decide(a, t)
@@ -182,7 +195,7 @@ def main():
             for w in worlds:
                 out = w.reoffer(last_tick)
                 for d, dec, thr, why in out:
-                    events.append(dec_event(w, {"alert_key": d["key"], "seq": int(d["seq"]), "t_sim": last_tick, "p_tp": round(d["p"], 3),
+                    events.append(dec_event(w, {"alert_key": d["key"], "seq": int(d["seq"]), "t_sim": last_tick, "category": d["category"], "p_tp": round(d["p"], 3),
                                                 "tier": "medium", "class": "medium", "decision": dec, "threshold": round(thr, 2),
                                                 "analyst_queue": w.backlog(), "deferred_queue": len(w.deferred), "reason": why}, "re-offer"))
                 n_esc = sum(1 for o in out if o[1] == "escalate")
@@ -197,7 +210,7 @@ def main():
                                      "deferred_queue": len(w.deferred), "analysts_busy": busy, "analysts_online": ANALYSTS,
                                      "utilisation": round(busy / ANALYSTS, 2), "threshold": round(w.threshold(), 2),
                                      "analyst_minutes": round(w.minutes, 1), "max_backlog": w.max_backlog, **w.counts}})
-        sp.hec(token, events)
+        retry(sp.hec, token, events)
         if time.time() - idle_since > 60 and not any(w.deferred for w in worlds):
             break
         time.sleep(1.0)

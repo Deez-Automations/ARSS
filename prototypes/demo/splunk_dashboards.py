@@ -22,18 +22,20 @@ def search(spl, earliest="-60m"):
             "<refresh>5s</refresh><refreshType>delay</refreshType></search>")
 
 
-def single(title, spl, earliest="-60m"):
-    return f'<panel><single><title>{title}</title>{search(spl, earliest)}<option name="drilldown">none</option></single></panel>'
+def single(title, spl, earliest="-60m", precision=None):
+    prec = f'<option name="numberPrecision">{precision}</option>' if precision else ""
+    return f'<panel><single><title>{title}</title>{search(spl, earliest)}<option name="drilldown">none</option>{prec}</single></panel>'
 
 
 def chart(title, spl, kind="column", extra=""):
-    return (f'<panel><chart><title>{title}</title>{search(spl)}<option name="charting.chart">{kind}</option>'
+    earliest = "-10m" if "timechart" in spl else "-60m"   # time charts show the last 10 minutes, so a 5-minute run fills the chart
+    return (f'<panel><chart><title>{title}</title>{search(spl, earliest)}<option name="charting.chart">{kind}</option>'
             f'<option name="charting.legend.placement">bottom</option>{extra}</chart></panel>')
 
 
-def table(title, spl, rows=15):
+def table(title, spl, rows=15, wrap=True):
     return (f'<panel><table><title>{title}</title>{search(spl)}<option name="count">{rows}</option>'
-            '<option name="drilldown">none</option><option name="wrap">true</option></table></panel>')
+            f'<option name="drilldown">none</option><option name="wrap">{"true" if wrap else "false"}</option></table></panel>')
 
 
 def html(text):
@@ -52,9 +54,11 @@ DEC = f"{DEC_ALL} policy=\"A+\""
 WL = f"{WL_ALL} policy=\"A+\""
 TRUTH = f"[search index=arss sourcetype=arss:truth {RUN} earliest=-24h | table alert_key true_positive]"
 LATEST = f"{DEC_ALL} | stats latest(decision) as decision by policy alert_key | join type=left alert_key {TRUTH} | eval tp=tonumber(true_positive)"
-OUTCOME = ("| eval outcome=case(tp==1 AND decision==\"escalate\",\"real attack: sent to an analyst\", "
-           "tp==1 AND decision==\"defer\",\"real attack: still waiting\", tp==1,\"real attack: closed (\".decision.\")\", "
-           "decision==\"escalate\",\"not an attack: sent to an analyst\", true(),\"not an attack: kept from the analysts\")")
+OUTCOME = ("| eval outcome=case(tp==1 AND decision==\"escalate\",\"attack: sent\", tp==1 AND decision==\"defer\",\"attack: waiting\", "
+           "tp==1 AND decision==\"closed_expired\",\"attack: expired\", tp==1,\"attack: closed by rule\", "
+           "decision==\"escalate\",\"non-attack: sent\", true(),\"non-attack: kept away\")")
+LABEL = ("| eval decision=case(decision==\"closed_false_positive\",\"closed (FP)\", decision==\"closed_low\",\"closed (low)\", "
+         "decision==\"closed_expired\",\"expired\", true(), decision)")
 
 SIEM = dashboard(
     "SIEM: live alert feed",
@@ -64,8 +68,8 @@ SIEM = dashboard(
          single("Alerts in the last 10 seconds", f"{A} | stats count", "-10s"),
          single("Current phase", f"{A} | head 1 | table phase")],
         [chart("Alerts arriving (per 5 seconds)", f"{A} | timechart span=5s count as alerts")],
-        [chart("Alerts by category", f"{A} | stats count by category | sort - count", "bar"),
-         table("Latest alerts", f"{A} | head 15 | table _time seq category detector title mitre n_evidence phase", 15)],
+        [chart("Alerts by category (top 10)", f"{A} | stats count by category | sort - count | head 10", "bar"),
+         table("Latest alerts", f"{A} | head 12 | eval time=strftime(_time, \"%H:%M:%S\") | table time seq category detector title mitre phase", 12, wrap=False)],
     ])
 
 CONSOLE = dashboard(
@@ -83,21 +87,21 @@ CONSOLE = dashboard(
          single("Sent to an analyst", f"{DEC} decision=escalate | stats count"),
          single("Waiting (deferred)", f"{WL} | head 1 | table deferred_queue"),
          single("Analysts' backlog", f"{WL} | head 1 | table analyst_queue"),
-         single("Defer threshold now", f"{WL} | head 1 | table threshold")],
-        [chart("Decisions (per 5 seconds)", f"{DEC} | timechart span=5s count by decision", "column",
+         single("Defer threshold now", f"{WL} | head 1 | table threshold", precision="0.00")],
+        [chart("Decisions (per 5 seconds)", f"{DEC} {LABEL} | timechart span=5s count by decision", "column",
                '<option name="charting.chart.stackMode">stacked</option>'),
          chart("Workload: analysts' backlog and deferred queue", f"{WL} | timechart span=5s max(analyst_queue) as \"analysts' backlog\" max(deferred_queue) as deferred", "line")],
         [chart("Defer threshold and analyst utilisation", f"{WL} | timechart span=5s max(threshold) as threshold avg(utilisation) as utilisation", "line"),
          chart("Alert classes", f"{DEC} kind=first | stats count by class", "pie")],
-        [table("Latest decisions: input, reasoning, decision",
-               f"{DEC} | head 20 | eval \"P(TP)\"=p_tp | table _time seq kind category \"P(TP)\" tier class analyst_queue threshold decision reason", 20)],
+        [table("Latest decisions on arrival: input, reasoning, decision",
+               f"{DEC} kind=first | head 12 | eval time=strftime(_time, \"%H:%M:%S\"), \"P(TP)\"=p_tp | table time seq category \"P(TP)\" tier class analyst_queue threshold decision reason", 12)],
         [html("<p><b>Evaluation against the analysts' grades.</b> The grades come from GUIDE and are sent to Splunk separately; "
               "the ARSS engine never reads them. They are used here only to score the decisions.</p>")],
         [table("Outcome of every alert so far (A+)", f"{LATEST} | where policy=\"A+\" AND isnotnull(tp) {OUTCOME} | stats count by outcome | sort outcome", 8),
          single("Escalations that were real attacks (%)",
-                f"{LATEST} | where policy=\"A+\" AND decision==\"escalate\" | stats avg(tp) as p | eval p=round(100*p,1) | table p"),
+                f"{LATEST} | where policy=\"A+\" AND decision==\"escalate\" | stats avg(tp) as p | eval p=round(100*p,1) | table p", precision="0.0"),
          single("Real attacks sent to an analyst (%)",
-                f"{LATEST} | where policy=\"A+\" AND tp==1 | eval sent=if(decision==\"escalate\",1,0) | stats avg(sent) as p | eval p=round(100*p,1) | table p")],
+                f"{LATEST} | where policy=\"A+\" AND tp==1 | eval sent=if(decision==\"escalate\",1,0) | stats avg(sent) as p | eval p=round(100*p,1) | table p", precision="0.0")],
         # ---------------------------------------------------------------- comparison
         [html("<h2>Comparison: A+ (workload-aware) vs A (workload-blind)</h2>"
               "<p>Both policies decide <b>the same alerts</b>, each in its own copy of the SOC with the same single analyst, because a decision changes "
@@ -119,9 +123,9 @@ CONSOLE = dashboard(
                f"{DEC_ALL} decision=escalate | timechart span=5s count by policy | rename \"A+\" as Aplus | accum Aplus | accum A | rename Aplus as \"A+\"", "line"),
          chart("Outcomes by policy", f"{LATEST} | where isnotnull(tp) {OUTCOME} | chart count over policy by outcome", "bar",
                '<option name="charting.chart.stackMode">stacked</option>')],
-        [table("Where A and A+ decided differently (latest 20)",
+        [table("Where A and A+ decided differently (latest 12)",
                f"{DEC_ALL} kind=first | stats values(eval(policy.\": \".decision)) as decisions dc(decision) as n latest(p_tp) as \"P(TP)\" "
-               "latest(category) as category by seq alert_key | where n>1 | sort - seq | head 20 | table seq category \"P(TP)\" decisions", 20)],
+               "latest(category) as category by seq alert_key | where n>1 | sort - seq | head 12 | table seq category \"P(TP)\" decisions", 12)],
     ])
 
 

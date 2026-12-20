@@ -87,7 +87,7 @@ def main():
               f"{D}{(a['mitre'] or '-')[:22]:<22}{R}  → Splunk", flush=True)
     if batch:
         sp.hec(token, batch + truth)
-    print(f"\n{B}  Replay finished: {sent} alerts sent in {time.time() - start:.0f} s ({int(time.time() - start) // 60} simulated hours).{R}\n")
+    print(f"\n{B}  Replay finished: {sent} alerts sent in {time.time() - start:.0f} s (about {(time.time() - start) / 60:.0f} simulated hours).{R}\n")
 
 
 if __name__ == "__main__":
