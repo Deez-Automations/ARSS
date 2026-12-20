@@ -37,7 +37,7 @@ M9 Paper + final report + defence
 | # | Milestone | Exit criteria (all must hold) | Status |
 |---|---|---|---|
 | **M1** | Research & design resolution | Novelty wording final; simulator parameters sourced; reward designed; alert-stream spec written; RL/bandit/label choices decided; evaluation plan written | Done (first draft adopted 2026-12-13) |
-| M2 | SRS report + presentation | SRS doc complete per template (justified N/A sections); slides with project background; presented | **CURRENT** (SRS written 2026-12-13 in LaTeX: every template section, 21 functional requirements, non-functional requirements with measured evidence, and the 4+1 views with eight UML figures; the analyst interface (FR-21) is the one open item; supervisor review next) |
+| M2 | SRS report + presentation | SRS doc complete per template (justified N/A sections); slides with project background; presented | **CURRENT** (SRS written 2026-12-13 in LaTeX: every template section, 21 functional requirements, non-functional requirements with measured evidence, and the 4+1 views with eight UML figures; the analyst interface is built as two Splunk dashboards, with screenshots in §7.2; supervisor review next) |
 | M3 | Simulator v1 | Gymnasium env runs end to end on the GUIDE alert stream (WP1.4); invariant tests pass; sanity check vs. queueing theory passes; workload profiles **frozen** | Not started |
 | M4 | Baselines | Static threshold (+ workload-aware variant, if chosen) and supervised classifier run on all profiles, with outcomes logged | Not started |
 | M5 | Contextual bandit | Chosen bandit runs on all profiles; online vs. offline protocol as decided in M1 | Not started |
@@ -311,6 +311,7 @@ Save PDFs to `archive/papers/`, which is git-ignored: never redistribute publish
 | 2026-12-13 | SRS drafting started, in LaTeX for Overleaf (`docs/srs/`, kept local until submission like the paper draft) | Daniyal (team lead) | Lifts the 2026-12-01 hold |
 | 2026-12-13 | SRS complete except the analyst interface: every template section, 21 functional requirements traced to the work packages and prototypes, and eight black-and-white UML figures; the process view checked against the prototype code | Daniyal (team lead) | Supervisor review next; FR-21 waits on the interface decision |
 | 2026-12-13 | Analyst interface proposed: a Splunk dashboard showing each alert beside ARSS's decision and reason, with a panel for queue lengths, analysts on shift and utilisation | Proposed; team decision pending | Completes FR-21 once agreed; the data it needs already reaches Splunk (P5) |
+| 2026-12-20 | Analyst interface adopted: two Splunk dashboards, the SIEM live alert feed and the ARSS triage console (decisions with their input and reasons, workload over time, evaluation against the grades, and the A vs A+ comparison), built in `prototypes/demo/`; screenshots in SRS §7.2; FR-21 agreed | Daniyal (team lead) | Closes the last open SRS item |
 | | | | |
 
 ---
