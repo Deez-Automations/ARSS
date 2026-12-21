@@ -1991,3 +1991,11 @@ Seventeen slides in the format of the revised title-defence deck. It is written 
 ## 📁 SESSION: December 21, 2026 (later) — SRS renamed PRDS; Presentation 2 deck
 
 - **Renamed, at the supervisor's audit:** the requirements document is now the **Project Requirements and Design Specification (PRDS)**. The title page, running header and opening sentence say so; README, milestones, the full story, the research design, the prototype notes, demo code comments and the dashboard use "PRDS". The Overleaf package is now `docs/srs/ARSS_PRDS_overleaf.zip` (the folder keeps its name). Earlier journal entries keep "SRS" as written at the time; the department template's file is still `SRS Template.docx`.
+- **Presentation 2 deck, first draft:** `docs/ARSS PRDS Presentation.pptx` (22 slides), built on Dr. Salman's presentation template (blue frame, title with green subtitle, red key information, four-icon outline, grey dividers). The template's footer was replaced with the team's names. Structure follows the Presentation 2 rubric:
+  - context (1 slide: the problem, the gap, ARSS, the research question);
+  - requirements gathering and related work (5 marks; 2 slides: five requirement sources with two evidence-to-requirement examples, and the related-work table with the gap);
+  - requirements specification (10 marks; 4 slides: use case diagram, the eight requirement groups, key requirements with fit criteria and prototype evidence, non-functional requirements);
+  - proposed design and architecture (10 marks; 5 slides: pipeline, component architecture, the decision methods with the reason for each, the Splunk integration sequence, deployment with the console screenshot);
+  - alignment (5 marks; 2 slides: requirements-to-components matrix, and the design checked against the requirements);
+  - next steps and questions.
+  Every diagram is drawn natively on the slide for a large screen, tables are native, every content slide ends with a red key message, and every slide has speaker notes. Claims are hedged, and each choice carries its reason (the title-defence review). The builder and its template copy are kept in `docs/internal/deck/` (local only; the template is the instructor's material).
