@@ -2,7 +2,7 @@
 
     python -I prototypes/p1_guide_audit/audit.py <folder with the GUIDE csv files> <output.json>
 
-Counts what is in the files so the SRS and the severity mapping (WP1.4) rest on measured facts.
+Counts what is in the files so the PRDS and the severity mapping (WP1.4) rest on measured facts.
 One CSV row is one piece of evidence of an alert, so rows are NOT alerts: alerts are counted by the
 first time each (OrgId, IncidentId, AlertId) appears. Reads the files as data only.
 """

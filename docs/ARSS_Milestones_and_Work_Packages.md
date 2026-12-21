@@ -18,8 +18,8 @@
 
 ```
 M1 Research & design resolution  (done: first draft, 2026-12-13)
-   │  (feeds SRS content and paper §III–§VI)
-   ├──► M2 SRS report + presentation (week 13/14)  ◄── CURRENT
+   │  (feeds PRDS content and paper §III–§VI)
+   ├──► M2 PRDS report + presentation (week 13/14)  ◄── CURRENT
    ▼
 M3 Simulator v1 (built, tested, profiles frozen)
    ▼
@@ -37,7 +37,7 @@ M9 Paper + final report + defence
 | # | Milestone | Exit criteria (all must hold) | Status |
 |---|---|---|---|
 | **M1** | Research & design resolution | Novelty wording final; simulator parameters sourced; reward designed; alert-stream spec written; RL/bandit/label choices decided; evaluation plan written | Done (first draft adopted 2026-12-13) |
-| M2 | SRS report + presentation | SRS doc complete per template (justified N/A sections); slides with project background; presented | **CURRENT** (SRS written 2026-12-13 in LaTeX: every template section, 21 functional requirements, non-functional requirements with measured evidence, and the 4+1 views with eight UML figures; the analyst interface is built as two Splunk dashboards, with screenshots in §7.2; supervisor review next) |
+| M2 | PRDS report + presentation | PRDS doc complete per template (justified N/A sections); slides with project background; presented | **CURRENT** (PRDS written 2026-12-13 in LaTeX: every template section, 21 functional requirements, non-functional requirements with measured evidence, and the 4+1 views with eight UML figures; the analyst interface is built as two Splunk dashboards, with screenshots in §7.2; supervisor review next) |
 | M3 | Simulator v1 | Gymnasium env runs end to end on the GUIDE alert stream (WP1.4); invariant tests pass; sanity check vs. queueing theory passes; workload profiles **frozen** | Not started |
 | M4 | Baselines | Static threshold (+ workload-aware variant, if chosen) and supervised classifier run on all profiles, with outcomes logged | Not started |
 | M5 | Contextual bandit | Chosen bandit runs on all profiles; online vs. offline protocol as decided in M1 | Not started |
@@ -208,7 +208,7 @@ M9 Paper + final report + defence
 ---
 
 ### WP1.7 — Splunk feasibility check
-**Why:** Part 4 must stay small. Before promising anything in the SRS, we need to know what is actually possible.
+**Why:** Part 4 must stay small. Before promising anything in the PRDS, we need to know what is actually possible.
 
 **Questions:**
 1. Which Splunk licence can we use (Free, developer, trial)? What are its limits (data per day, expiry, features)?
@@ -303,23 +303,23 @@ Save PDFs to `archive/papers/`, which is git-ignored: never redistribute publish
 | Date | Decision | Made by | Notes |
 |---|---|---|---|
 | 2026-10-07 | Four methods: static threshold, supervised, contextual bandit, sequential RL | Team | Learning-to-defer dropped as a separate arm |
-| 2026-12-01 | No SRS drafting until the team says go | Team | SRS presentation week 13/14 |
+| 2026-12-01 | No PRDS drafting until the team says go | Team | PRDS presentation week 13/14 |
 | 2026-12-03 | Per-analyst alert routing ("conductor") recorded as an exploration item (WP1.9), outside core scope | Team | Prior work exists (commercial least-busy routing; GMU and Ghadermazi assignment research); risks include profile gaming and bias |
 | 2026-12-03 | Four alert classes. False positives and low-severity attacks are closed by a fixed rule, and low-severity attacks are logged; high-severity attacks go straight to an analyst (severity floor); the learned triage decides only for medium-severity attacks | Team | Detection tools and the SIEM already filter most false positives, so ARSS's job is deciding which real attacks need a human now. The action set for medium alerts (escalate or defer; whether auto-close stays) is settled in WP1.5. Affects WP1.3, WP1.4 task 4 and WP1.5. README, paper draft and progress-update deck updated 2026-12-04; the title-defence deck is left as presented |
 | 2026-12-08 | Research design proposed: medium alerts Escalate/Defer only (no learned close; aged-out deferrals closed by a fixed rule and counted as misses); GUIDE as the main alert source with CIC-IIoT 2025 for generalisation; extra baseline: workload-aware rule; LinUCB as the bandit; DQN-family RL; costs swept as a trade-off curve; four ablations; IDoS and per-analyst routing as future work (alert-flood profile kept); Splunk Free for the prototype | Daniyal (proposed); team sign-off pending | Full reasoning, evidence and tests per choice: `docs/research/ARSS_Research_Design.md`. Settles WP1.4 task 7 in favour of working from the alert. The earlier detector code is not reused |
-| 2026-12-13 | M1 first-draft decisions adopted: everything proposed in the M1 work packages that the prototypes and analyses supported (dataset, alert stream and split, severity as urgency separate from the true-positive probability, incident-balanced training, four-class rule, escalate/defer with re-decision and 4 h expiry, methods and baselines, costs and sweep, simulator parameters and profiles, evaluation protocol, Splunk setup, routing as future work). Research question reworded: "...without a statistically significant increase in missed attacks or in the waiting time of high-severity attacks..." | Daniyal (team lead) | Recorded as decided for the first SRS draft; the team may revise in review. Supersedes the "proposed" status of the 2026-12-08 row |
-| 2026-12-13 | SRS drafting started, in LaTeX for Overleaf (`docs/srs/`, kept local until submission like the paper draft) | Daniyal (team lead) | Lifts the 2026-12-01 hold |
-| 2026-12-13 | SRS complete except the analyst interface: every template section, 21 functional requirements traced to the work packages and prototypes, and eight black-and-white UML figures; the process view checked against the prototype code | Daniyal (team lead) | Supervisor review next; FR-21 waits on the interface decision |
+| 2026-12-13 | M1 first-draft decisions adopted: everything proposed in the M1 work packages that the prototypes and analyses supported (dataset, alert stream and split, severity as urgency separate from the true-positive probability, incident-balanced training, four-class rule, escalate/defer with re-decision and 4 h expiry, methods and baselines, costs and sweep, simulator parameters and profiles, evaluation protocol, Splunk setup, routing as future work). Research question reworded: "...without a statistically significant increase in missed attacks or in the waiting time of high-severity attacks..." | Daniyal (team lead) | Recorded as decided for the first PRDS draft; the team may revise in review. Supersedes the "proposed" status of the 2026-12-08 row |
+| 2026-12-13 | PRDS drafting started, in LaTeX for Overleaf (`docs/srs/`, kept local until submission like the paper draft) | Daniyal (team lead) | Lifts the 2026-12-01 hold |
+| 2026-12-13 | PRDS complete except the analyst interface: every template section, 21 functional requirements traced to the work packages and prototypes, and eight black-and-white UML figures; the process view checked against the prototype code | Daniyal (team lead) | Supervisor review next; FR-21 waits on the interface decision |
 | 2026-12-13 | Analyst interface proposed: a Splunk dashboard showing each alert beside ARSS's decision and reason, with a panel for queue lengths, analysts on shift and utilisation | Proposed; team decision pending | Completes FR-21 once agreed; the data it needs already reaches Splunk (P5) |
-| 2026-12-20 | Analyst interface adopted: two Splunk dashboards, the SIEM live alert feed and the ARSS triage console (decisions with their input and reasons, workload over time, evaluation against the grades, and the A vs A+ comparison), built in `prototypes/demo/`; screenshots in SRS §7.2; FR-21 agreed | Daniyal (team lead) | Closes the last open SRS item |
+| 2026-12-20 | Analyst interface adopted: two Splunk dashboards, the SIEM live alert feed and the ARSS triage console (decisions with their input and reasons, workload over time, evaluation against the grades, and the A vs A+ comparison), built in `prototypes/demo/`; screenshots in PRDS §7.2; FR-21 agreed | Daniyal (team lead) | Closes the last open PRDS item |
 | | | | |
 
 ---
 
-## 7. Technical prototypes before the SRS
-*Proposed 2026-12-08; all five done (see Progress below).* The SRS should rest on measured facts, not only on months of research and discussion. Five small prototypes produce those facts. They live in a `prototypes/` folder, are small enough to finish in days, and are not the final system. Each result is written up in `docs/research/` and cited by the SRS. Suggested owners follow the role split in the header.
+## 7. Technical prototypes before the PRDS
+*Proposed 2026-12-08; all five done (see Progress below).* The PRDS should rest on measured facts, not only on months of research and discussion. Five small prototypes produce those facts. They live in a `prototypes/` folder, are small enough to finish in days, and are not the final system. Each result is written up in `docs/research/` and cited by the PRDS. Suggested owners follow the role split in the header.
 
-| # | Prototype | What it proves for the SRS | Needs | Suggested owner |
+| # | Prototype | What it proves for the PRDS | Needs | Suggested owner |
 |---|---|---|---|---|
 | P1 | Data audit of GUIDE: row counts, alerts per incident, label distribution, categories and attack techniques, time span, missing values | Data requirements; evidence for the severity mapping (WP1.4 task 4) | The GUIDE files | Haider, with Daud |
 | P2 | Alert-stream builder: time-ordered stream, temporal train/test split, an automated test that no future information leaks into training | Data-handling and leakage requirements (WP1.4 task 3, WP1.6) | P1 | Haider |
@@ -327,13 +327,13 @@ Save PDFs to `archive/papers/`, which is git-ignored: never redistribute publish
 | P4 | First alert-understanding model on GUIDE (a simple classifier) | First measured accuracy figure; whether the severity mapping is workable | P1, P2; standard data-science libraries, each verified against its official source before installing | Haider |
 | P5 | Splunk round trip: install Splunk Free locally, send it an alert, read it back through its search interface, write a decision event back | Integration requirements (WP1.7) | A download from Splunk's own site, verified first | Daud |
 
-**Done when:** each prototype has code in `prototypes/`, a short results note, and tests that pass; the SRS requirements that depend on it cite the note.
+**Done when:** each prototype has code in `prototypes/`, a short results note, and tests that pass; the PRDS requirements that depend on it cite the note.
 
 **Progress:**
 - **P1 done 2026-12-09:** `prototypes/p1_guide_audit/RESULTS.md`. 2.38 million alerts in 1.03 million incidents; grades are per incident; category alone cannot give severity (e.g. 85.5% of Ransomware-category alerts graded benign positive); 88–90% of alerts in the final two weeks; a bonus file of expert queue rankings (9,980 incidents) for checking the severity mapping.
 - **P3 done 2026-12-09, extended in WP1.2:** `prototypes/p3_simulator/RESULTS.md`. Implements the WP1.5 rules and WP1.3 costs with baselines A and A+; 13 automated tests pass; about 0.8 s per simulated week; its mean queue wait matches the exact Erlang C value at two loads (WP1.2).
 - **P2 done 2026-12-09:** `prototypes/p2_alert_stream/RESULTS.md`. 2.34 million graded alerts, one row per alert; split by time and by incident at 2024-06-10 07:34 UTC (train 1,490,300 alerts, test 701,852); leakage checks enforced in code (0 incidents on both sides, 0 training alerts after the cutoff). The true-positive share falls from 54.2% (train) to 24.3% (test).
-- **P4 done 2026-12-09:** `prototypes/p4_alert_model/RESULTS.md`. Logistic regression ROC-AUC 0.811 vs. 0.614 for a category-only lookup; gradient boosting 0.792. Calibration fails for a large group of alerts under the change over time, so the alert model needs recalibrating on recent data (SRS requirement; WP1.6).
+- **P4 done 2026-12-09:** `prototypes/p4_alert_model/RESULTS.md`. Logistic regression ROC-AUC 0.811 vs. 0.614 for a category-only lookup; gradient boosting 0.792. Calibration fails for a large group of alerts under the change over time, so the alert model needs recalibrating on recent data (PRDS requirement; WP1.6).
 - **P5 done 2026-12-09:** `prototypes/p5_splunk_roundtrip/RESULTS.md`. Splunk Enterprise 9.4.0 (Trial), installer verified by SHA-512. Alerts in through HEC, read back by search, decisions written back and joined: 1,000 of 1,000; alerts searchable about 1.3 s after sending. HEC on the Free licence still to be checked.
 - **Live demo 2026-12-13:** `prototypes/demo/README.md`. The prototypes run together with Splunk: held-out test-week alerts are replayed into Splunk, ARSS scores each with the trained WP1.4 model, applies the severity rules, decides medium alerts with baseline A+ and writes every decision back with its reasons; two Splunk dashboards show the SIEM feed and the triage console, with an evaluation against the analysts' grades that the engine never reads. Scenario: an understaffed holiday night shift (1 analyst) hit by an alert flood. Recorded run: 489 alerts; during the flood the analyst's backlog reached 8 and the defer threshold rose from 0.30 to 0.60.
 

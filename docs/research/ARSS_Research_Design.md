@@ -7,7 +7,7 @@
 
 ## 1. The problem and our work, in normalised form
 
-These sentences are the standard wording. README, dashboard, SRS and paper reuse them rather than paraphrase.
+These sentences are the standard wording. README, dashboard, PRDS and paper reuse them rather than paraphrase.
 
 **Problem (one sentence).** SOC triage decides what happens to an alert from the alert alone, so the same alert is handled the same way whether the team is idle or overloaded, and when alerts outnumber analysts, serious alerts wait or are dropped by ad-hoc rules.
 

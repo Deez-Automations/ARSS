@@ -131,7 +131,7 @@ The project is in **Milestone 1: Research and Design Resolution**. This mileston
 | Milestone | Status |
 |---|---|
 | M1 Research and design resolution | In progress |
-| M2 Requirements specification (SRS) and presentation | Upcoming (date set by supervisors) |
+| M2 Project Requirements and Design Specification (PRDS) and presentation | Upcoming (date set by supervisors) |
 | M3 Simulator | Planned |
 | M4–M6 Decision methods (baselines, bandit, sequential RL) | Planned |
 | M7 Splunk demonstration | Planned |

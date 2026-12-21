@@ -56,6 +56,6 @@ docs/internal/
 
 # Paper manuscript: unpublished until submission (shared via Overleaf instead)
 docs/paper/
-# SRS (LaTeX for Overleaf): working files stay local; only the Overleaf upload package is published
+# PRDS (LaTeX for Overleaf): working files stay local; only the Overleaf upload package is published
 docs/srs/*
-!docs/srs/ARSS_SRS_overleaf.zip
+!docs/srs/ARSS_PRDS_overleaf.zip

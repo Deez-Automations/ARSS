@@ -2,7 +2,7 @@
 
     python -I -X utf8 prototypes/demo/arss_engine.py
 
-For each alert, in the order of the SRS pipeline:
+For each alert, in the order of the PRDS pipeline:
   2 Understand   P(TP) from the trained WP1.4 model (archive/demo/arss_model.joblib) and the severity tier of its category
   3 Severity     fixed rules, in order: P(TP) < 0.05 -> closed as a likely false positive; high tier and P(TP) >= 0.5 ->
                  straight to an analyst; low tier -> closed and logged; otherwise medium

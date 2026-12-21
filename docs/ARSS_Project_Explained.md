@@ -144,13 +144,13 @@ The experiments run in the simulator. Splunk only shows that the idea works with
 
 The hypothesis is written so it can fail. If the simple workload-aware rule matches the learned methods, that is a valid and useful answer: SOCs could get the benefit without machine learning. Either way the comparison is fair and the result is reported as it comes out.
 
-## 10. Where we are, and the technical work before the SRS
+## 10. Where we are, and the technical work before the PRDS
 
 ### Where we are
 We are in milestone 1 of 9, research before building. Done: the closest papers are read in full, the gap is stated, and every design choice has a written reason and a test (the decision memos for the cost function and the methods are drafted). Still to do in M1: the team signs off the choices, and the work on the simulator's numbers (WP1.2), the alert data and severity mapping (WP1.4), the statistics plan (WP1.6) and the Splunk check (WP1.7). Nothing of the final system is built, and code from earlier phases of the project is not reused.
 
-### Technical work before the SRS (done 9 December)
-We have had months of reading and discussion. The SRS (Software Requirements Specification) should not rest only on that. Before we write it, we build small prototypes whose job is to produce **measured facts** that the requirements can state. Each one is real engineering, small enough to finish in days:
+### Technical work before the PRDS (done 9 December)
+We have had months of reading and discussion. The PRDS (Project Requirements and Design Specification) should not rest only on that. Before we write it, we build small prototypes whose job is to produce **measured facts** that the requirements can state. Each one is real engineering, small enough to finish in days:
 - **P1. Data audit of GUIDE.** Load the files and report: how many rows, alerts per incident, how the three labels are distributed, which categories and attack techniques appear, the time span, how much is missing. Output: a script and a results table. It feeds the severity mapping and the data requirements.
 - **P2. Alert-stream builder.** Turn the raw rows into a time-ordered stream of alerts with features and labels, split into training and test by time (never randomly), with an automated check that no future information leaks into training. Feeds the data-handling requirements.
 - **P3. A minimal simulator.** Alerts arriving, two queues (analysts and deferred), analyst shifts, the four-class rules, and baselines A and A+, running end to end, with automated tests. Numbers are placeholders marked *assumption* until WP1.2 sources them. It proves the design can be built and gives measured speed and size figures for the requirements.

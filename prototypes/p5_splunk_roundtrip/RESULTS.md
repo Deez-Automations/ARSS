@@ -30,7 +30,7 @@
 | Time to send the decisions | 0.005 s | 0.013 s |
 | Decisions searchable after | 1.21 s | 1.27 s |
 
-## Facts for the SRS
+## Facts for the PRDS
 - **The alert-in, decision-out contract works end to end with a real SIEM:**
   - alerts in through HEC;
   - read back by search on the management interface;

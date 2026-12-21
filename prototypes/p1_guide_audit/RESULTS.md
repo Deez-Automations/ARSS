@@ -62,4 +62,4 @@ Train + test incidents: 1,033,998, consistent with the paper's "1M incidents". T
 1. **Timing comes from the simulator** (confirmed): the data spans seven months but 88–90% of alerts sit in the final two weeks, and timestamps are noised.
 2. **P2 must aggregate rows into alerts** (about 5.7 evidence rows per alert) and handle multi-alert incidents when assigning labels.
 3. **WP1.4 severity mapping** needs more than the category; the candidate above plus the expert rankings give it a testable route.
-4. **SRS facts:** 3.5 GB of CSV, 13.66 million evidence rows, 2.38 million alerts, 1.03 million incidents; one standard-library pass over the network share takes about 13 minutes, so P2 should convert the data once into a compact per-alert file rather than re-reading the CSVs.
+4. **PRDS facts:** 3.5 GB of CSV, 13.66 million evidence rows, 2.38 million alerts, 1.03 million incidents; one standard-library pass over the network share takes about 13 minutes, so P2 should convert the data once into a compact per-alert file rather than re-reading the CSVs.

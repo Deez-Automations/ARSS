@@ -29,7 +29,7 @@ How to read it:
 3. **Calibration fails under the change over time.** At low scores the model is well calibrated: alerts scored 0.1–0.2 are true positive 16.7% of the time. But 79,496 test alerts scored 0.7–0.8 were true positive only 14.7% of the time, and gradient boosting shows the same pattern (100,763 alerts scored 0.7–0.8, observed 24.4%). The training period has a much higher true-positive share of alerts (54.2%) than the test week (24.3%). **Correction, 2026-12-09:** a first reading here said some alert types "switched from mostly true to mostly benign". That was speculation, and the data does not support it. Per incident, the true-positive share is steady across the period; the alert-level shift comes from long-running incidents with many alerts in the earlier part of the two-week snapshot (see P2 RESULTS). The fix, counting each incident once in training, is tested in the WP1.4 analysis.
 
 ## Consequences for the design
-- **Baseline B** (defer below a confidence cut-off) and the learned methods both depend on these probabilities, so the alert model needs **recalibrating on a recent window**, not only on everything in the past. This is an SRS requirement and a WP1.6 evaluation point: report calibration, not only ranking.
+- **Baseline B** (defer below a confidence cut-off) and the learned methods both depend on these probabilities, so the alert model needs **recalibrating on a recent window**, not only on everything in the past. This is an PRDS requirement and a WP1.6 evaluation point: report calibration, not only ranking.
 - The **severity mapping** (WP1.4) should not rest on category alone.
 
 ## Limitations

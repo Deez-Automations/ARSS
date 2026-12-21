@@ -1987,3 +1987,7 @@ Seventeen slides in the format of the revised title-defence deck. It is written 
 - **Added:** glossary entries for the analysts' backlog and the deferred queue; plain-language entries for "incident" (why ARSS decides on alerts when analysts graded incidents) and "Erlang C"; FR-14 now explains why LinUCB and a DQN-family method fill their roles (from the research design, D4 and D5), and says both are reasoned defaults.
 - **Dates:** the document date is defined once (`\docdate`, now 21 December 2026) and used on the title page, in the revision history and in every requirement's change history.
 - **Checks:** all 82 multi-digit numbers in the SRS found in the project records; no open markers, milestone codes, process notes or AI mentions; the structural LaTeX check passes. The Overleaf package (24 files) is rebuilt.
+
+## 📁 SESSION: December 21, 2026 (later) — SRS renamed PRDS; Presentation 2 deck
+
+- **Renamed, at the supervisor's audit:** the requirements document is now the **Project Requirements and Design Specification (PRDS)**. The title page, running header and opening sentence say so; README, milestones, the full story, the research design, the prototype notes, demo code comments and the dashboard use "PRDS". The Overleaf package is now `docs/srs/ARSS_PRDS_overleaf.zip` (the folder keeps its name). Earlier journal entries keep "SRS" as written at the time; the department template's file is still `SRS Template.docx`.

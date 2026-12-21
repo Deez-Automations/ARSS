@@ -52,7 +52,7 @@ What the example already shows about the **measurement design** (not about ARSS)
 - **"Missed" alone would mislead.** On the holiday profile, always-escalate misses nothing by expiry, yet about 824 attacks are still waiting at the end of the week and attacks wait about 17 hours on average. This is why WP1.3 and WP1.6 report waiting time and pending attacks alongside misses, and why the cost includes delay.
 - **The trade-off ARSS has to manage is real in the model.** On the holiday profile, the workload-aware rule lets more alerts expire, but it keeps the queue and the waits far smaller. Where the balance should sit is exactly what the cost sweep (WP1.3) and the learned methods (C, D) are for.
 
-## Facts for the SRS
+## Facts for the PRDS
 - **Speed:** about 0.8 s per simulated week per run, about 20,600 alerts per second (single core, this laptop; `run_output.txt`).
 - **Example scale:** 4 profiles × 5 policies × 30 seeds = 600 simulated weeks takes about 8 minutes for the rule-based baselines. Training the learned methods is extra and not yet measured.
 - **Interface:** a policy is a function `(alert, state) -> "escalate" | "defer"`. The state holds the README's six workload signals plus both queues. The bandit (C) and RL (D) plug in through the same interface, which is what the requirement "same input for C and D" (WP1.5 §0) needs.

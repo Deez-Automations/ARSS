@@ -85,7 +85,7 @@ say("What you will see", """
 7  Where this sits in the project, and what is not built yet
 """)
 say("Honest scope", """
-These are prototypes that produce measured facts for the SRS. They are not the final system.
+These are prototypes that produce measured facts for the PRDS. They are not the final system.
 The learned methods (contextual bandit, reinforcement learning) are built in milestones 4 to 6.
 """)
 pause("Press Enter to start")
@@ -236,7 +236,7 @@ severity classes checked against expert rankings · simulator validated against 
 Splunk round trip, 1,000 of 1,000 joined
 """)
 say("Written (milestone 2)", """
-The SRS: every template section, 21 functional requirements traced to these prototypes,
+The PRDS: every template section, 21 functional requirements traced to these prototypes,
 non-functional requirements with the measurements you just saw, and eight UML diagrams.
 """)
 say("Not built yet", """

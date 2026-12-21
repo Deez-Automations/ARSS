@@ -11,7 +11,7 @@ TLS is verified against Splunk's own CA (etc/auth/ca.pem); hostname checking is 
 certificate is not issued for 127.0.0.1, and Python's strict X.509 mode is off because Splunk's self-generated
 CA lacks extensions that mode requires.
 
-What it measures (facts for the SRS): HEC ingest throughput, time until sent alerts are searchable, search
+What it measures (facts for the PRDS): HEC ingest throughput, time until sent alerts are searchable, search
 round-trip time, and time until decision events written back are searchable and joined to their alerts.
 Alerts sent to Splunk carry no ground-truth grade: a real SIEM would not have it.
 """
