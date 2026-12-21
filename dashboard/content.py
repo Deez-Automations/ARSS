@@ -147,10 +147,12 @@ PROBLEM = {
     "callout_src": S("walk", "Section 1", "Important distinction: this is not a detection problem"),
     "platforms": {
         "fig": "13",
-        "t": "commercial and open-source SOC platforms we checked against their own technical documentation, including Splunk, Microsoft Sentinel, CrowdStrike, IBM QRadar, Elastic and Google SecOps. None of them lets the team's current workload change what happens to an alert.",
-        "who": "Our review of vendor documentation, September 2026",
+        "t": "commercial and open-source SOC platforms we checked against their own technical documentation, including Splunk, Microsoft Sentinel, CrowdStrike, IBM QRadar, Elastic and Google SecOps, re-checked in December 2026. Their AI judges each alert by its content; none of them lets the team's current workload change what happens to an alert.",
+        "who": "Our review of vendor documentation, re-checked December 2026",
         "src": S("facts", "§1.3", "13 commercial and open-source SOC platforms checked directly against their own technical documentation"),
         "examples": [
+            {"h": "Workload rules are starting to appear", "t": "Outside the 13, ClearSkies iISOC sends lower- and medium-complexity alerts to automated handling when every analyst at a tier is saturated. That is a fixed threshold set by the SOC, like our baseline A+; nothing is learned.",
+             "src": S("facts", "§1.3", "Workload-triggered rules now exist outside the 13")},
             {"h": "Microsoft's incident ranking", "t": "Its score is built from what is inside each incident. Queue length, analyst availability and alert arrival rate are not part of it.", "cite": "freitas-score"},
             {"h": "CrowdStrike Charlotte AI", "t": "In CrowdStrike's own material, team capacity appears only as a result it advertises (hours saved), never as something it reads before deciding.",
              "src": S("facts", "§10.6", "always as an output metric, never an input signal")},

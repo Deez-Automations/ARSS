@@ -28,7 +28,7 @@ The tools that raise alerts do their job. The trouble starts afterwards, when th
 
 ## 3. What tools on the market do
 
-We checked 13 commercial and open-source SOC platforms (including Splunk, Microsoft Sentinel, CrowdStrike, IBM QRadar, Elastic and Google SecOps) against their own technical documentation. None of them lets the team's current workload change what happens to an alert. Microsoft's own incident-ranking system, described in a 2026 paper, builds its score from what is inside each incident only. Queue length and analyst availability play no part.
+We checked 13 commercial and open-source SOC platforms (including Splunk, Microsoft Sentinel, CrowdStrike, IBM QRadar, Elastic and Google SecOps) against their own technical documentation, and re-checked the big vendors' latest releases in December 2026. Their newest AI assistants (Microsoft's Triage Agent, Google's triage agent, Splunk's triage agent, CrowdStrike's Charlotte AI, Elastic's alert triage) all judge an alert by what is inside it: is it real or not? None of them reads how busy the team is. A few newer products have started to use the workload with a fixed rule: for example, ClearSkies sends lower- and medium-priority alerts to automated handling when every analyst is at their limit. That is the same idea as our baseline A+, a rule a manager sets. What we did not find is a decision that *learns*, per alert, when to send an alert to a person now and when to hold it and look again, judged on the attacks it lets through. Microsoft's own incident-ranking system, described in a 2026 paper, builds its score from what is inside each incident only. Queue length and analyst availability play no part.
 
 ## 4. What researchers have already done
 
