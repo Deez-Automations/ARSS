@@ -1972,3 +1972,18 @@ Seventeen slides in the format of the revised title-defence deck. It is written 
 - **Dashboard fixes found while capturing:** time charts now cover the last 10 minutes (a 5-minute run was a sliver in a 60-minute chart); the category chart shows the top 10 so its labels fit; tables show the time only and fewer columns; decisions and outcomes have short labels so legends are not cut; the defer threshold and the two percentages show decimals (Splunk rounds to whole numbers by default, which displayed 0.30 as 0); the decisions table shows decisions on arrival; re-check decisions keep the alert's category.
 - **Engine robustness:** during a capture Splunk refused one search with HTTP 503 (too many searches at once while a dashboard loaded every panel), and the engine stopped. It now waits and retries on such temporary errors. The traffic generator's closing line now says "about 5 simulated hours" instead of rounding down to 4.
 - **Login for the screenshots** used a one-time local helper that served the Splunk credentials to the browser once and exited, so the password never appeared in commands or output.
+
+## 📁 SESSION: December 21, 2026 — Final SRS consistency audit
+
+- **Structure:** the section order matches the department template (1 Introduction to 7 Project Design/Architecture, with the 4+1 views and User Interface Design). Section 6 also keeps Safety, Security and Software Quality Attributes, which the template's outline does not list.
+- **Corrected:**
+  - FR-03 quoted M2's figures (AUC 0.846, ECE 0.028) for the chosen model, M3, which it describes; now AUC 0.845, ECE 0.024 (`wp14_severity/results.json`);
+  - milestone codes ("milestones 3 to 8", "milestone 6", "milestones 4--6", "in M3" four times) replaced by plain timing such as "before any method is tuned";
+  - use case table actors now match the diagram (UC-02: the SIEM with a new alert; UC-03: the 5-minute timer);
+  - the logical view text matched an older figure; it now says the figure shows the decision pipeline and points to the development view for the experiment components;
+  - "thick border: the learned triage policy" corrected in three places to "the triage policy, the step the decision methods compete on" (the baselines A and A+ sit there too);
+  - §4.1.1 said the dashboards use only ARSS's events (the SIEM feed shows the alerts); §4.1.3 and §7.2 now name every event type, including the grades used only for scoring;
+  - a hard-coded "Section 2.3" replaced by a cross-reference.
+- **Added:** glossary entries for the analysts' backlog and the deferred queue; plain-language entries for "incident" (why ARSS decides on alerts when analysts graded incidents) and "Erlang C"; FR-14 now explains why LinUCB and a DQN-family method fill their roles (from the research design, D4 and D5), and says both are reasoned defaults.
+- **Dates:** the document date is defined once (`\docdate`, now 21 December 2026) and used on the title page, in the revision history and in every requirement's change history.
+- **Checks:** all 82 multi-digit numbers in the SRS found in the project records; no open markers, milestone codes, process notes or AI mentions; the structural LaTeX check passes. The Overleaf package (24 files) is rebuilt.
