@@ -197,7 +197,7 @@ HOW = {
          "does": "For a medium-severity alert, look at the alert and the team's workload together and decide: send it to an analyst now, or keep it in the queue. Waiting alerts are decided again as the workload changes.",
          "in": "The alert's details and the team's workload", "out": "Escalate now, or defer", "built": False,
          "status": "Not built yet. This is the step the methods compete on. Decided: the learned part never closes an alert; one that waits too long is closed by a fixed rule and counted as a miss if it was an attack.",
-         "open": [("1.5", "Decided: Escalate or Defer only; a deferred alert is offered again every 5 minutes and closed after 4 hours"), ("1.3", "Decided: outcomes priced in analyst-hours, with the weights swept as a trade-off curve")],
+         "open": [("1.5", "Decided: Escalate or Defer only; a deferred alert is offered again whenever capacity frees, in priority order with aging, and closed after 4 hours"), ("1.3", "Decided: outcomes priced in analyst-hours, with the weights swept as a trade-off curve")],
          "src": S("readme", "System Design", "read the alert together with the current SOC workload state and choose Escalate or Defer")},
         {"n": 5, "name": "Update",
          "does": "Update the queue and the workload picture, and log what happened. The next alert, and every alert still waiting, is judged on this new picture.",

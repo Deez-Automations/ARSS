@@ -2035,3 +2035,23 @@ Miss Hadia Abbas reviewed the slides: content good overall; six changes asked fo
 
   The PRDS already gives a rationale for every requirement in its traceability tables.
 - **Green sub-headings removed** at the co-supervisor's request: no content slide carries a sub-heading any more. Each slide's question now opens its speaker notes ("Question this slide answers: …"). The two references slides are titled "References: Research & Surveys" and "References: Products".
+
+## 📁 SESSION: December 23, 2026 — Held alerts re-decided when capacity frees; both queues prioritised with aging
+
+- **No timer.**
+  - A deferred alert is held because the analysts are busy, so its answer can change only when capacity changes. It is now re-offered when the analysts' backlog falls or more analysts come online, never because time has passed.
+  - For A+ this is exact: its threshold depends only on the backlog, so re-offering when the backlog falls gives the same decisions as checking continuously, with no delay and no repeated decisions.
+  - Time is still used to measure the workload and to keep each alert's 4-hour limit (T_max), which gives holding its cost.
+  - An alert-rate formula for the interval was considered and rejected, because arrival rate does not free capacity.
+- **Both queues are priority queues with aging,** as in operating-system scheduling:
+  - priority = P(TP) + time waited ÷ H, with H = 4 hours. For the deferred queue H is T_max; for the analysts' queue it is an assumption, with sensitivity runs at 2 and 8 hours.
+  - High-severity alerts always go first.
+  - The analysts' queue has no time limit, so aging prevents starvation there. In the deferred queue it brings alerts near their deadline forward.
+  - Both are binary heaps keyed by P(TP) − (entry time ÷ H). This key never changes, so aging needs no re-sorting.
+- **No cap on the deferred queue:** T_max bounds it to the medium alerts of the last 4 hours (about 170 at 1,000 alerts a day; about 670 in a 4× flood).
+- **Learning:** the ordering is a fixed rule, identical for every method and fixed before training. Re-deciding only when capacity frees also removes repeated "hold" decisions from the training data.
+- **Updated:**
+  - PRDS v1.01: FR-08, FR-09, UC-03, the glossary (new "Priority with aging" entry), the components table (new analysts' queue row) and the process-view text. Four diagrams were re-rendered with the same pinned Mermaid build (12.4.1, integrity checked against the registry): use case, context, logical, pipeline and activity.
+  - The deck: use-case slide (a clock keeps the 4-hour deadlines; the analyst also starts UC-03), architecture and pipeline labels, speaker notes.
+  - The decision log, the method-choices note (marked superseded) and the dashboard.
+  - Prototype P3 keeps its recorded 5-minute check; the full simulator implements the new rules.

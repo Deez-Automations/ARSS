@@ -13,6 +13,7 @@
 - **Re-decision:** at every decision step, each alert in the deferred queue is offered to the policy again with the current workload. A re-decided alert is the same object with a larger age.
 - **Time limit:** a deferred alert older than `T_max` is closed by a fixed rule and logged; if it was a true positive it counts as a miss. Proposed `T_max` = 4 h, the waiting limit used in both Shah et al. 2019 (maximum waiting time, Table I) and Shah et al. 2018/2022 (threshold AvgTTA). Sensitivity run at 2 h and 8 h [ASSUMPTION for the sensitivity values].
 - **Decision step:** an alert arrival (event-driven), with the deferred queue re-offered at most once per simulated 5 minutes [ASSUMPTION; WP1.2 may change it].
+  - **Superseded 2026-12-23:** deferred alerts are re-offered when capacity frees (the analysts' backlog falls or more analysts come online), in priority order with aging, instead of every 5 minutes; see the decision log and PRDS FR-09.
 
 **Policy input (state), shared by methods C and D so they differ only in how they learn:**
 - *Alert part* (from WP1.4, tasks 4–5): category, MITRE technique(s), detector, the alert model's calibrated P(true positive), the severity tier and the scope counts (alerts in the incident, impacted entities), and, for a deferred alert, its age. WP1.4 showed that "is it real?" and "how urgent is it?" are different questions, so they enter as separate inputs rather than one risk product.
