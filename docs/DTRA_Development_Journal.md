@@ -2055,3 +2055,9 @@ Miss Hadia Abbas reviewed the slides: content good overall; six changes asked fo
   - The deck: use-case slide (a clock keeps the 4-hour deadlines; the analyst also starts UC-03), architecture and pipeline labels, speaker notes.
   - The decision log, the method-choices note (marked superseded) and the dashboard.
   - Prototype P3 keeps its recorded 5-minute check; the full simulator implements the new rules.
+- **Use-case model checked in both directions:**
+  - The FR ↔ use-case links now match both ways. UC-03 now lists FR-11 and FR-13, UC-04 lists FR-13, and UC-07 no longer claims FR-16, which belongs to UC-08. All 21 FRs are covered by a use case.
+  - The diagram labels now equal the table names (UC-03 "Re-decide deferred alerts", UC-04 "Review ARSS decisions", UC-08 "Build the alert stream", UC-09 "Train and calibrate the alert model"). Every actor link matches the table.
+  - UC-03's trigger is "an analyst starts an alert or comes online"; the clock actor keeps the 4-hour deadlines. The caption now says so, and the diagram was re-rendered at 445 pt wide, inside the text width.
+  - The deck's use-case slide uses the same names.
+- **Deck footer:** the "Presented by" line is removed from every slide. The footer keeps only "ARSS · BS Cybersecurity, FCSE, GIKI · FYP 2026–2027"; the presenters stay on the title slide.
