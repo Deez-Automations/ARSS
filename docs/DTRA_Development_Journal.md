@@ -2061,3 +2061,10 @@ Miss Hadia Abbas reviewed the slides: content good overall; six changes asked fo
   - UC-03's trigger is "an analyst starts an alert or comes online"; the clock actor keeps the 4-hour deadlines. The caption now says so, and the diagram was re-rendered at 445 pt wide, inside the text width.
   - The deck's use-case slide uses the same names.
 - **Deck footer:** the "Presented by" line is removed from every slide. The footer keeps only "ARSS · BS Cybersecurity, FCSE, GIKI · FYP 2026–2027"; the presenters stay on the title slide.
+- **Use-case actors corrected:**
+  - No person re-decides a deferred alert; ARSS does. UC-03 is now started by the SIEM, which reports workload events (an analyst starts or closes an alert, or comes online), and by the clock at each 4-hour deadline.
+  - The SOC manager now also reviews decisions (UC-04), as FR-21 already said.
+  - Working the escalated alerts is the analysts' own work in the SIEM, outside ARSS's boundary.
+  - The PRDS software interfaces gain "workload events read from Splunk; supplied by the simulator in experiments".
+  - The use-case diagram is now drawn directly as standard UML in SVG (`figures/src/fig_usecase.svg`): Mermaid's layout crossed lines and ran over the page. It is 432 × 360 pt, with the same font and scale as the other figures, and its labels equal the table.
+  - Slide 11 matches: people on the left, SIEM and clock on the right, no crossings.
