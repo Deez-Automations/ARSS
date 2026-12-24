@@ -2068,3 +2068,26 @@ Miss Hadia Abbas reviewed the slides: content good overall; six changes asked fo
   - The PRDS software interfaces gain "workload events read from Splunk; supplied by the simulator in experiments".
   - The use-case diagram is now drawn directly as standard UML in SVG (`figures/src/fig_usecase.svg`): Mermaid's layout crossed lines and ran over the page. It is 432 × 360 pt, with the same font and scale as the other figures, and its labels equal the table.
   - Slide 11 matches: people on the left, SIEM and clock on the right, no crossings.
+- **All views brought in line with this week's design changes** (a full sweep of the 4+1 views and the slides):
+  - Context: alerts and workload events in, decisions out; SOC analysts take the next alert and report status to the SIEM. The caption now defines its dotted arrows.
+  - Logical: the SIEM's workload events feed the workload tracker; the tracker feeds the policy its workload state and tells the deferred queue when capacity frees. Alert processing is stacked vertically to fit the page.
+  - Development: a new `queues` package (workload tracker and the two priority queues, from P3).
+  - Process sequence: the analyst's status update, the poll reading alerts and workload events, and re-offering held alerts when capacity has freed.
+  - Physical: ARSS searches alerts and workload events.
+  - PRDS text: the components table (workload tracker) and the development-view package list.
+  - Deck: slide 16 shows workload events reaching the tracker; slide 19 has the new messages and a corrected key message. The notes page matches.
+
+## 📁 SESSION: December 24, 2026 — Deck trimmed to 25 slides; no demo on the slides
+- **Two slides removed:**
+  - "Design checked against requirements" repeated the requirements-to-design matrix in the other direction.
+  - "Next steps" was dropped; the "Done / Next" line on slide 5 already covers it.
+- **No demo on the slides:** there is no time to show the live demo, so no slide or slide note mentions it.
+  - Slide 5 step five now reads "every requirement mapped to a design part; tested by prototypes", and its Done line says "Splunk integration tested".
+  - FR-21's row says "shown in the Splunk console".
+  - The integration and deployment notes no longer mention a replay.
+- **Open items moved:** the two open items (time to decide one alert, NFR-P7; the event collector on Splunk's free licence) now sit as a line under the Key Requirements table.
+- **Outline renumbered:** Alignment is slides 21–22, References 23–24, Thank you 25.
+- **Notes page updated to the 25-slide order:**
+  - the time plan is about 10½ minutes;
+  - the demo record is kept only as backup, marked "not part of the talk", for use if the panel asks;
+  - the footer cites PRDS v1.01.
