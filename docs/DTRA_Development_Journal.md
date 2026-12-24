@@ -2091,3 +2091,11 @@ Miss Hadia Abbas reviewed the slides: content good overall; six changes asked fo
   - the time plan is about 10½ minutes;
   - the demo record is kept only as backup, marked "not part of the talk", for use if the panel asks;
   - the footer cites PRDS v1.01.
+- **Supervisor's two changes (Dr. Fawad):**
+  - Use-case slide: every actor is now drawn as the same UML stick figure as the PRDS use case diagram (same proportions). The SIEM and the clock are stick figures labelled «system», as in the PRDS. The font icons are gone.
+  - References are numbered [1] to [16] in the order they are first cited on the slides (IEEE style), and the References slides list them in that order. Author-year citations were removed from the slides.
+  - Citations were added where a slide stated a sourced fact without one: Background (AI triage agents [1]–[5]; holiday staffing [6]), At a Glance (GUIDE [8]), the product example on Requirements Gathering ([1]–[5], [9]) and Decision Methods ([9]).
+  - The PRDS already numbers its citations (natbib numbers with unsrtnat); every cited key is in refs.bib. Unchanged.
+- **Traceability slide renamed** "Requirements ↔ Design Traceability" (slide 22), because the matrix is read both ways. Its question is now "Does every requirement have a design part, and every design part a requirement?". The closing line is "Both ways: every requirement has a design part; every part has a requirement." The Outline entry reads "requirements and design traced both ways".
+- **Morph transition on every slide** (0.75 s, with Fade for older PowerPoint versions). Every shape now has a name unique to its slide, so Morph links only the title and the red key band between slides; everything else fades in and out instead of flying across.
+- **Speaker notes as memory cues:** each slide's notes are now the question it answers, its time, 1 to 7 short bullets, and an 'If asked' list where useful, so the presenter can glance at them mid-sentence. Every number is unchanged from the previous notes. The notes page shows the same cues above each slide's full script.
